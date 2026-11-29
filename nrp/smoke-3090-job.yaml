@@ -1,11 +1,11 @@
 # Light-Switch Idea 1 pipeline check on one NRP RTX 3090 (24 GB; see nrp/task.yaml repairs).
 # Heavy files live in the pod's emptyDir; only results (KB) go to exp-storage.
 #   kubectl apply --dry-run=server -f nrp/smoke-3090-job.yaml && kubectl apply -f nrp/smoke-3090-job.yaml
-#   kubectl logs -n garyyang -f job/lightswitch-smoke3090-1129-r1
+#   kubectl logs -n garyyang -f job/lightswitch-smoke3090-1129-r2
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: lightswitch-smoke3090-1129-r1
+  name: lightswitch-smoke3090-1129-r2
   namespace: garyyang
   labels: {app: lightswitch, chain: smoke3090}
 spec:
@@ -41,6 +41,11 @@ spec:
           PY
           mv /scratch/src/Light-Switch-* /scratch/code
           cd /scratch/code
+
+          # Triton builds a small C helper at first kernel launch; the slim image has no compiler.
+          apt-get update -qq && apt-get install -y -qq --no-install-recommends gcc libc6-dev > /dev/null
+          export CC=gcc
+          gcc --version | head -1
 
           # Environment: same pins as the Anvil venv.
           pip install -q uv
@@ -106,7 +111,7 @@ spec:
         - name: COMMIT
           value: "92fd9725a58c480a7057c69bb33e11939cc3eee2"
         - name: RESULTS
-          value: /workspace/lightswitch/results-1129-smoke3090-r1   # never reuse a finished root
+          value: /workspace/lightswitch/results-1129-smoke3090-r2   # never reuse a finished root
         - name: MIN_VRAM_GB
           value: "23"
         - name: PYTORCH_CUDA_ALLOC_CONF

@@ -80,8 +80,10 @@ status:
   per_job:
     lightswitch-smoke-1129-r1: {state: deleted while Pending, reason: "FailedScheduling: no A6000 node with room (1 Insufficient ephemeral-storage, 17 cpu, 25 memory, 2 too many pods)"}
     lightswitch-smoke-1129-r2: {state: deleted while Pending, reason: "same, without the ephemeral-storage line; every A6000 node short of CPU, memory or pod slots"}
-    lightswitch-smoke3090-1129-r1: {pod: lightswitch-smoke3090-1129-r1-rzxbt, node: hcc-chase-shor-c4715.unl.edu, gpu: RTX 3090 24 GB, state: Running, started: 2026-11-29}
+    lightswitch-smoke3090-1129-r1: {pod: lightswitch-smoke3090-1129-r1-rzxbt, node: hcc-chase-shor-c4715.unl.edu, gpu: RTX 3090 24 GB, state: Failed, started: "2026-11-29T10:30Z", note: "env check passed (torch 2.11.0+cu128, 25.4 GB); prepare DONE in 24 s; mask died at the first fla/triton kernel: 'Failed to find C compiler'"}
+    lightswitch-smoke3090-1129-r2: {state: Pending, note: "same chain + apt-get install gcc libc6-dev"}
   results: {}
   repairs:
     - "r1 -> r2: ephemeral-storage request 20Gi -> 4Gi (limit stays 45Gi); new results root results-1129-smoke-r2"
     - "A6000 -> RTX 3090 (nrp/smoke-3090-job.yaml): generic nvidia.com/gpu + product affinity, 4 CPU / 24Gi, MIN_VRAM_GB 23, train smoke at micro-bs 1 x accum 8 (same 16k tokens/step), plus a non-fatal micro-bs 2 probe; results root results-1129-smoke3090-r1"
+    - "smoke3090 r1 -> r2: Triton compiles a C helper at the first kernel launch and python:3.12-slim has no gcc; install gcc + libc6-dev via apt, CC=gcc; results root results-1129-smoke3090-r2. Anvil is not affected (/usr/bin/cc and Spack gcc 11.2 present, uv Python ships Python.h)"
