@@ -1,8 +1,9 @@
 # Light-Switch Idea 1: one production arm on one NRP RTX 3090 (see nrp/task.yaml).
-# __ARM__ is a placeholder; submit each arm with:
+# Placeholders: __ARM__ (init0 | initorig | fullft), __R__ (attempt: r1, r2, ...),
+# __EXCLUDE__ (a node to avoid, or "none"). Submit each arm with:
 #   for a in init0 initorig fullft; do
-#     sed "s/__ARM__/$a/g" nrp/arm-job.yaml | kubectl apply --dry-run=server -f - && \
-#     sed "s/__ARM__/$a/g" nrp/arm-job.yaml | kubectl apply -f -
+#     sed -e "s/__ARM__/$a/g" -e "s/__R__/r1/g" -e "s/__EXCLUDE__/none/g" nrp/arm-job.yaml \
+#       | kubectl apply --dry-run=server -f -   # then the same without --dry-run
 #   done
 # Each Job redoes prepare + Wanda mask (deterministic; the mask sha256 is logged so
 # the three arms can be compared), then trains its arm for one pass over 100M tokens:
@@ -12,7 +13,7 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: lightswitch-__ARM__-1129-r1
+  name: lightswitch-__ARM__-1129-__R__
   namespace: garyyang
   labels: {app: lightswitch, chain: __ARM__}
 spec:
@@ -108,7 +109,7 @@ spec:
         - name: COMMIT
           value: "92fd9725a58c480a7057c69bb33e11939cc3eee2"
         - name: RESULTS
-          value: /workspace/lightswitch/results-1129-__ARM__-r1   # never reuse a finished root
+          value: /workspace/lightswitch/results-1129-__ARM__-__R__   # never reuse a finished root
         - name: MIN_VRAM_GB
           value: "23"
         - name: PYTORCH_CUDA_ALLOC_CONF
@@ -145,3 +146,6 @@ spec:
               - key: nvidia.com/gpu.product
                 operator: In
                 values: [NVIDIA-GeForce-RTX-3090]
+              - key: kubernetes.io/hostname
+                operator: NotIn
+                values: [__EXCLUDE__]
