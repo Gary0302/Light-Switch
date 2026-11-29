@@ -188,6 +188,19 @@ numbers only check the plumbing.
   from the dense 25.5 to 47.9, so the production default became lr 5e-5 with
   65k-token steps and 5 % warmup.
 
+## GPU smoke on Anvil (2026-11-29)
+
+Slurm job 22466138 (`anvil/smoke.sbatch`, gpu-debug), one A100-SXM4-40GB on
+g009, driver 615.71, same software pins. It waited about 12 h in the queue and
+ran 8 min 54 s (about 0.15 SU). `SMOKE_OK`.
+
+- Mask sha256 `3f3a0dfee9c6e249…`, identical to every NRP 3090 Job.
+- Dense 13.123 / 19.971 (identical); sparse 76.539 / 100.116 (3090: 76.534 /
+  100.111; bf16 numerics differ slightly across GPUs, the mask does not).
+- Switch check passes for `init0` and `initorig`; OFF matches across both arms.
+- Throughput at micro-batch 2 × 4: about 12,350 tokens/s (2.4× a 3090), peak
+  26.1 GB, so one 100M-token arm takes about 2.3 h on an A100.
+
 ## GPU smoke on NRP (2026-11-29)
 
 Job `lightswitch-smoke3090-1129-r2` (`nrp/smoke-3090-job.yaml`), one RTX 3090

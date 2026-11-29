@@ -1,0 +1,123 @@
+name, memory.total [MiB], driver_version
+NVIDIA A100-SXM4-40GB, 40960 MiB, 615.71.09
+torch 2.11.0+cu128 cuda ok True
+calibration: 128 x 2048
+train stream: 100,000,000 tokens
+eval: wikitext2 test
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (297193 > 262144). Running this sequence through the model will result in indexing errors
+eval: c4 validation 256 x 2048
+{
+  "n_calib": 128,
+  "seqlen": 2048,
+  "train_tokens": 100000000,
+  "c4_eval_windows": 256,
+  "seed": 0,
+  "wikitext2_tokens": 297193,
+  "tokenizer": "Qwen/Qwen3.5-0.8B-Base",
+  "calib_file": "en/c4-train.00000-of-01024.json.gz",
+  "train_file_order": [
+    "en/c4-train.00001-of-01024.json.gz",
+    "en/c4-train.00002-of-01024.json.gz",
+    "en/c4-train.00003-of-01024.json.gz",
+    "en/c4-train.00004-of-01024.json.gz",
+    "en/c4-train.00005-of-01024.json.gz",
+    "en/c4-train.00006-of-01024.json.gz",
+    "en/c4-train.00007-of-01024.json.gz"
+  ],
+  "val_file": "en/c4-validation.00000-of-00008.json.gz",
+  "wiki_file": "wikitext-2-raw-v1/test-00000-of-00001.parquet"
+}
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<03:21,  1.58it/s]Loading weights:  23%|██▎       | 75/320 [00:00<00:01, 128.98it/s]Loading weights:  34%|███▍      | 108/320 [00:01<00:01, 111.10it/s]Loading weights:  41%|████      | 130/320 [00:01<00:01, 101.32it/s]Loading weights:  46%|████▌     | 147/320 [00:01<00:01, 103.69it/s]Loading weights:  51%|█████     | 162/320 [00:01<00:01, 98.20it/s] Loading weights:  55%|█████▍    | 175/320 [00:01<00:01, 92.88it/s]Loading weights:  61%|██████    | 195/320 [00:02<00:01, 87.67it/s]Loading weights:  64%|██████▍   | 205/320 [00:02<00:01, 89.30it/s]Loading weights:  69%|██████▉   | 220/320 [00:02<00:01, 89.38it/s]Loading weights:  73%|███████▎  | 234/320 [00:02<00:00, 88.83it/s]Loading weights:  78%|███████▊  | 248/320 [00:02<00:00, 96.25it/s]Loading weights:  81%|████████  | 259/320 [00:02<00:00, 91.17it/s]Loading weights:  85%|████████▌ | 273/320 [00:02<00:00, 98.90it/s]Loading weights:  90%|████████▉ | 287/320 [00:03<00:00, 94.67it/s]Loading weights:  94%|█████████▍| 301/320 [00:03<00:00, 91.15it/s]Loading weights:  98%|█████████▊| 312/320 [00:03<00:00, 94.19it/s]Loading weights: 100%|██████████| 320/320 [00:03<00:00, 93.95it/s]
+[15:44:40] wanda 2:4 on 128 x 2048 calibration tokens, device=cuda
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[15:45:15]   wanda block  0: 6 linears, 34.8s
+[15:45:15]   wanda block  1: 6 linears, 0.5s
+[15:45:16]   wanda block  2: 6 linears, 0.7s
+[15:45:17]   wanda block  3: 7 linears, 0.9s
+[15:45:18]   wanda block  4: 6 linears, 1.1s
+[15:45:19]   wanda block  5: 6 linears, 1.3s
+[15:45:21]   wanda block  6: 6 linears, 1.5s
+[15:45:22]   wanda block  7: 7 linears, 1.6s
+[15:45:24]   wanda block  8: 6 linears, 1.9s
+[15:45:26]   wanda block  9: 6 linears, 2.1s
+[15:45:28]   wanda block 10: 6 linears, 2.3s
+[15:45:31]   wanda block 11: 7 linears, 2.4s
+[15:45:33]   wanda block 12: 6 linears, 2.6s
+[15:45:36]   wanda block 13: 6 linears, 2.8s
+[15:45:39]   wanda block 14: 6 linears, 3.1s
+[15:45:43]   wanda block 15: 7 linears, 3.2s
+[15:45:46]   wanda block 16: 6 linears, 3.4s
+[15:45:50]   wanda block 17: 6 linears, 3.6s
+[15:45:53]   wanda block 18: 6 linears, 3.8s
+[15:45:57]   wanda block 19: 7 linears, 4.0s
+[15:46:01]   wanda block 20: 6 linears, 4.2s
+[15:46:06]   wanda block 21: 6 linears, 4.4s
+[15:46:10]   wanda block 22: 6 linears, 4.6s
+[15:46:15]   wanda block 23: 7 linears, 4.7s
+[15:46:16] mask: 150 linears, kept 248,512,512/497,025,024 = 0.5000, sha256 3f3a0dfee9c6e249
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<01:10,  4.55it/s]Loading weights:  11%|█▏        | 36/320 [00:00<00:02, 104.16it/s]Loading weights:  17%|█▋        | 53/320 [00:00<00:02, 101.23it/s]Loading weights:  23%|██▎       | 75/320 [00:00<00:02, 94.59it/s] Loading weights:  28%|██▊       | 89/320 [00:00<00:02, 96.17it/s]Loading weights:  31%|███▏      | 100/320 [00:01<00:02, 91.86it/s]Loading weights:  36%|███▌      | 114/320 [00:01<00:02, 91.46it/s]Loading weights:  40%|████      | 128/320 [00:01<00:02, 90.50it/s]Loading weights:  44%|████▍     | 142/320 [00:01<00:02, 87.61it/s]Loading weights:  48%|████▊     | 153/320 [00:01<00:01, 90.63it/s]Loading weights:  52%|█████▏    | 167/320 [00:01<00:01, 89.62it/s]Loading weights:  57%|█████▋    | 181/320 [00:02<00:01, 87.38it/s]Loading weights:  61%|██████    | 195/320 [00:02<00:01, 90.68it/s]Loading weights:  64%|██████▍   | 205/320 [00:02<00:01, 92.37it/s]Loading weights:  69%|██████▉   | 220/320 [00:02<00:01, 87.12it/s]Loading weights:  73%|███████▎  | 234/320 [00:02<00:01, 85.35it/s]Loading weights:  78%|███████▊  | 248/320 [00:02<00:00, 86.76it/s]Loading weights:  81%|████████  | 258/320 [00:02<00:00, 88.72it/s]Loading weights:  85%|████████▌ | 273/320 [00:03<00:00, 87.34it/s]Loading weights:  90%|████████▉ | 287/320 [00:03<00:00, 85.32it/s]Loading weights:  94%|█████████▍| 301/320 [00:03<00:00, 90.16it/s]Loading weights:  97%|█████████▋| 311/320 [00:03<00:00, 90.65it/s]Loading weights: 100%|██████████| 320/320 [00:03<00:00, 90.74it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[15:47:12] dense: wikitext2 ppl=13.123, c4 ppl=19.971
+[15:47:12] wrote /anvil/scratch/x-fyang9/lightswitch/work/results/dense.json
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<01:53,  2.82it/s]Loading weights:  17%|█▋        | 53/320 [00:00<00:02, 132.23it/s]Loading weights:  23%|██▎       | 74/320 [00:00<00:01, 150.22it/s]Loading weights:  30%|██▉       | 95/320 [00:00<00:02, 101.08it/s]Loading weights:  34%|███▍      | 110/320 [00:01<00:02, 101.86it/s]Loading weights:  39%|███▉      | 124/320 [00:01<00:01, 108.55it/s]Loading weights:  43%|████▎     | 138/320 [00:01<00:01, 98.67it/s] Loading weights:  47%|████▋     | 150/320 [00:01<00:01, 92.60it/s]Loading weights:  50%|█████     | 161/320 [00:01<00:01, 84.24it/s]Loading weights:  56%|█████▋    | 180/320 [00:01<00:01, 106.41it/s]Loading weights:  60%|██████    | 193/320 [00:01<00:01, 91.67it/s] Loading weights:  64%|██████▍   | 204/320 [00:02<00:01, 77.68it/s]Loading weights:  67%|██████▋   | 213/320 [00:02<00:01, 77.81it/s]Loading weights:  73%|███████▎  | 234/320 [00:02<00:01, 83.06it/s]Loading weights:  78%|███████▊  | 248/320 [00:02<00:00, 84.89it/s]Loading weights:  81%|████████  | 258/320 [00:02<00:00, 87.87it/s]Loading weights:  85%|████████▌ | 273/320 [00:02<00:00, 84.54it/s]Loading weights:  90%|████████▉ | 287/320 [00:03<00:00, 84.58it/s]Loading weights:  94%|█████████▍| 301/320 [00:03<00:00, 82.93it/s]Loading weights:  99%|█████████▉| 318/320 [00:03<00:00, 98.66it/s]Loading weights: 100%|██████████| 320/320 [00:03<00:00, 92.89it/s]
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[15:47:52] sparse: wikitext2 ppl=76.539, c4 ppl=100.116
+[15:47:52] wrote /anvil/scratch/x-fyang9/lightswitch/work/results/sparse.json
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:01<10:31,  1.98s/it]Loading weights:  17%|█▋        | 53/320 [00:02<00:07, 35.18it/s]Loading weights:  25%|██▌       | 81/320 [00:02<00:04, 48.11it/s]Loading weights:  31%|███▏      | 100/320 [00:02<00:04, 53.83it/s]Loading weights:  36%|███▌      | 115/320 [00:02<00:03, 59.66it/s]Loading weights:  40%|████      | 128/320 [00:02<00:03, 63.97it/s]Loading weights:  46%|████▌     | 146/320 [00:03<00:02, 80.09it/s]Loading weights:  50%|█████     | 160/320 [00:03<00:03, 44.80it/s]Loading weights:  53%|█████▎    | 170/320 [00:03<00:02, 50.25it/s]Loading weights:  57%|█████▋    | 181/320 [00:04<00:03, 38.68it/s]Loading weights:  62%|██████▎   | 200/320 [00:04<00:02, 52.00it/s]Loading weights:  65%|██████▌   | 209/320 [00:04<00:01, 56.29it/s]Loading weights:  69%|██████▉   | 220/320 [00:04<00:01, 61.38it/s]Loading weights:  73%|███████▎  | 234/320 [00:04<00:01, 68.52it/s]Loading weights:  78%|███████▊  | 248/320 [00:05<00:00, 74.03it/s]Loading weights:  81%|████████  | 258/320 [00:05<00:00, 77.12it/s]Loading weights:  85%|████████▌ | 273/320 [00:05<00:00, 79.77it/s]Loading weights:  90%|████████▉ | 287/320 [00:05<00:00, 80.88it/s]Loading weights:  94%|█████████▍| 301/320 [00:05<00:00, 84.71it/s]Loading weights:  97%|█████████▋| 311/320 [00:05<00:00, 87.72it/s]Loading weights: 100%|██████████| 320/320 [00:05<00:00, 55.10it/s]
+[15:48:15]   arm=init0 trainable=248,512,512 steps=8 tokens/step=16,384 total_tokens=131,072 warmup=1
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[15:49:37]   step=1 loss=4.113 lr=5e-05 gnorm=20.87 tok_per_s=200.9 elapsed_s=81.56 max_mem_gb=22.43
+[15:49:38]   step=2 loss=4.55 lr=5e-05 gnorm=17.86 tok_per_s=1.217e+04 elapsed_s=82.91 max_mem_gb=26.14
+[15:49:39]   step=3 loss=4.211 lr=4.777e-05 gnorm=12.25 tok_per_s=1.044e+04 elapsed_s=84.48 max_mem_gb=26.14
+[15:49:41]   step=4 loss=3.94 lr=4.153e-05 gnorm=5.139 tok_per_s=1.202e+04 elapsed_s=85.84 max_mem_gb=26.14
+[15:49:42]   step=5 loss=3.989 lr=3.251e-05 gnorm=7.104 tok_per_s=1.229e+04 elapsed_s=87.17 max_mem_gb=26.14
+[15:49:44]   step=6 loss=4.009 lr=2.249e-05 gnorm=6.224 tok_per_s=1.229e+04 elapsed_s=88.51 max_mem_gb=26.14
+[15:49:45]   step=7 loss=4.037 lr=1.347e-05 gnorm=3.802 tok_per_s=1.213e+04 elapsed_s=89.86 max_mem_gb=26.14
+[15:49:46]   step=8 loss=3.698 lr=7.228e-06 gnorm=3.729 tok_per_s=1.235e+04 elapsed_s=91.18 max_mem_gb=26.14
+[15:49:50] verify: {'kept_bitwise_unchanged': True, 'kept_changed_frac': 0.0, 'free_changed_vs_original_frac': 1.0, 'free_nonzero_frac': 0.9999711563818565}
+[15:49:52] ON : wikitext2 ppl=33.982, c4 ppl=48.301
+[15:49:54] OFF: wikitext2 ppl=66.188, c4 ppl=105.926
+[15:49:54] wrote /anvil/scratch/x-fyang9/lightswitch/work/results/init0_smoke.json
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:01<07:34,  1.43s/it]Loading weights:  25%|██▌       | 81/320 [00:01<00:03, 69.63it/s]Loading weights:  35%|███▍      | 111/320 [00:01<00:02, 76.00it/s]Loading weights:  41%|████▏     | 132/320 [00:02<00:02, 75.53it/s]Loading weights:  46%|████▋     | 148/320 [00:02<00:02, 78.66it/s]Loading weights:  50%|█████     | 161/320 [00:02<00:02, 78.87it/s]Loading weights:  57%|█████▋    | 181/320 [00:02<00:01, 77.50it/s]Loading weights:  61%|██████    | 195/320 [00:02<00:01, 83.00it/s]Loading weights:  64%|██████▍   | 206/320 [00:03<00:01, 83.89it/s]Loading weights:  69%|██████▉   | 220/320 [00:03<00:01, 82.01it/s]Loading weights:  73%|███████▎  | 234/320 [00:03<00:01, 84.19it/s]Loading weights:  78%|███████▊  | 248/320 [00:03<00:00, 85.88it/s]Loading weights:  81%|████████  | 258/320 [00:03<00:00, 88.32it/s]Loading weights:  85%|████████▌ | 273/320 [00:03<00:00, 91.63it/s]Loading weights:  90%|████████▉ | 287/320 [00:03<00:00, 87.77it/s]Loading weights:  94%|█████████▍| 301/320 [00:04<00:00, 89.31it/s]Loading weights:  97%|█████████▋| 311/320 [00:04<00:00, 90.49it/s]Loading weights: 100%|██████████| 320/320 [00:04<00:00, 75.34it/s]
+[15:50:28]   arm=initorig trainable=248,512,512 steps=8 tokens/step=16,384 total_tokens=131,072 warmup=1
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[15:50:33]   step=1 loss=2.591 lr=5e-05 gnorm=2.605 tok_per_s=3636 elapsed_s=4.506 max_mem_gb=22.44
+[15:50:34]   step=2 loss=3.118 lr=5e-05 gnorm=3.746 tok_per_s=1.216e+04 elapsed_s=5.854 max_mem_gb=26.15
+[15:50:35]   step=3 loss=3.104 lr=4.777e-05 gnorm=3.608 tok_per_s=1.211e+04 elapsed_s=7.206 max_mem_gb=26.15
+[15:50:37]   step=4 loss=2.977 lr=4.153e-05 gnorm=2.692 tok_per_s=1.207e+04 elapsed_s=8.564 max_mem_gb=26.15
+[15:50:38]   step=5 loss=3.015 lr=3.251e-05 gnorm=2.934 tok_per_s=9623 elapsed_s=10.27 max_mem_gb=26.15
+[15:50:40]   step=6 loss=3.05 lr=2.249e-05 gnorm=2.956 tok_per_s=1.232e+04 elapsed_s=11.6 max_mem_gb=26.15
+[15:50:41]   step=7 loss=3.181 lr=1.347e-05 gnorm=2.809 tok_per_s=1.217e+04 elapsed_s=12.94 max_mem_gb=26.15
+[15:50:42]   step=8 loss=2.867 lr=7.228e-06 gnorm=2.653 tok_per_s=1.236e+04 elapsed_s=14.27 max_mem_gb=26.15
+[15:50:51] verify: {'kept_bitwise_unchanged': True, 'kept_changed_frac': 0.0, 'free_changed_vs_original_frac': 0.9999701986835978, 'free_nonzero_frac': 1.0}
+[15:50:52] ON : wikitext2 ppl=13.591, c4 ppl=21.509
+[15:50:55] OFF: wikitext2 ppl=66.188, c4 ppl=105.926
+[15:50:55] wrote /anvil/scratch/x-fyang9/lightswitch/work/results/initorig_smoke.json
+Loading weights:   0%|          | 0/320 [00:00<?, ?it/s]Loading weights:   0%|          | 1/320 [00:00<03:55,  1.35it/s]Loading weights:  25%|██▌       | 80/320 [00:00<00:01, 127.38it/s]Loading weights:  38%|███▊      | 123/320 [00:01<00:01, 115.22it/s]Loading weights:  47%|████▋     | 151/320 [00:01<00:01, 101.67it/s]Loading weights:  54%|█████▍    | 172/320 [00:01<00:01, 102.15it/s]Loading weights:  59%|█████▉    | 189/320 [00:02<00:01, 100.35it/s]Loading weights:  64%|██████▍   | 204/320 [00:02<00:01, 92.19it/s] Loading weights:  68%|██████▊   | 216/320 [00:02<00:01, 95.84it/s]Loading weights:  73%|███████▎  | 234/320 [00:02<00:00, 86.29it/s]Loading weights:  78%|███████▊  | 248/320 [00:02<00:00, 90.86it/s]Loading weights:  81%|████████  | 259/320 [00:02<00:00, 89.20it/s]Loading weights:  85%|████████▌ | 273/320 [00:02<00:00, 94.80it/s]Loading weights:  90%|████████▉ | 287/320 [00:03<00:00, 93.72it/s]Loading weights:  94%|█████████▍| 301/320 [00:03<00:00, 91.27it/s]Loading weights:  98%|█████████▊| 312/320 [00:03<00:00, 93.86it/s]Loading weights: 100%|██████████| 320/320 [00:03<00:00, 94.01it/s]
+[15:51:22]   arm=fullft trainable=497,025,024 steps=8 tokens/step=16,384 total_tokens=131,072 warmup=1
+[transformers] `causal_conv1d_fn` is falling back to its reference PyTorch implementation because `causal_conv1d` is not installed. This is correct but much slower; install `causal_conv1d` for the optimized kernel.
+[15:51:25]   step=1 loss=2.591 lr=5e-05 gnorm=4.298 tok_per_s=6881 elapsed_s=2.381 max_mem_gb=21.96
+[15:51:26]   step=2 loss=3.375 lr=5e-05 gnorm=15.68 tok_per_s=1.238e+04 elapsed_s=3.705 max_mem_gb=25.67
+[15:51:28]   step=3 loss=3.398 lr=4.777e-05 gnorm=18.76 tok_per_s=1.184e+04 elapsed_s=5.089 max_mem_gb=25.67
+[15:51:29]   step=4 loss=3.196 lr=4.153e-05 gnorm=6.876 tok_per_s=1.22e+04 elapsed_s=6.432 max_mem_gb=25.67
+[15:51:30]   step=5 loss=3.212 lr=3.251e-05 gnorm=5.784 tok_per_s=1.245e+04 elapsed_s=7.748 max_mem_gb=25.67
+[15:51:32]   step=6 loss=3.222 lr=2.249e-05 gnorm=5.426 tok_per_s=1.232e+04 elapsed_s=9.079 max_mem_gb=25.67
+[15:51:33]   step=7 loss=3.344 lr=1.347e-05 gnorm=5.589 tok_per_s=1.195e+04 elapsed_s=10.45 max_mem_gb=25.67
+[15:51:34]   step=8 loss=2.987 lr=7.228e-06 gnorm=4.666 tok_per_s=1.252e+04 elapsed_s=11.76 max_mem_gb=25.67
+[15:51:47] verify: {'kept_bitwise_unchanged': False, 'kept_changed_frac': 0.9999693938951452, 'free_changed_vs_original_frac': 0.9999705407186903, 'free_nonzero_frac': 1.0}
+[15:51:49] ON : wikitext2 ppl=15.591, c4 ppl=24.665
+[15:51:50] OFF: wikitext2 ppl=64.763, c4 ppl=97.701
+[15:51:50] wrote /anvil/scratch/x-fyang9/lightswitch/work/results/fullft_smoke.json
+run             switch            c4 ppl   wikitext2 ppl
+dense           -                 19.971          13.123
+fullft_smoke    ON                24.665          15.591
+fullft_smoke    OFF               97.701          64.763
+init0_smoke     ON                48.301          33.982
+init0_smoke     OFF              105.926          66.188
+initorig_smoke  ON                21.509          13.591
+initorig_smoke  OFF              105.926          66.188
+sparse          -                100.116          76.539
+fullft_smoke: kept bit-identical=False, free slots nonzero=1.000, tokens=131,072, 0.2 min
+init0_smoke: kept bit-identical=True, free slots nonzero=1.000, tokens=131,072, 1.5 min
+initorig_smoke: kept bit-identical=True, free slots nonzero=1.000, tokens=131,072, 0.2 min
+SMOKE_OK
