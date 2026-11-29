@@ -1,0 +1,28 @@
+{
+  "mode": "dense",
+  "model": "Qwen/Qwen3.5-0.8B-Base",
+  "ppl": {
+    "wikitext2": {
+      "ppl": 13.123412196644615,
+      "nll": 2.5743978256658187,
+      "windows": 145,
+      "tokens": 296815
+    },
+    "c4": {
+      "ppl": 19.97058338914069,
+      "nll": 2.9942603602779743,
+      "windows": 256,
+      "tokens": 524032
+    }
+  },
+  "eval_seconds": 70.58530521392822,
+  "env": {
+    "host": "lightswitch-init0-1129-r3-6lwsx",
+    "torch": "2.11.0+cu128",
+    "python": "3.12.16",
+    "slurm_job": null,
+    "transformers": "5.24.1",
+    "fla": "0.6.0",
+    "gpu": "NVIDIA GeForce RTX 3090"
+  }
+}

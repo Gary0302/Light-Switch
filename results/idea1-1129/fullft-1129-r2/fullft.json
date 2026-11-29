@@ -1,0 +1,67 @@
+{
+  "arm": "fullft",
+  "model": "Qwen/Qwen3.5-0.8B-Base",
+  "mask_sha256": "3f3a0dfee9c6e249bebad7c40efcee35cb03e4702cb46db9ec8d0766a9fd2370",
+  "hparams": {
+    "lr": 5e-05,
+    "micro_bs": 1,
+    "grad_accum": 32,
+    "seqlen": 2048,
+    "max_steps": null,
+    "warmup_frac": 0.05,
+    "clip": 1.0,
+    "seed": 0,
+    "grad_ckpt": false
+  },
+  "train": {
+    "arm": "fullft",
+    "steps": 1525,
+    "tokens": 99942400,
+    "trainable": 497025024,
+    "train_seconds": 17771.714061498642,
+    "max_mem_gb": 17.694068431854248
+  },
+  "verify": {
+    "kept_bitwise_unchanged": false,
+    "kept_changed_frac": 0.999970673508785,
+    "free_changed_vs_original_frac": 0.9999710034720505,
+    "free_nonzero_frac": 1.0
+  },
+  "ppl_on": {
+    "wikitext2": {
+      "ppl": 14.764047024773573,
+      "nll": 2.692194970259779,
+      "windows": 145,
+      "tokens": 296815
+    },
+    "c4": {
+      "ppl": 19.355744052826154,
+      "nll": 2.962989225699719,
+      "windows": 256,
+      "tokens": 524032
+    }
+  },
+  "ppl_off": {
+    "wikitext2": {
+      "ppl": 58.77317598006382,
+      "nll": 4.073685560002653,
+      "windows": 145,
+      "tokens": 296815
+    },
+    "c4": {
+      "ppl": 73.54870893979842,
+      "nll": 4.297947893389622,
+      "windows": 256,
+      "tokens": 524032
+    }
+  },
+  "env": {
+    "host": "lightswitch-fullft-1129-r2-vn66l",
+    "torch": "2.11.0+cu128",
+    "python": "3.12.16",
+    "slurm_job": null,
+    "transformers": "5.24.1",
+    "fla": "0.6.0",
+    "gpu": "NVIDIA GeForce RTX 3090"
+  }
+}

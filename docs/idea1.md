@@ -1,9 +1,73 @@
 # Idea 1: train the free slots of a 2:4 sparse model
 
-Status (2026-11-29): pipeline checked on CPU (Mac, small sizes) and on GPU (NRP
-RTX 3090, full data). The three training arms are running on NRP 3090s
-(`nrp/arm-job.yaml`). The Anvil smoke job is still queued. No training results
-yet.
+Status (2026-11-29): first full run done (three arms, one seed, one learning
+rate, 100M C4 tokens each, NRP RTX 3090s). Results below.
+
+## Results (2026-11-29)
+
+Qwen3.5-0.8B-Base, Wanda 2:4 mask sha256 `3f3a0dfee9c6e249…` (identical in all
+three Jobs and in the smoke), 99,942,400 C4 training tokens per arm (1,525
+steps × 65,536), lr 5e-5, seed 0. Perplexity on the full WikiText-2 test set
+(145 × 2048) and 256 × 2048 tokens of C4 validation.
+
+| Run | Switch | WikiText-2 PPL | C4 PPL | Kept weights bit-identical |
+|---|---|---|---|---|
+| dense (original) | – | 13.123 | 19.971 | – |
+| sparse (Wanda 2:4) | – | 76.534 | 100.111 | – |
+| `init0` | ON | 18.235 | 22.793 | yes |
+| `init0` | OFF | 76.534 | 100.111 | yes |
+| `initorig` | ON | **13.917** | **19.231** | yes |
+| `initorig` | OFF | 76.534 | 100.111 | yes |
+| `fullft` (control) | ON | 14.764 | 19.356 | no |
+| `fullft` (control) | OFF | 58.773 | 73.549 | no |
+
+Training loss at the same steps (every arm sees the same batches in the same
+order):
+
+| Step | `init0` | `initorig` | `fullft` |
+|---|---|---|---|
+| 100 | 3.452 | 3.045 | 3.108 |
+| 500 | 3.210 | 2.984 | 3.047 |
+| 1000 | 3.142 | 2.964 | 2.994 |
+| 1500 | 3.069 | 2.904 | 2.913 |
+
+What this shows:
+
+- **The switch works.** For both free-slot arms every kept weight is
+  bit-identical after 1,525 steps, and switching OFF reproduces the sparse
+  model's perplexity exactly (76.534 / 100.111). One tensor really holds the
+  sparse model and a trained dense model.
+- **From zero (`init0`), the free slots rebuild most of the gap.** ON goes from
+  the sparse 76.5 / 100.1 to 18.2 / 22.8: 92 % of the WikiText-2 gap and 96 % of
+  the C4 gap to the original dense model are closed. It is still 39 % (WikiText-2)
+  and 14 % (C4) worse than the original dense model. Its loss was still falling
+  at the end with the learning rate already at its 10 % floor, so more tokens or
+  a higher learning rate would likely help.
+- **From the pruned values (`initorig`), ON is the best model of the run.** C4
+  (the training distribution) improves 3.7 % over the original dense model
+  (19.23 vs 19.97); WikiText-2 (out of distribution) gets 6.1 % worse
+  (13.92 vs 13.12), the usual drift from continued training on C4.
+- **Freezing half of the weights did not cost anything here; it helped.**
+  `initorig` beats `fullft` on both sets (19.23 vs 19.36 on C4, 13.92 vs 14.76
+  on WikiText-2) and drifts half as much on WikiText-2, with the same data,
+  steps and learning rate. `fullft` trains twice as many weights at the same
+  learning rate, so part of this may be the learning rate rather than the
+  constraint.
+- `fullft` OFF (kept positions of the fully trained model) is better than the
+  original sparse model (58.8 / 73.5 vs 76.5 / 100.1), but it is a different
+  model: there is no way back to the original sparse model.
+
+Limits: one seed and one learning rate (no sweep), so differences of a few
+percent between arms are not established. C4 is both the training and one of
+the evaluation distributions. No downstream tasks yet, only perplexity. No
+router yet: ON and OFF are evaluated as two whole models.
+
+Runs: NRP Jobs `lightswitch-initorig-1129-r1` (uicnrp-fiona2, 5.3 h),
+`lightswitch-init0-1129-r3` and `lightswitch-fullft-1129-r2`
+(k8s-chase-ci-07, about 5 h each), all RTX 3090, torch 2.11.0+cu128,
+transformers 5.24.1, flash-linear-attention 0.6.0, code commit `92fd972`.
+Three earlier attempts were lost to a thermally throttled GPU and a node / CephFS
+failure; see `nrp/task.yaml`.
 
 ## Question
 
