@@ -9,7 +9,10 @@
 # the three arms can be compared), then trains its arm for one pass over 100M tokens:
 # 1,525 steps x 65,536 tokens (micro-batch 1 x accum 32 on a 24 GB card), lr 5e-5.
 # The init0 Job also writes the dense and sparse baselines.
-# Heavy files stay in emptyDir; results and train logs (KB) stream to exp-storage.
+# Everything stays in the pod's emptyDir: no PVC is mounted, because a CephFS
+# hiccup on the node killed two runs mid-training (2026-11-29). On exit the Job
+# prints every result JSON and the train log between "=== FILE ..." markers;
+# fetch them with `kubectl logs` before the pod is garbage-collected (7 days).
 apiVersion: batch/v1
 kind: Job
 metadata:
@@ -35,9 +38,17 @@ spec:
           export HF_HOME=/scratch/hf_home UV_CACHE_DIR=/scratch/uv_cache TRITON_CACHE_DIR=/scratch/triton
           export TOKENIZERS_PARALLELISM=true PYTHONUNBUFFERED=1
           W=/scratch/work
-          mkdir -p "$RESULTS/results" "$RESULTS/runs" "$W"
-          ln -s "$RESULTS/results" "$W/results"   # result JSONs and train logs go straight to the PVC
-          ln -s "$RESULTS/runs" "$W/runs"
+          RESULTS=/scratch/out   # pod-local: no PVC in the training path (see nrp/task.yaml repairs)
+          mkdir -p "$RESULTS" "$W"
+          # On any exit, print every result file to stdout; fetch them with kubectl logs.
+          dump() {
+            echo "=== DUMP $(date -u +%FT%TZ) ==="
+            for f in "$W"/results/*.json "$W"/runs/*/train_log.jsonl "$W"/data/meta.json; do
+              if [ -f "$f" ]; then echo "=== FILE ${f#"$W"/} ==="; cat "$f"; echo; fi
+            done
+            echo "=== DUMP END ==="
+          }
+          trap dump EXIT
           echo "=== start $(date -u +%FT%TZ) node=$NODE_NAME arm=$ARM commit=$COMMIT ==="
 
           python3 - <<'PY'
@@ -108,8 +119,6 @@ spec:
           value: "__ARM__"
         - name: COMMIT
           value: "92fd9725a58c480a7057c69bb33e11939cc3eee2"
-        - name: RESULTS
-          value: /workspace/lightswitch/results-1129-__ARM__-__R__   # never reuse a finished root
         - name: MIN_VRAM_GB
           value: "23"
         - name: PYTORCH_CUDA_ALLOC_CONF
@@ -128,14 +137,9 @@ spec:
             ephemeral-storage: "45Gi"
             nvidia.com/gpu: "1"
         volumeMounts:
-        - name: exp-storage
-          mountPath: /workspace
         - name: scratch
           mountPath: /scratch
       volumes:
-      - name: exp-storage
-        persistentVolumeClaim:
-          claimName: exp-storage
       - name: scratch
         emptyDir: {sizeLimit: 40Gi}
       affinity:
