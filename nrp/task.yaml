@@ -1,0 +1,87 @@
+# Offload task file (nrp-gpu-offload skill). Update `status` after every step.
+version: 1
+name: lightswitch_idea1_smoke_nrp
+owner: Gary (asked 2026-11-29 to run on NRP in parallel with Anvil); code on the MacBook worktree
+created: 2026-11-29
+
+goal: |
+  Pipeline check for Light-Switch Idea 1 on a 48 GB NRP card, in parallel with
+  the Anvil gpu-debug job 22466138 that runs the same stages (anvil/smoke.sbatch).
+  Stages: prepare -> Wanda 2:4 mask -> dense and sparse PPL (full eval sets)
+  -> three arms (init0, initorig, fullft) x 8 steps with the switch check.
+  Smoke numbers are not results; the run measures VRAM, throughput and checks
+  that every stage works on CUDA with the fla kernels.
+
+origin:
+  host: local MacBook
+  code: [scripts/idea1.py, lightswitch/*.py]
+  code_source: "codeload.github.com/Gary0302/Light-Switch tarball at a fixed commit (public fork)"
+  data: "downloaded inside the pod from the HF Hub (allenai/c4, Salesforce/wikitext, Qwen/Qwen3.5-0.8B-Base)"
+  results_back_to: local only
+
+do_not_modify:
+  - exp-storage contents outside /workspace/lightswitch (97% full; holds ULM results)
+  - ulm-* Jobs and ulm-storage
+
+software:
+  image: python:3.12-slim-bookworm
+  pins:
+    torch: "2.11.0+cu128"
+    transformers: "5.24.1"
+    flash-linear-attention: "0.6.0"
+    fla-core: "0.6.0"
+    huggingface_hub: "2.5.0"
+    numpy: "2.5.5"
+    pyarrow: "26.0.1"
+    safetensors: "0.8.0"
+    tokenizers: "0.23.3"
+  note: same pins as the Anvil venv (/anvil/scratch/x-fyang9/lightswitch/venv)
+  hard_stops: ["torch/transformers/fla version != pin", "VRAM < 40 GB", "no CUDA"]
+
+nrp_deployment:
+  context: nautilus
+  namespace: garyyang
+  pvc: exp-storage                  # only small results (JSON, logs) go here
+  remote_root: /workspace/lightswitch
+  heavy_files: emptyDir /scratch (venv, HF cache, tokens, mask); gone when the pod ends
+  jobs:
+    - name: lightswitch-smoke-1129-r1
+      gpu: nvidia.com/rtxa6000
+      cpu: 1
+      memory: 24Gi
+      min_vram_gb: 40
+      results_root: /workspace/lightswitch/results-1129-smoke-r1
+      chain: [prepare, mask, eval_dense, eval_sparse, train_init0, train_initorig, train_fullft]
+      expected_wall_h: 1
+
+runs:
+  - {run: smoke, data: "128x2048 calib, 5M train tokens, full WikiText-2 + 256x2048 C4 eval", train: "8 steps, micro-bs 2 x accum 4, lr 5e-5", seed: 0}
+
+steps:
+  - {id: 1_preflight,   status: DONE, note: "2026-11-29: context nautilus, quota a100+ = 0, A6000 3 free, 1 fits at 1 CPU / 12Gi (nrp-01.csumb.edu)"}
+  - {id: 2_stage,       status: SKIPPED, note: "no stage pod: code from a pinned GitHub tarball, data from the Hub inside the pod"}
+  - {id: 3_smoke,       status: RUNNING, note: "A6000 r1/r2 never scheduled (deleted); running lightswitch-smoke3090-1129-r1 on a 3090, see repairs"}
+  - {id: 4_production,  status: PENDING, note: "decide after smoke: Anvil gpu vs NRP A6000 per arm"}
+  - {id: 5_fetch,       status: PENDING, note: "kubectl logs + small results on exp-storage"}
+  - {id: 7_report,      status: PENDING, note: "infra outcome and scientific outcome stated separately"}
+
+success_criteria:
+  per_run: ["results/*.json for dense, sparse and the 3 smoke arms", "init0/initorig: kept_bitwise_unchanged true and OFF ppl == sparse ppl"]
+  overall: ["chain DONE", "peak VRAM and tokens/s recorded"]
+
+on_failure:
+  oom: "new Job name with micro-bs 1, record as a repair"
+  pending: "check Events and free cards; switch card type only as a recorded repair"
+  version_mismatch: "hard stop"
+
+status:
+  last_checked: 2026-11-29
+  overall: RUNNING
+  per_job:
+    lightswitch-smoke-1129-r1: {state: deleted while Pending, reason: "FailedScheduling: no A6000 node with room (1 Insufficient ephemeral-storage, 17 cpu, 25 memory, 2 too many pods)"}
+    lightswitch-smoke-1129-r2: {state: deleted while Pending, reason: "same, without the ephemeral-storage line; every A6000 node short of CPU, memory or pod slots"}
+    lightswitch-smoke3090-1129-r1: {pod: lightswitch-smoke3090-1129-r1-rzxbt, node: hcc-chase-shor-c4715.unl.edu, gpu: RTX 3090 24 GB, state: Running, started: 2026-11-29}
+  results: {}
+  repairs:
+    - "r1 -> r2: ephemeral-storage request 20Gi -> 4Gi (limit stays 45Gi); new results root results-1129-smoke-r2"
+    - "A6000 -> RTX 3090 (nrp/smoke-3090-job.yaml): generic nvidia.com/gpu + product affinity, 4 CPU / 24Gi, MIN_VRAM_GB 23, train smoke at micro-bs 1 x accum 8 (same 16k tokens/step), plus a non-fatal micro-bs 2 probe; results root results-1129-smoke3090-r1"
