@@ -1,7 +1,9 @@
 # Idea 1: train the free slots of a 2:4 sparse model
 
-Status: pipeline built and checked on CPU (Mac, small sizes). GPU smoke test on
-Anvil next, then the three training arms. No real results yet.
+Status (2026-11-29): pipeline checked on CPU (Mac, small sizes) and on GPU (NRP
+RTX 3090, full data). The three training arms are running on NRP 3090s
+(`nrp/arm-job.yaml`). The Anvil smoke job is still queued. No training results
+yet.
 
 ## Question
 
@@ -121,3 +123,38 @@ numbers only check the plumbing.
 - Three noisy 512-token steps at lr 1e-4 without warmup pushed `initorig` ON
   from the dense 25.5 to 47.9, so the production default became lr 5e-5 with
   65k-token steps and 5 % warmup.
+
+## GPU smoke on NRP (2026-11-29)
+
+Job `lightswitch-smoke3090-1129-r2` (`nrp/smoke-3090-job.yaml`), one RTX 3090
+(24 GB) on `suncave-3`, torch 2.11.0+cu128, transformers 5.24.1,
+flash-linear-attention 0.6.0, code at commit `92fd972`. Real calibration (128 ×
+2048) and full eval sets; 5M training tokens; each arm 8 steps of 16,384 tokens
+(micro-batch 1 × 8), lr 5e-5. Wall time 13 min. Smoke numbers, not results.
+
+| Run | Switch | WikiText-2 PPL | C4 PPL | Eval windows |
+|---|---|---|---|---|
+| dense | – | 13.123 | 19.971 | all (145 / 256) |
+| sparse (Wanda 2:4) | – | 76.534 | 100.111 | all |
+| init0, 8 steps | ON | 34.347 | 49.140 | first 16 |
+| init0, 8 steps | OFF | 66.191 | 105.946 | first 16 |
+| initorig, 8 steps | ON | 13.638 | 21.325 | first 16 |
+| initorig, 8 steps | OFF | 66.191 | 105.946 | first 16 |
+| fullft, 8 steps | ON | 16.096 | 24.525 | first 16 |
+| fullft, 8 steps | OFF | 66.243 | 97.390 | first 16 |
+
+- Mask: 248,512,512 of 497,025,024 kept, sha256 `3f3a0dfee9c6e249…`.
+- `init0` and `initorig` are two separately trained models with different
+  free-slot values, yet their OFF perplexities match to every printed digit:
+  OFF is the sparse model. `fullft` OFF differs, because its kept weights moved.
+- The OFF rows use the first 16 windows only, so they differ from the
+  full-eval `sparse` row.
+- Throughput on the 3090 at micro-batch 1: about 5,100 tokens/s, peak 18.2 GB.
+  Micro-batch 2 ran out of memory on 24 GB (22.4 GB after step 1, then a
+  further 1.9 GB request), so 24 GB cards use micro-batch 1 × accumulation 32;
+  a 40 GB A100 takes the default 2 × 16. Same 65,536 tokens per step either way.
+- Wanda 2:4 with full calibration took 3.2 min; a full dense or sparse eval
+  about 75 s.
+- Infrastructure fixes found by the smoke: Triton needs a C compiler at the
+  first kernel launch (the slim image had none), and the Job's `step` helper
+  now checks exit codes explicitly.

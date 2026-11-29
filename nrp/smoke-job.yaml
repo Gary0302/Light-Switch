@@ -82,7 +82,8 @@ spec:
             if [ -e "$RESULTS/$st.DONE" ]; then echo "=== $st already DONE, skip ==="; return 0; fi
             if [ -e "$RESULTS/$st.log" ]; then echo "=== $st has a log but no DONE; stopping ===" >&2; return 3; fi
             echo "=== $st start $(date -u +%FT%TZ) ==="
-            "$@" 2>&1 | tee "$RESULTS/$st.log"
+            # explicit check: `set -e` is off when step is called as `step ... || ...`
+            if ! "$@" 2>&1 | tee "$RESULTS/$st.log"; then echo "=== $st FAILED $(date -u +%FT%TZ) ===" >&2; save; return 1; fi
             save
             date -u +%FT%TZ > "$RESULTS/$st.DONE"
             echo "=== $st done $(date -u +%FT%TZ) ==="

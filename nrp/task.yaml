@@ -60,9 +60,9 @@ runs:
 steps:
   - {id: 1_preflight,   status: DONE, note: "2026-11-29: context nautilus, quota a100+ = 0, A6000 3 free, 1 fits at 1 CPU / 12Gi (nrp-01.csumb.edu)"}
   - {id: 2_stage,       status: SKIPPED, note: "no stage pod: code from a pinned GitHub tarball, data from the Hub inside the pod"}
-  - {id: 3_smoke,       status: RUNNING, note: "A6000 r1/r2 never scheduled (deleted); running lightswitch-smoke3090-1129-r1 on a 3090, see repairs"}
-  - {id: 4_production,  status: PENDING, note: "decide after smoke: Anvil gpu vs NRP A6000 per arm"}
-  - {id: 5_fetch,       status: PENDING, note: "kubectl logs + small results on exp-storage"}
+  - {id: 3_smoke,       status: DONE, note: "lightswitch-smoke3090-1129-r2 Complete 10:32-10:45Z on suncave-3 (3090); every stage passed; mb=2 probe OOM on 24 GB (expected)"}
+  - {id: 4_production,  status: RUNNING, note: "nrp/arm-job.yaml x {init0, initorig, fullft}, one 3090 each, submitted 10:47Z; Anvil gpu-debug smoke 22466138 still queued (not cancelled)"}
+  - {id: 5_fetch,       status: PENDING, note: "kubectl logs to work/nrp/ + results on exp-storage results-1129-<arm>-r1"}
   - {id: 7_report,      status: PENDING, note: "infra outcome and scientific outcome stated separately"}
 
 success_criteria:
@@ -81,9 +81,21 @@ status:
     lightswitch-smoke-1129-r1: {state: deleted while Pending, reason: "FailedScheduling: no A6000 node with room (1 Insufficient ephemeral-storage, 17 cpu, 25 memory, 2 too many pods)"}
     lightswitch-smoke-1129-r2: {state: deleted while Pending, reason: "same, without the ephemeral-storage line; every A6000 node short of CPU, memory or pod slots"}
     lightswitch-smoke3090-1129-r1: {pod: lightswitch-smoke3090-1129-r1-rzxbt, node: hcc-chase-shor-c4715.unl.edu, gpu: RTX 3090 24 GB, state: Failed, started: "2026-11-29T10:30Z", note: "env check passed (torch 2.11.0+cu128, 25.4 GB); prepare DONE in 24 s; mask died at the first fla/triton kernel: 'Failed to find C compiler'"}
-    lightswitch-smoke3090-1129-r2: {state: Pending, note: "same chain + apt-get install gcc libc6-dev"}
-  results: {}
+    lightswitch-smoke3090-1129-r2: {pod: lightswitch-smoke3090-1129-r2-qzzjj, node: suncave-3, gpu: RTX 3090 25.4 GB, state: Complete, started: "2026-11-29T10:32Z", finished: "2026-11-29T10:45Z", log: work/nrp/smoke3090-1129-r2.log}
+    lightswitch-init0-1129-r1: {node: hcc-chase-shor-c4715.unl.edu, gpu: RTX 3090, state: Running, started: "2026-11-29T10:47Z"}
+    lightswitch-initorig-1129-r1: {node: uicnrp-fiona2.evl.uic.edu, gpu: RTX 3090, state: Running, started: "2026-11-29T10:47Z"}
+    lightswitch-fullft-1129-r1: {node: hcc-chase-shor-c4715.unl.edu, gpu: RTX 3090, state: Running, started: "2026-11-29T10:47Z"}
+  results:
+    smoke3090-r2:
+      mask: "150 linears, 248,512,512 / 497,025,024 kept, sha256 3f3a0dfee9c6e249..."
+      dense_full: {wikitext2: 13.123, c4: 19.971}
+      sparse_full: {wikitext2: 76.534, c4: 100.111}
+      arms_8_steps_16_windows: {init0_on: [34.347, 49.140], initorig_on: [13.638, 21.325], fullft_on: [16.096, 24.525], init0_off: [66.191, 105.946], initorig_off: [66.191, 105.946], fullft_off: [66.243, 97.390]}
+      switch: "init0 and initorig kept weights bit-identical; fullft not (by design)"
+      throughput: "3090 micro-bs 1: ~5,100 tok/s, peak 18.2 GB; micro-bs 2 OOM at 22.4 GB+1.9 GB"
+      timing: "prepare 5M tokens 31 s, Wanda mask 3.2 min, full eval ~75 s per model"
   repairs:
     - "r1 -> r2: ephemeral-storage request 20Gi -> 4Gi (limit stays 45Gi); new results root results-1129-smoke-r2"
     - "A6000 -> RTX 3090 (nrp/smoke-3090-job.yaml): generic nvidia.com/gpu + product affinity, 4 CPU / 24Gi, MIN_VRAM_GB 23, train smoke at micro-bs 1 x accum 8 (same 16k tokens/step), plus a non-fatal micro-bs 2 probe; results root results-1129-smoke3090-r1"
     - "smoke3090 r1 -> r2: Triton compiles a C helper at the first kernel launch and python:3.12-slim has no gcc; install gcc + libc6-dev via apt, CC=gcc; results root results-1129-smoke3090-r2. Anvil is not affected (/usr/bin/cc and Spack gcc 11.2 present, uv Python ships Python.h)"
+    - "step(): `set -e` is ignored inside a function called as `step ... || ...`, so the failed mb=2 probe still wrote DONE. step() now checks the pipeline status explicitly (all manifests). Only the probe was affected."
