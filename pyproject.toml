@@ -1,0 +1,25 @@
+[project]
+name = "lightswitch"
+version = "0.1.0"
+description = "Light-Switch experiments: train the free slots of a sparse LLM"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.6",
+    "transformers==5.24.1",
+    "huggingface_hub",
+    "safetensors",
+    "numpy",
+    "pyarrow",
+]
+
+[project.optional-dependencies]
+# Fast Gated DeltaNet kernels for Qwen3.5 on CUDA. Without it transformers
+# falls back to a slow (but correct) PyTorch implementation.
+cuda = ["flash-linear-attention"]
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["lightswitch"]

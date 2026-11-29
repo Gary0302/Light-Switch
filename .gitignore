@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+# experiment artifacts (large; live on Anvil scratch, not in git)
+work/
+data/
+runs/
+*.pt
+*.npy
+*.safetensors
+slurm-*.out
