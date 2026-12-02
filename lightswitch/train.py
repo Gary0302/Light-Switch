@@ -3,6 +3,7 @@
 Arms
   init0     W = M*W0 (free slots start at 0), only the free slots get gradients
   initorig  W = W0   (free slots start at the pruned values), only free slots train
+  initnoise free slots start at Gaussian noise (see model.fill_free_noise), only free slots train
   fullft    W = W0, every position of the same linears trains (control: no switch)
 
 Freezing is exact: the gradient of each target weight is zeroed on kept
@@ -29,7 +30,7 @@ import torch
 from .loss import lm_nll_sum
 from .model import target_linears
 
-ARMS = ("init0", "initorig", "fullft")
+ARMS = ("init0", "initorig", "initnoise", "fullft")
 
 
 def setup_arm(model, masks, arm: str):
@@ -45,7 +46,7 @@ def setup_arm(model, masks, arm: str):
             with torch.no_grad():
                 w.mul_(keep.to(w.dtype))
         w.requires_grad_(True)
-        if arm in ("init0", "initorig"):
+        if arm != "fullft":
             hooks.append(w.register_hook(lambda g, keep=keep: g.masked_fill(keep, 0.0)))
         params.append(w)
     n_train = sum(int((~m).sum()) if arm != "fullft" else m.numel() for m in masks.values())

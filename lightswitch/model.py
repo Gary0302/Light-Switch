@@ -100,6 +100,33 @@ def fill_free_slots(model: nn.Module, masks: dict[str, torch.Tensor], source_id:
     del src
 
 
+@torch.no_grad()
+def fill_free_noise(model: nn.Module, masks: dict[str, torch.Tensor], source_id: str, scale: float, seed: int) -> dict:
+    """Free slots <- zero-mean Gaussian noise; kept slots are left alone.
+
+    Per row, the noise RMS is `scale` x the RMS of the source (dense) model's values at that
+    row's free positions, i.e. of the weights that were pruned away. scale=1 matches their size,
+    so `initnoise` vs `initorig` asks whether the pruned values matter or only their magnitude.
+    """
+    src = target_linears(load_model(source_id, "cpu"))
+    lin = target_linears(model)
+    gen, sq, n_free = None, 0.0, 0
+    for n, keep in masks.items():
+        w = lin[n].weight
+        if gen is None:
+            gen = torch.Generator(device=w.device).manual_seed(seed)
+        free = ~keep
+        s = src[n].weight.float() * free
+        rms = (s.pow(2).sum(1) / free.sum(1).clamp(min=1)).sqrt() * scale
+        noise = torch.randn(w.shape, generator=gen, device=w.device) * rms.to(w.device)[:, None]
+        fdev = free.to(w.device)
+        w.copy_(torch.where(fdev, noise.to(w.dtype), w))
+        sq += float(noise[fdev].double().pow(2).sum())
+        n_free += int(free.sum())
+    del src
+    return dict(noise_scale=scale, noise_seed=seed, noise_rms=(sq / max(1, n_free)) ** 0.5)
+
+
 def mask_stats(masks: dict[str, torch.Tensor]) -> dict:
     """Overall kept fraction, and whether every row of every linear keeps the same count."""
     kept = sum(int(m.sum()) for m in masks.values())

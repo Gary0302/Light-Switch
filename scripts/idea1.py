@@ -37,7 +37,7 @@ import torch
 
 from lightswitch import data as D
 from lightswitch.evaluate import eval_suite
-from lightswitch.model import (apply_keep, check_2of4, fill_free_slots, load_masks, load_model, mask_stats,
+from lightswitch.model import (apply_keep, check_2of4, fill_free_noise, fill_free_slots, load_masks, load_model, mask_stats,
                                masks_digest, masks_from_zeros, save_masks, snapshot, target_linears)
 from lightswitch.train import ARMS, train, verify_switch
 from lightswitch.wanda import wanda_nm
@@ -196,6 +196,10 @@ def cmd_train(a):
             log(f"free slots filled from {a.model}")
     else:
         model = load_model(a.model, dev)
+    noise = None
+    if a.arm == "initnoise":
+        noise = fill_free_noise(model, masks, a.model, a.noise_scale, a.seed)
+        log(f"free slots filled with noise: {noise}")
     original = snapshot(model, masks.keys())  # weights before any change (the start, or dense W0)
     train_tokens = np.load(a.work / "data" / "train.npy", mmap_mode="r")
     run_dir = a.work / "runs" / f"{a.arm}{a.tag}"
@@ -205,7 +209,7 @@ def cmd_train(a):
                mask_sha256=minfo["sha256"],
                hparams=dict(lr=a.lr, micro_bs=a.micro_bs, grad_accum=a.grad_accum, seqlen=a.seqlen,
                             max_steps=a.max_steps, warmup_frac=a.warmup_frac, clip=a.clip, seed=a.seed,
-                            grad_ckpt=a.grad_ckpt))
+                            grad_ckpt=a.grad_ckpt), noise=noise)
     res["train"] = train(model, masks, a.arm, train_tokens, seqlen=a.seqlen, micro_bs=a.micro_bs,
                          grad_accum=a.grad_accum, lr=a.lr, max_steps=a.max_steps, warmup_frac=a.warmup_frac,
                          clip=a.clip, seed=a.seed, log_path=run_dir / "train_log.jsonl", autocast_dtype=amp,
@@ -294,6 +298,8 @@ def main():
     s.add_argument("--grad-ckpt", action="store_true", help="activation checkpointing in the decoder")
     s.add_argument("--log-every", type=int, default=10)
     s.add_argument("--save-weights", action="store_true")
+    s.add_argument("--noise-scale", type=float, default=1.0,
+                   help="initnoise: noise RMS per row = this x RMS of the dense values pruned from that row")
     s = sub.add_parser("summary"); s.add_argument("--metric", choices=["ppl", "ppl_elsa"], default="ppl")
 
     a = ap.parse_args()

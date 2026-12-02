@@ -3,7 +3,8 @@
 # before activations), so it cannot use the 3090s; the same arms are also queued on Anvil
 # (anvil/ehws-arm.sbatch) and whichever starts first runs, the duplicate is cancelled.
 # Placeholders: __ARM__ (init0 | initorig | fullft), __R__ (attempt), __COMMIT__ (code commit),
-# __SP__ (50 | 80, sparsity tag). Submit:
+# __VAR__ (name suffix of a variant, e.g. -s1; empty otherwise), __EXTRA__ (extra train args,
+# e.g. --tag _s1 --noise-scale 1.0 for initnoise; empty otherwise), __SP__ (50 | 80, sparsity tag). Submit:
 #   for a in init0 initorig fullft; do
 #     sed -e "s/__ARM__/$a/g" -e "s/__R__/r1/g" -e "s/__COMMIT__/<sha>/g" -e "s/__SP__/80/g" \
 #         nrp/ehws13b-arm-job.yaml | kubectl apply -f -
@@ -14,16 +15,16 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: lightswitch-ehws13b__SP__-__ARM__-1202-__R__
+  name: lightswitch-ehws13b__SP__-__ARM____VAR__-1202-__R__
   namespace: garyyang
-  labels: {app: lightswitch, chain: ehws13b__SP__-__ARM__}
+  labels: {app: lightswitch, chain: ehws13b__SP__-__ARM____VAR__}
 spec:
   backoffLimit: 0
   activeDeadlineSeconds: 259200      # 3 days, includes Pending time
   ttlSecondsAfterFinished: 604800
   template:
     metadata:
-      labels: {app: lightswitch, chain: ehws13b__SP__-__ARM__}
+      labels: {app: lightswitch, chain: ehws13b__SP__-__ARM____VAR__}
     spec:
       restartPolicy: Never
       containers:
@@ -108,12 +109,14 @@ spec:
             step eval_dense  $P eval --mode dense
             step eval_sparse $P eval --mode sparse
           fi
-          step "train_$ARM" $P train --arm "$ARM" --micro-bs 1 --grad-accum 32 --log-every 10
+          step "train_$ARM" $P train --arm "$ARM" --micro-bs 1 --grad-accum 32 --log-every 10 $TRAIN_EXTRA
           $P summary --metric ppl_elsa | tee "$RESULTS/summary.txt"
           echo "=== CHAIN $ARM DONE $(date -u +%FT%TZ) ==="
         env:
         - name: ARM
           value: "__ARM__"
+        - name: TRAIN_EXTRA
+          value: "__EXTRA__"
         - name: DENSE
           value: m-a-p/1.3B-100B-GatedDeltaNet-pure
         - name: SPARSE
