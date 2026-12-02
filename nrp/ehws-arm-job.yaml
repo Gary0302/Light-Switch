@@ -153,4 +153,4 @@ spec:
                 values: [NVIDIA-GeForce-RTX-3090]
               - key: kubernetes.io/hostname
                 operator: NotIn
-                values: [hcc-chase-shor-c4715.unl.edu, hcc-chase-shor-c4709.unl.edu]
+                values: [hcc-chase-shor-c4715.unl.edu, hcc-chase-shor-c4709.unl.edu, ry-gpu-08.sdsc.optiputer.net]

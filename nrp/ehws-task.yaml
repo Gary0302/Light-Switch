@@ -93,4 +93,8 @@ status:
       ehws50_elsa: [19.491, 21.321]    # document 19.49 / 21.32
       switch: "init0 and initorig: kept weights bit-identical after 8 steps, OFF = 19.491 / 21.321 exactly; fullft kept weights change (control)"
       speed: "about 14,800 tokens/s at micro-batch 2, peak 11.7 GB"
-  repairs: []
+  repairs:
+    - "2026-12-02T22:41Z ehws340m80-{init0,initorig,fullft} r1 -> r2: all three pods were placed on
+       ry-gpu-08.sdsc.optiputer.net and rejected at admission (UnexpectedAdmissionError: device plugin
+       'GPU is lost'); no container ever started. Resubmitted unchanged as r2 with that node added to
+       the hostname exclusion in both EHWS templates."
