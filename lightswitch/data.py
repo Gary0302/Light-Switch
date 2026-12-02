@@ -106,33 +106,41 @@ def build_eval_wikitext2(tok) -> torch.Tensor:
     return torch.tensor(tok("\n\n".join(texts))["input_ids"], dtype=torch.int64)
 
 
-def build_eval_c4(tok, n_tokens: int) -> torch.Tensor:
-    """SparseGPT convention: join validation docs with spaces, keep the first n_tokens."""
+def build_eval_c4(tok, n_tokens: int, n_docs: int | None = None) -> torch.Tensor:
+    """SparseGPT convention: join validation docs with spaces, keep the first n_tokens.
+
+    n_docs=None joins as many docs as needed. n_docs=1100 is ELSA / Wanda's exact set:
+    the first 1,100 docs, truncated to n_tokens (shorter if they hold fewer tokens).
+    """
     docs, total = [], 0
     for text in iter_c4_texts(fetch(C4_REPO, C4_VAL_FILE)):
         docs.append(text)
         total += len(text) // 3  # cheap overestimate of tokens; trimmed below
-        if total > 2 * n_tokens:
+        if (n_docs is not None and len(docs) >= n_docs) or (n_docs is None and total > 2 * n_tokens):
             break
     ids = tok(" ".join(docs))["input_ids"]
-    if len(ids) < n_tokens:
+    if n_docs is None and len(ids) < n_tokens:
         raise RuntimeError(f"C4 validation gave {len(ids)} tokens < {n_tokens}")
     return torch.tensor(ids[:n_tokens], dtype=torch.int64)
 
 
-def prepare(out_dir: Path, tok, *, n_calib: int, seqlen: int, train_tokens: int, c4_eval_windows: int, seed: int = 0):
+def prepare(out_dir: Path, tok, *, n_calib: int, seqlen: int, train_tokens: int, c4_eval_windows: int, seed: int = 0,
+            c4_eval_docs: int | None = None):
     out_dir.mkdir(parents=True, exist_ok=True)
-    print(f"calibration: {n_calib} x {seqlen}", flush=True)
-    torch.save(build_calib(tok, n_calib, seqlen, seed), out_dir / "calib.pt")
+    if n_calib > 0:  # 0 when the mask comes from an already-pruned checkpoint
+        print(f"calibration: {n_calib} x {seqlen}", flush=True)
+        torch.save(build_calib(tok, n_calib, seqlen, seed), out_dir / "calib.pt")
     print(f"train stream: {train_tokens:,} tokens", flush=True)
     np.save(out_dir / "train.npy", build_train(tok, train_tokens))
     print("eval: wikitext2 test", flush=True)
     wt = build_eval_wikitext2(tok)
     torch.save(wt, out_dir / "eval_wikitext2.pt")
-    print(f"eval: c4 validation {c4_eval_windows} x {seqlen}", flush=True)
-    torch.save(build_eval_c4(tok, c4_eval_windows * seqlen), out_dir / "eval_c4.pt")
+    print(f"eval: c4 validation {c4_eval_windows} x {seqlen}, docs={c4_eval_docs or 'as needed'}", flush=True)
+    c4 = build_eval_c4(tok, c4_eval_windows * seqlen, c4_eval_docs)
+    torch.save(c4, out_dir / "eval_c4.pt")
     meta = dict(
         n_calib=n_calib, seqlen=seqlen, train_tokens=train_tokens, c4_eval_windows=c4_eval_windows,
+        c4_eval_docs=c4_eval_docs, c4_eval_tokens=int(c4.numel()),
         seed=seed, wikitext2_tokens=int(wt.numel()), tokenizer=tok.name_or_path,
         calib_file=C4_CALIB_FILE, train_file_order=C4_TRAIN_FILES, val_file=C4_VAL_FILE, wiki_file=WIKI_TEST_FILE,
     )

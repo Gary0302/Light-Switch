@@ -1,0 +1,161 @@
+# Light-Switch Idea 1 on the EHWS sparse models (huggingface.co/ikimyaii): GPU smoke on one RTX 3090.
+# See nrp/ehws-task.yaml. Two checks in one pod:
+#   gdn1.3b  Gated DeltaNet-1.3B: mask from the EHWS-50% checkpoint's zeros, dense + sparse PPL under
+#            ELSA's protocol (fp16, first 1,100 C4 val docs), to reproduce the EHWS document
+#            (dense 10.31 / 13.76, EHWS 12.31 / 14.92). Then a 2-step init0 probe with activation
+#            checkpointing, to see whether 1.3B training fits in 24 GB (allowed to fail).
+#   gdn340m  Gated DeltaNet-340M, EHWS-50% (ALPS phase 1): dense + sparse PPL (EHWS document:
+#            16.42 / 19.94 and 19.49 / 21.32), then init0, initorig, fullft x 8 steps with the switch check.
+# Submit: kubectl apply --dry-run=server -f nrp/ehws-smoke-job.yaml && kubectl apply -f nrp/ehws-smoke-job.yaml
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: lightswitch-ehws-smoke-1202-r1
+  namespace: garyyang
+  labels: {app: lightswitch, chain: ehws-smoke}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 259200      # 3 days, includes Pending time
+  ttlSecondsAfterFinished: 604800
+  template:
+    metadata:
+      labels: {app: lightswitch, chain: ehws-smoke}
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: run
+        image: python:3.12-slim-bookworm
+        command: ["bash", "-lc"]
+        args:
+        - |
+          set -euo pipefail
+          export HF_HOME=/scratch/hf_home UV_CACHE_DIR=/scratch/uv_cache TRITON_CACHE_DIR=/scratch/triton
+          export TOKENIZERS_PARALLELISM=true PYTHONUNBUFFERED=1
+          RESULTS=/scratch/out
+          mkdir -p "$RESULTS"
+          dump() {
+            echo "=== DUMP $(date -u +%FT%TZ) ==="
+            for f in /scratch/work-*/results/*.json /scratch/work-*/runs/*/train_log.jsonl /scratch/work-*/data/meta.json; do
+              if [ -f "$f" ]; then echo "=== FILE ${f#/scratch/} ==="; cat "$f"; echo; fi
+            done
+            echo "=== DUMP END ==="
+          }
+          trap dump EXIT
+          echo "=== start $(date -u +%FT%TZ) node=$NODE_NAME commit=$COMMIT ==="
+
+          python3 - <<'PY'
+          import hashlib, io, os, tarfile, urllib.request
+          url = f"https://codeload.github.com/Gary0302/Light-Switch/tar.gz/{os.environ['COMMIT']}"
+          blob = urllib.request.urlopen(url, timeout=120).read()
+          print("code tarball", url, len(blob), "bytes sha256", hashlib.sha256(blob).hexdigest())
+          with tarfile.open(fileobj=io.BytesIO(blob)) as t:
+              t.extractall("/scratch/src", filter="data")
+          PY
+          mv /scratch/src/Light-Switch-* /scratch/code
+          cd /scratch/code
+
+          apt-get update -qq && apt-get install -y -qq --no-install-recommends gcc libc6-dev > /dev/null
+          export CC=gcc
+
+          pip install -q uv
+          uv venv -q /scratch/venv --python "$(command -v python3)"
+          source /scratch/venv/bin/activate
+          uv pip install -q --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0
+          uv pip install -q transformers==5.24.1 flash-linear-attention==0.6.0 fla-core==0.6.0 \
+              huggingface_hub==2.5.0 numpy==2.5.5 pyarrow==26.0.1 safetensors==0.8.0 tokenizers==0.23.3
+
+          python -u - <<'PY' | tee -a "$RESULTS/env-$(hostname).txt"
+          import importlib.metadata as m, os, sys, torch
+          print(f"node={os.environ.get('NODE_NAME')} python={sys.version.split()[0]} commit={os.environ['COMMIT']}")
+          print(f"torch={torch.__version__} cuda={torch.version.cuda}")
+          assert torch.cuda.is_available(), "no CUDA device visible"
+          p = torch.cuda.get_device_properties(0)
+          print(f"gpu={p.name} vram={p.total_memory/1e9:.1f}GB")
+          pins = {"torch": "2.11.0+cu128", "transformers": "5.24.1", "flash-linear-attention": "0.6.0", "fla-core": "0.6.0"}
+          for k, v in pins.items():
+              got = m.version(k)
+              print(f"{k}={got}")
+              assert got == v, f"{k} {got} != {v}"
+          need = float(os.environ.get("MIN_VRAM_GB", "0"))
+          assert p.total_memory / 1e9 >= need, f"card has < {need} GB"
+          PY
+
+          for repo in m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-50pct \
+                      m-a-p/340M-20B-GatedDeltaNet-pure-baseline ikimyaii/GatedDeltaNet-340M-semi-structured-EHWS-ALPS_phase1-50pct; do
+            python -u -c "import sys; from huggingface_hub import snapshot_download as s; print(s(sys.argv[1], allow_patterns=['*.json','*.safetensors','*.model']))" "$repo"
+          done
+          python -u scripts/idea1.py download --train-shards 1
+          export HF_HUB_OFFLINE=1
+
+          step() {
+            local st=$1; shift
+            if [ -e "$RESULTS/$st.DONE" ]; then echo "=== $st already DONE, skip ==="; return 0; fi
+            if [ -e "$RESULTS/$st.log" ]; then echo "=== $st has a log but no DONE; stopping ===" >&2; return 3; fi
+            echo "=== $st start $(date -u +%FT%TZ) ==="
+            if ! "$@" 2>&1 | tee "$RESULTS/$st.log"; then echo "=== $st FAILED $(date -u +%FT%TZ) ===" >&2; return 1; fi
+            date -u +%FT%TZ > "$RESULTS/$st.DONE"
+            echo "=== $st done $(date -u +%FT%TZ) ==="
+          }
+
+          # ---- Gated DeltaNet-1.3B: reproduce the EHWS document's numbers, then a memory probe
+          W1=/scratch/work-gdn1.3b
+          P1="python -u scripts/idea1.py --work $W1 --model m-a-p/1.3B-100B-GatedDeltaNet-pure --sparse-model ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-50pct --eval-dtype fp16"
+          step g13_prepare     $P1 prepare --n-calib 0 --train-tokens 5000000 --c4-eval-windows 256 --c4-eval-docs 1100
+          step g13_mask        $P1 mask
+          step g13_eval_dense  $P1 eval --mode dense
+          step g13_eval_sparse $P1 eval --mode sparse
+          # 1.3B fp32 weights + grads + AdamW state alone are ~21 GB; this may OOM on 24 GB (allowed).
+          $P1 --eval-max-windows 4 train --arm init0 --tag _probe --micro-bs 1 --grad-accum 2 --max-steps 2 --grad-ckpt --log-every 1 \
+            2>&1 | tee "$RESULTS/g13_probe.log" || echo "=== g13_probe FAILED (allowed) ==="
+          nvidia-smi --query-gpu=memory.used,memory.total --format=csv || true
+
+          # ---- Gated DeltaNet-340M: full switch check (same tokenizer, so the token files are shared)
+          W2=/scratch/work-gdn340m
+          mkdir -p "$W2" && ln -sfn "$W1/data" "$W2/data"
+          P2="python -u scripts/idea1.py --work $W2 --model m-a-p/340M-20B-GatedDeltaNet-pure-baseline --sparse-model ikimyaii/GatedDeltaNet-340M-semi-structured-EHWS-ALPS_phase1-50pct --eval-dtype fp16"
+          step g340_mask        $P2 mask
+          step g340_eval_dense  $P2 eval --mode dense
+          step g340_eval_sparse $P2 eval --mode sparse
+          for arm in init0 initorig fullft; do
+            step "g340_train_$arm" $P2 train --arm "$arm" --micro-bs 2 --grad-accum 4 --max-steps 8 --log-every 1
+          done
+          $P1 summary --metric ppl_elsa | tee "$RESULTS/summary-gdn1.3b.txt"
+          $P2 summary --metric ppl_elsa | tee "$RESULTS/summary-gdn340m.txt"
+          echo "=== SMOKE_OK $(date -u +%FT%TZ) ==="
+        env:
+        - name: COMMIT
+          value: "__COMMIT__"
+        - name: MIN_VRAM_GB
+          value: "23"
+        - name: PYTORCH_CUDA_ALLOC_CONF
+          value: expandable_segments:True
+        - name: NODE_NAME
+          valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
+        resources:
+          requests:
+            cpu: "2"
+            memory: "16Gi"
+            ephemeral-storage: "4Gi"
+            nvidia.com/gpu: "1"
+          limits:
+            cpu: "2"
+            memory: "16Gi"
+            ephemeral-storage: "45Gi"
+            nvidia.com/gpu: "1"
+        volumeMounts:
+        - name: scratch
+          mountPath: /scratch
+      volumes:
+      - name: scratch
+        emptyDir: {sizeLimit: 40Gi}
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: nvidia.com/gpu.product
+                operator: In
+                values: [NVIDIA-GeForce-RTX-3090]
+              - key: kubernetes.io/hostname
+                operator: NotIn
+                values: [hcc-chase-shor-c4715.unl.edu, hcc-chase-shor-c4709.unl.edu]

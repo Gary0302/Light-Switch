@@ -1,14 +1,23 @@
 #!/usr/bin/env python
-"""Idea 1 pipeline: prune to 2:4 with Wanda, train only the free slots, compare.
+"""Idea 1 pipeline: take a sparse model, train only the free slots, compare.
 
 Stages (each writes its output under --work and is skipped if already done):
 
   download   fetch raw C4 / WikiText files into the HF cache (needs internet)
   prepare    tokenize calibration, training and eval sets      -> work/data/
-  mask       Wanda 2:4 keep-mask from the calibration set       -> work/mask.pt
+  mask       keep-mask                                          -> work/mask.pt
   eval       perplexity of the dense or the sparse model        -> work/results/{dense,sparse}.json
   train      train one arm, verify the switch, eval ON and OFF  -> work/results/<arm>.json
   summary    print a table of everything in work/results/
+
+Two ways to get the sparse model:
+
+  default          prune --model to 2:4 with Wanda (mask = Wanda's choice).
+  --sparse-model   use an already-pruned checkpoint (e.g. an EHWS model from
+                   huggingface.co/ikimyaii). The mask is where its weights are
+                   nonzero, training starts from its weights, and --model is
+                   the dense model it was pruned from (the dense baseline, and
+                   the free-slot values for the initorig / fullft arms).
 """
 
 from __future__ import annotations
@@ -28,8 +37,8 @@ import torch
 
 from lightswitch import data as D
 from lightswitch.evaluate import eval_suite
-from lightswitch.model import (apply_keep, check_2of4, load_masks, load_model, save_masks, snapshot,
-                               target_linears)
+from lightswitch.model import (apply_keep, check_2of4, fill_free_slots, load_masks, load_model, mask_stats,
+                               masks_digest, masks_from_zeros, save_masks, snapshot, target_linears)
 from lightswitch.train import ARMS, train, verify_switch
 from lightswitch.wanda import wanda_nm
 
@@ -66,6 +75,22 @@ def env_info(dev) -> dict:
     return info
 
 
+def eval_precision(model, a, amp):
+    """fp16: cast the model to float16, as ELSA's evaluation does. Otherwise keep bf16 autocast."""
+    if a.eval_dtype == "fp16":
+        model.half()
+        return None
+    return amp
+
+
+def load_sparse(a, dev, minfo):
+    """Load --sparse-model and check that its zeros are exactly the saved mask."""
+    model = load_model(a.sparse_model, dev)
+    digest = masks_digest(masks_from_zeros(model))
+    assert digest == minfo["sha256"], f"{a.sparse_model} zeros {digest[:16]} != mask.pt {minfo['sha256'][:16]}"
+    return model
+
+
 def load_evals(data_dir: Path) -> dict[str, torch.Tensor]:
     return {"wikitext2": torch.load(data_dir / "eval_wikitext2.pt"), "c4": torch.load(data_dir / "eval_c4.pt")}
 
@@ -93,13 +118,25 @@ def cmd_prepare(a):
         return
     tok = AutoTokenizer.from_pretrained(a.model)
     D.prepare(out, tok, n_calib=a.n_calib, seqlen=a.seqlen, train_tokens=a.train_tokens,
-              c4_eval_windows=a.c4_eval_windows, seed=a.seed)
+              c4_eval_windows=a.c4_eval_windows, seed=a.seed, c4_eval_docs=a.c4_eval_docs)
 
 
 def cmd_mask(a):
     path = a.work / "mask.pt"
     if path.exists() and not a.force:
         log(f"skip mask: {path} exists")
+        return
+    if a.sparse_model:
+        model = load_model(a.sparse_model, "cpu")
+        masks = masks_from_zeros(model)
+        st = mask_stats(masks)
+        assert 0 < st["kept_frac"] < 1, f"{a.sparse_model} has no zeros in its linears: {st}"
+        meta = dict(model=a.model, sparse_model=a.sparse_model, method="nonzeros of the sparse checkpoint",
+                    **st, env=env_info(torch.device("cpu")))
+        digest = save_masks(masks, path, meta)
+        log(f"mask from {a.sparse_model}: {len(masks)} linears, kept {st['kept']:,}/{st['total']:,} = "
+            f"{st['kept_frac']:.4f} (per layer {st['min_layer_kept']:.4f}-{st['max_layer_kept']:.4f}), "
+            f"rows uniform={st['rows_uniform']}, sha256 {digest[:16]}")
         return
     dev, amp = device_and_amp(a.device)
     model = load_model(a.model, dev)
@@ -122,18 +159,25 @@ def cmd_eval(a):
         log(f"skip eval: {out} exists")
         return
     dev, amp = device_and_amp(a.device)
-    model = load_model(a.model, dev)
-    res = dict(mode=a.mode, model=a.model)
+    res = dict(mode=a.mode, model=a.model, eval_dtype=a.eval_dtype)
     if a.mode == "sparse":
         masks, minfo = load_masks(a.work / "mask.pt")
-        apply_keep(model, masks)
+        if a.sparse_model:
+            model = load_sparse(a, dev, minfo)
+            res["sparse_model"] = a.sparse_model
+        else:
+            model = load_model(a.model, dev)
+            apply_keep(model, masks)
         res["mask_sha256"] = minfo["sha256"]
+    else:
+        model = load_model(a.model, dev)
+    amp = eval_precision(model, a, amp)
     t0 = time.time()
     res["ppl"] = eval_suite(model, load_evals(a.work / "data"), a.seqlen, batch_size=a.eval_batch,
                             max_windows=a.eval_max_windows, autocast_dtype=amp)
     res["eval_seconds"] = time.time() - t0
     res["env"] = env_info(dev)
-    log(f"{a.mode}: " + ", ".join(f"{k} ppl={v['ppl']:.3f}" for k, v in res["ppl"].items()))
+    log(f"{a.mode}: " + fmt_ppl(res["ppl"]))
     write_json(out, res)
 
 
@@ -144,14 +188,21 @@ def cmd_train(a):
         return
     dev, amp = device_and_amp(a.device)
     torch.manual_seed(a.seed)
-    model = load_model(a.model, dev)
     masks, minfo = load_masks(a.work / "mask.pt")
-    original = snapshot(model, masks.keys())  # dense W0 before any change
+    if a.sparse_model:
+        model = load_sparse(a, dev, minfo)  # free slots are 0: the init0 start
+        if a.arm in ("initorig", "fullft"):
+            fill_free_slots(model, masks, a.model)  # free slots <- the dense model's values
+            log(f"free slots filled from {a.model}")
+    else:
+        model = load_model(a.model, dev)
+    original = snapshot(model, masks.keys())  # weights before any change (the start, or dense W0)
     train_tokens = np.load(a.work / "data" / "train.npy", mmap_mode="r")
     run_dir = a.work / "runs" / f"{a.arm}{a.tag}"
     run_dir.mkdir(parents=True, exist_ok=True)
 
-    res = dict(arm=a.arm, model=a.model, mask_sha256=minfo["sha256"],
+    res = dict(arm=a.arm, model=a.model, sparse_model=a.sparse_model, eval_dtype=a.eval_dtype,
+               mask_sha256=minfo["sha256"],
                hparams=dict(lr=a.lr, micro_bs=a.micro_bs, grad_accum=a.grad_accum, seqlen=a.seqlen,
                             max_steps=a.max_steps, warmup_frac=a.warmup_frac, clip=a.clip, seed=a.seed,
                             grad_ckpt=a.grad_ckpt))
@@ -163,19 +214,25 @@ def cmd_train(a):
     log(f"verify: {res['verify']}")
     del original
 
+    if a.save_weights:  # in the training dtype, before any cast for evaluation
+        lin = target_linears(model)
+        torch.save({n: lin[n].weight.detach().cpu() for n in masks}, run_dir / "linears_on.pt")
+        log(f"saved ON linears to {run_dir / 'linears_on.pt'}")
     evals = load_evals(a.work / "data")
+    amp = eval_precision(model, a, amp)
     ekw = dict(batch_size=a.eval_batch, max_windows=a.eval_max_windows, autocast_dtype=amp)
     res["ppl_on"] = eval_suite(model, evals, a.seqlen, **ekw)
-    log("ON : " + ", ".join(f"{k} ppl={v['ppl']:.3f}" for k, v in res["ppl_on"].items()))
-    if a.save_weights:
-        lin = target_linears(model)
-        torch.save({n: lin[n].weight.detach().to("cpu", torch.bfloat16) for n in masks}, run_dir / "linears_on.pt")
-        log(f"saved ON linears to {run_dir / 'linears_on.pt'}")
+    log("ON : " + fmt_ppl(res["ppl_on"]))
     apply_keep(model, masks)  # switch OFF
     res["ppl_off"] = eval_suite(model, evals, a.seqlen, **ekw)
-    log("OFF: " + ", ".join(f"{k} ppl={v['ppl']:.3f}" for k, v in res["ppl_off"].items()))
+    log("OFF: " + fmt_ppl(res["ppl_off"]))
     res["env"] = env_info(dev)
     write_json(out, res)
+
+
+def fmt_ppl(ppl: dict) -> str:
+    return ", ".join(f"{k} ppl={v['ppl']:.3f} (elsa {v['ppl_elsa']:.3f})" if "ppl_elsa" in v else f"{k} ppl={v['ppl']:.3f}"
+                     for k, v in ppl.items())
 
 
 def cmd_summary(a):
@@ -189,9 +246,10 @@ def cmd_summary(a):
             rows.append((name, "ON", r["ppl_on"]))
             rows.append((name, "OFF", r["ppl_off"]))
     keys = sorted({k for _, _, ppl in rows for k in ppl})
-    print(f"{'run':<16}{'switch':<8}" + "".join(f"{k + ' ppl':>16}" for k in keys))
+    print(f"{'run':<16}{'switch':<8}" + "".join(f"{k + ' ' + a.metric:>20}" for k in keys))
     for name, sw, ppl in rows:
-        print(f"{name:<16}{sw:<8}" + "".join(f"{ppl[k]['ppl']:>16.3f}" if k in ppl else f"{'':>16}" for k in keys))
+        print(f"{name:<16}{sw:<8}" + "".join(f"{ppl[k].get(a.metric, float('nan')):>20.3f}" if k in ppl else f"{'':>20}"
+                                             for k in keys))
     for p in sorted((a.work / "results").glob("*.json")):
         r = json.loads(p.read_text())
         if "verify" in r:
@@ -203,7 +261,11 @@ def cmd_summary(a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--work", type=Path, default=Path("work"))
-    ap.add_argument("--model", default=DEFAULT_MODEL)
+    ap.add_argument("--model", default=DEFAULT_MODEL, help="the dense model")
+    ap.add_argument("--sparse-model", default=None,
+                    help="an already-pruned checkpoint of --model; its zeros define the mask (no Wanda)")
+    ap.add_argument("--eval-dtype", choices=["bf16-autocast", "fp16"], default="bf16-autocast",
+                    help="fp16 casts the model to float16 for evaluation, as ELSA / EHWS do")
     ap.add_argument("--device", default="auto")
     ap.add_argument("--seqlen", type=int, default=2048)
     ap.add_argument("--seed", type=int, default=0)
@@ -217,6 +279,7 @@ def main():
     s.add_argument("--n-calib", type=int, default=128)
     s.add_argument("--train-tokens", type=int, default=50_000_000)
     s.add_argument("--c4-eval-windows", type=int, default=256)
+    s.add_argument("--c4-eval-docs", type=int, default=None, help="1100 = ELSA / Wanda's exact C4 eval set")
     s = sub.add_parser("mask"); s.add_argument("--calib-batch", type=int, default=8)
     s = sub.add_parser("eval"); s.add_argument("--mode", choices=["dense", "sparse"], required=True)
     s = sub.add_parser("train")
@@ -231,7 +294,7 @@ def main():
     s.add_argument("--grad-ckpt", action="store_true", help="activation checkpointing in the decoder")
     s.add_argument("--log-every", type=int, default=10)
     s.add_argument("--save-weights", action="store_true")
-    sub.add_parser("summary")
+    s = sub.add_parser("summary"); s.add_argument("--metric", choices=["ppl", "ppl_elsa"], default="ppl")
 
     a = ap.parse_args()
     {"download": cmd_download, "prepare": cmd_prepare, "mask": cmd_mask, "eval": cmd_eval,

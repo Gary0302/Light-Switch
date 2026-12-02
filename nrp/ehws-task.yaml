@@ -1,0 +1,58 @@
+# Offload task file (nrp-gpu-offload skill) for Idea 1 on the EHWS sparse models. Update `status` after every step.
+version: 1
+name: lightswitch_idea1_ehws
+owner: Gary (2026-12-02: "use that model then train the reverse mask"; pointed at EHWS_Results_Final.docx)
+created: 2026-12-02
+
+goal: |
+  Idea 1 (README) starting from the collaborator's EHWS sparse models instead of Wanda 2:4:
+  freeze the EHWS weights, train only the reverse-mask (zero) positions, compare ON / OFF with
+  the dense model and the EHWS model. Primary model: Gated DeltaNet-1.3B, EHWS 50% row-wise
+  (ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-50pct, dense m-a-p/1.3B-100B-GatedDeltaNet-pure).
+  Step 1 (this file's first Job) is a smoke: reproduce the EHWS document's perplexities with our
+  code under ELSA's protocol, check the switch on the 340M model, and probe 1.3B memory on 24 GB.
+
+origin:
+  host: local MacBook
+  code: [scripts/idea1.py, lightswitch/*.py]
+  code_source: "codeload.github.com/Gary0302/Light-Switch tarball at a fixed commit (public fork)"
+  data: "downloaded inside the pod from the HF Hub (allenai/c4, Salesforce/wikitext, m-a-p and ikimyaii models)"
+  results_back_to: "kubectl logs (=== FILE markers), then results/ on branch idea1-complement"
+
+do_not_modify:
+  - exp-storage (97% full; holds ULM results); no PVC is mounted
+  - ulm-* Jobs and ulm-storage
+
+software:
+  image: python:3.12-slim-bookworm (+ gcc, libc6-dev for Triton)
+  pins: {torch: "2.11.0+cu128", transformers: "5.24.1", flash-linear-attention: "0.6.0", fla-core: "0.6.0",
+         huggingface_hub: "2.5.0", numpy: "2.5.5", pyarrow: "26.0.1", safetensors: "0.8.0", tokenizers: "0.23.3"}
+  note: "EHWS itself used transformers 5.14.1 and fla 0.5.2; the smoke checks whether our pins reproduce its numbers"
+  hard_stops: ["torch/transformers/fla version != pin", "VRAM < 23 GB", "no CUDA",
+               "checkpoint zeros != saved mask (sha256)"]
+
+eval_protocol: |
+  ELSA's (as in the EHWS document): model cast to fp16; WikiText-2 raw test joined with "\n\n";
+  C4 = first 1,100 docs of c4-validation.00000-of-00008 joined with " ", first 256 x 2048 tokens;
+  PPL = exp(sum NLL / (windows x 2048)) -> `ppl_elsa`. `ppl` (divide by predicted tokens) is also kept.
+
+expected_from_document:
+  gdn1.3b: {dense: [10.31, 13.76], ehws50: [12.31, 14.92]}
+  gdn340m: {dense: [16.42, 19.94], ehws50: [19.49, 21.32]}
+
+nrp_deployment:
+  context: nautilus
+  namespace: garyyang
+  jobs:
+    - name: lightswitch-ehws-smoke-1202-r1
+      manifest: nrp/ehws-smoke-job.yaml
+      gpu: NVIDIA-GeForce-RTX-3090 (nvidia.com/gpu + product affinity; hcc-chase-shor c4709 / c4715 excluded)
+      cpu: 2
+      memory: 16Gi
+      expected_wall_h: 1
+
+status:
+  overall: SMOKE_PENDING
+  per_job: {}
+  results: {}
+  repairs: []

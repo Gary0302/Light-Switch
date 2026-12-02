@@ -1,4 +1,9 @@
-"""Perplexity on non-overlapping windows (the Wanda / SparseGPT protocol)."""
+"""Perplexity on non-overlapping windows (the Wanda / SparseGPT protocol).
+
+`ppl` divides the summed NLL by the number of predicted tokens, windows x (seqlen - 1).
+`ppl_elsa` divides the same sum by windows x seqlen, which is what ELSA's official
+code (and the EHWS results document) report; it reads very slightly lower.
+"""
 
 from __future__ import annotations
 
@@ -28,7 +33,8 @@ def perplexity(model, tokens: torch.Tensor, seqlen: int, *, batch_size: int = 4,
         nll += float(s)
         count += c
     model.train(was_training)
-    return {"ppl": math.exp(nll / count), "nll": nll / count, "windows": n, "tokens": count}
+    return {"ppl": math.exp(nll / count), "ppl_elsa": math.exp(nll / (n * seqlen)), "nll": nll / count,
+            "windows": n, "tokens": count}
 
 
 def eval_suite(model, evals: dict[str, torch.Tensor], seqlen: int, **kw) -> dict:

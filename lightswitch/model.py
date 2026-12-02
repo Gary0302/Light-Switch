@@ -14,8 +14,14 @@ import torch
 from torch import nn
 from transformers import AutoConfig, AutoModelForCausalLM
 
-# Gated DeltaNet gate projections (16 x hidden): tiny, and they set the decay and
-# write strength of the linear-attention state, so we keep them dense.
+try:  # registers the fla model types (gated_deltanet, hgrn, mamba, ...) with transformers' Auto* classes
+    import fla  # noqa: F401
+except Exception:  # not installed, or no Triton (e.g. macOS); Qwen3.5 still loads without it
+    fla = None
+
+# Qwen3.5 Gated DeltaNet gate projections (16 x hidden): tiny, and they set the decay
+# and write strength of the linear-attention state, so Wanda keeps them dense.
+# (fla checkpoints name these attn.a_proj / attn.b_proj; EHWS prunes them, so they are not skipped.)
 DEFAULT_SKIP = ("linear_attn.in_proj_a", "linear_attn.in_proj_b")
 
 
@@ -73,6 +79,35 @@ def masks_digest(masks: dict[str, torch.Tensor]) -> str:
         h.update(n.encode())
         h.update(np.packbits(masks[n].cpu().numpy().reshape(-1)).tobytes())
     return h.hexdigest()
+
+
+@torch.no_grad()
+def masks_from_zeros(model: nn.Module) -> dict[str, torch.Tensor]:
+    """Keep-mask of an already-pruned checkpoint (e.g. EHWS): True where the stored weight is nonzero."""
+    return {n: (lin.weight != 0).cpu() for n, lin in target_linears(model).items()}
+
+
+@torch.no_grad()
+def fill_free_slots(model: nn.Module, masks: dict[str, torch.Tensor], source_id: str) -> None:
+    """Copy the source (dense) model's values into the free slots; kept slots are left alone."""
+    src = target_linears(load_model(source_id, "cpu"))
+    lin = target_linears(model)
+    for n, keep in masks.items():
+        w, s = lin[n].weight, src[n].weight
+        assert w.shape == s.shape, (n, w.shape, s.shape)
+        free = (~keep).to(w.device)
+        w.copy_(torch.where(free, s.to(w.device, w.dtype), w))
+    del src
+
+
+def mask_stats(masks: dict[str, torch.Tensor]) -> dict:
+    """Overall kept fraction, and whether every row of every linear keeps the same count."""
+    kept = sum(int(m.sum()) for m in masks.values())
+    total = sum(m.numel() for m in masks.values())
+    per_layer = {n: int(m.sum()) / m.numel() for n, m in masks.items()}
+    rows_uniform = all(int(r.min()) == int(r.max()) for r in (m.sum(1) for m in masks.values()))
+    return dict(kept=kept, total=total, kept_frac=kept / total, rows_uniform=rows_uniform,
+                min_layer_kept=min(per_layer.values()), max_layer_kept=max(per_layer.values()))
 
 
 def check_2of4(mask: torch.Tensor) -> bool:
