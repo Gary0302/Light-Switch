@@ -1,26 +1,29 @@
 # Light-Switch Idea 1 on an EHWS sparse model (huggingface.co/ikimyaii): one production arm on one RTX 3090.
-# See nrp/ehws-task.yaml. Model: Gated DeltaNet-340M, EHWS 50% (ALPS phase 1); the 1.3B model needs
+# See nrp/ehws-task.yaml. Model: Gated DeltaNet-340M, EHWS 50 % or 80 %; the 1.3B model needs
 # more than 24 GB to train and runs on Anvil (anvil/ehws-arm.sbatch).
-# Placeholders: __ARM__ (init0 | initorig | fullft), __R__ (attempt), __COMMIT__ (code commit). Submit:
+# Placeholders: __ARM__ (init0 | initorig | fullft), __R__ (attempt), __COMMIT__ (code commit),
+# __SP__ (job-name tag: empty for 50 %, "80" for 80 %), __SPARSE__ (the EHWS checkpoint). Submit:
 #   for a in init0 initorig fullft; do
-#     sed -e "s/__ARM__/$a/g" -e "s/__R__/r1/g" -e "s/__COMMIT__/<sha>/g" nrp/ehws-arm-job.yaml | kubectl apply -f -
+#     sed -e "s/__ARM__/$a/g" -e "s/__R__/r1/g" -e "s/__COMMIT__/<sha>/g" -e "s/__SP__/80/g" \
+#         -e "s#__SPARSE__#ikimyaii/GatedDeltaNet-340M-semi-structured-EHWS-80pct#" nrp/ehws-arm-job.yaml | kubectl apply -f -
 #   done
+# (50 %: __SP__ empty, __SPARSE__ = ikimyaii/GatedDeltaNet-340M-semi-structured-EHWS-ALPS_phase1-50pct)
 # One pass over 100M C4 tokens: 1,525 steps x 65,536 tokens (micro-batch 2 x accum 16), lr 5e-5, the
 # same recipe as the Qwen3.5 Wanda run. Evaluation under ELSA's protocol (fp16; ppl_elsa). The init0 Job
 # also writes the dense and sparse baselines. Results are printed to stdout on exit (=== FILE markers).
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: lightswitch-ehws340m-__ARM__-1202-__R__
+  name: lightswitch-ehws340m__SP__-__ARM__-1202-__R__
   namespace: garyyang
-  labels: {app: lightswitch, chain: ehws340m-__ARM__}
+  labels: {app: lightswitch, chain: ehws340m__SP__-__ARM__}
 spec:
   backoffLimit: 0
   activeDeadlineSeconds: 259200      # 3 days, includes Pending time
   ttlSecondsAfterFinished: 604800
   template:
     metadata:
-      labels: {app: lightswitch, chain: ehws340m-__ARM__}
+      labels: {app: lightswitch, chain: ehws340m__SP__-__ARM__}
     spec:
       restartPolicy: Never
       containers:
@@ -114,7 +117,7 @@ spec:
         - name: DENSE
           value: m-a-p/340M-20B-GatedDeltaNet-pure-baseline
         - name: SPARSE
-          value: ikimyaii/GatedDeltaNet-340M-semi-structured-EHWS-ALPS_phase1-50pct
+          value: "__SPARSE__"
         - name: COMMIT
           value: "__COMMIT__"
         - name: MIN_VRAM_GB

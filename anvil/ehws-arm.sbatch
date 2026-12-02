@@ -4,6 +4,8 @@
 #   sbatch --export=ALL,ARM=init0    anvil/ehws-arm.sbatch   # also writes the dense / sparse baselines
 #   sbatch --export=ALL,ARM=initorig anvil/ehws-arm.sbatch
 #   sbatch --export=ALL,ARM=fullft   anvil/ehws-arm.sbatch
+# Other sparsity: SP=80 (sparse model ...-EHWS-80pct, work dir work-ehws-gdn1.3b-80), e.g.
+#   sbatch -J ls-ehws80 --export=ALL,ARM=init0,SP=80 anvil/ehws-arm.sbatch
 # One pass over 100M C4 tokens: 1,525 steps x 65,536 tokens (micro-batch 1 x accum 32), lr 5e-5,
 # the same recipe as the Qwen3.5 Wanda run. fp32 weights + grads + AdamW for 1.33B trainable
 # linears are ~21 GB; if the first try runs out of memory it retries with activation checkpointing.
@@ -22,8 +24,11 @@ set -euo pipefail
 source /anvil/scratch/x-fyang9/lightswitch/code/anvil/env.sh
 export HF_HUB_OFFLINE=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 cd "$LS_CODE"
-W=${W:-$LS_ROOT/work-ehws-gdn1.3b-50}
-P="python -u scripts/idea1.py --work $W --model m-a-p/1.3B-100B-GatedDeltaNet-pure --sparse-model ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-50pct --eval-dtype fp16"
+SP=${SP:-50}
+W=${W:-$LS_ROOT/work-ehws-gdn1.3b-$SP}
+SPARSE=${SPARSE:-ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-${SP}pct}
+P="python -u scripts/idea1.py --work $W --model m-a-p/1.3B-100B-GatedDeltaNet-pure --sparse-model $SPARSE --eval-dtype fp16"
+echo "arm=$ARM sparse=$SPARSE work=$W"
 nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
 test -f "$W/mask.pt" && test -f "$W/data/meta.json" || { echo "run anvil/ehws-setup.sh first" >&2; exit 2; }
 if [ "$ARM" = init0 ]; then
@@ -32,7 +37,7 @@ if [ "$ARM" = init0 ]; then
 fi
 EXTRA=(--save-weights)
 if [ -n "${STEPS:-}" ]; then EXTRA+=(--max-steps "$STEPS"); fi
-LOG="$LS_ROOT/logs/ehws-train-$ARM-$SLURM_JOB_ID.log"
+LOG="$LS_ROOT/logs/ehws$SP-train-$ARM-$SLURM_JOB_ID.log"
 if ! $P train --arm "$ARM" --micro-bs 1 --grad-accum 32 --log-every 10 "${EXTRA[@]}" 2>&1 | tee "$LOG"; then
   if grep -q "OutOfMemoryError" "$LOG"; then
     echo "=== OOM without activation checkpointing; retrying with --grad-ckpt ==="
