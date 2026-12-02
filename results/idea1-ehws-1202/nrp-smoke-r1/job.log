@@ -1,0 +1,660 @@
+=== start 2026-12-02T20:28:00Z node=uicnrp-fiona2.evl.uic.edu commit=9e7c25ca44dd645811cef973729dc73dcede34d6 ===
+code tarball https://codeload.github.com/Gary0302/Light-Switch/tar.gz/9e7c25ca44dd645811cef973729dc73dcede34d6 84803 bytes sha256 2ba85cd88c83a90d84d719d63e43b6ffb6e6271865dff4be0b6e06575d6675d5
+debconf: delaying package configuration, since apt-utils is not installed
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+node=uicnrp-fiona2.evl.uic.edu python=3.12.16 commit=9e7c25ca44dd645811cef973729dc73dcede34d6
+torch=2.11.0+cu128 cuda=12.8
+gpu=NVIDIA GeForce RTX 3090 vram=25.4GB
+torch=2.11.0+cu128
+transformers=5.24.1
+flash-linear-attention=0.6.0
+fla-core=0.6.0
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:01,  5.93it/s]Fetching 8 files:  62%|██████▎   | 5/8 [00:00<00:00, 18.40it/s]Fetching 8 files:  88%|████████▊ | 7/8 [00:04<00:00,  1.14it/s]Fetching 8 files: 100%|██████████| 8/8 [00:09<00:00,  1.24s/it]
+/scratch/hf_home/hub/models--m-a-p--1.3B-100B-GatedDeltaNet-pure/snapshots/930ed6ae4ac629c86cb9855bb3dcb0a0974a29aa
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:01,  4.10it/s]Fetching 6 files:  67%|██████▋   | 4/6 [00:00<00:00, 11.85it/s]Fetching 6 files: 100%|██████████| 6/6 [00:11<00:00,  2.53s/it]Fetching 6 files: 100%|██████████| 6/6 [00:11<00:00,  1.96s/it]
+/scratch/hf_home/hub/models--ikimyaii--GatedDeltaNet-1.3B-semi-structured-EHWS-50pct/snapshots/c99f25e40f4882fd963c08e1c30acff17df0c5b2
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:00,  7.67it/s]Fetching 6 files:  33%|███▎      | 2/6 [00:00<00:00,  8.32it/s]Fetching 6 files:  83%|████████▎ | 5/6 [00:00<00:00, 10.40it/s]Fetching 6 files: 100%|██████████| 6/6 [00:06<00:00,  1.65s/it]Fetching 6 files: 100%|██████████| 6/6 [00:06<00:00,  1.12s/it]
+/scratch/hf_home/hub/models--m-a-p--340M-20B-GatedDeltaNet-pure-baseline/snapshots/14661a98768e1f5d5493ff7b18f2d6809717a4c8
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:01,  4.69it/s]Fetching 6 files:  67%|██████▋   | 4/6 [00:00<00:00, 13.61it/s]Fetching 6 files: 100%|██████████| 6/6 [00:05<00:00,  1.16s/it]Fetching 6 files: 100%|██████████| 6/6 [00:05<00:00,  1.10it/s]
+/scratch/hf_home/hub/models--ikimyaii--GatedDeltaNet-340M-semi-structured-EHWS-ALPS_phase1-50pct/snapshots/896e0935b2c9f56ac54c6d61158532a12cc07703
+fetch allenai/c4 en/c4-train.00000-of-01024.json.gz
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+fetch allenai/c4 en/c4-validation.00000-of-00008.json.gz
+fetch allenai/c4 en/c4-train.00001-of-01024.json.gz
+fetch Salesforce/wikitext wikitext-2-raw-v1/test-00000-of-00001.parquet
+=== g13_prepare start 2026-12-02T20:29:45Z ===
+train stream: 5,000,000 tokens
+eval: wikitext2 test
+eval: c4 validation 256 x 2048, docs=1100
+{
+  "n_calib": 0,
+  "seqlen": 2048,
+  "train_tokens": 5000000,
+  "c4_eval_windows": 256,
+  "c4_eval_docs": 1100,
+  "c4_eval_tokens": 524288,
+  "seed": 0,
+  "wikitext2_tokens": 334661,
+  "tokenizer": "m-a-p/1.3B-100B-GatedDeltaNet-pure",
+  "calib_file": "en/c4-train.00000-of-01024.json.gz",
+  "train_file_order": [
+    "en/c4-train.00001-of-01024.json.gz",
+    "en/c4-train.00002-of-01024.json.gz",
+    "en/c4-train.00003-of-01024.json.gz",
+    "en/c4-train.00004-of-01024.json.gz",
+    "en/c4-train.00005-of-01024.json.gz",
+    "en/c4-train.00006-of-01024.json.gz",
+    "en/c4-train.00007-of-01024.json.gz"
+  ],
+  "val_file": "en/c4-validation.00000-of-00008.json.gz",
+  "wiki_file": "wikitext-2-raw-v1/test-00000-of-00001.parquet"
+}
+=== g13_prepare done 2026-12-02T20:29:58Z ===
+=== g13_mask start 2026-12-02T20:29:58Z ===
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights:  14%|█▎        | 59/435 [00:00<00:00, 527.33it/s]Loading weights:  26%|██▌       | 112/435 [00:00<00:00, 518.38it/s]Loading weights:  39%|███▉      | 170/435 [00:00<00:00, 530.50it/s]Loading weights:  51%|█████▏    | 224/435 [00:00<00:00, 505.61it/s]Loading weights:  63%|██████▎   | 275/435 [00:00<00:00, 491.01it/s]Loading weights:  77%|███████▋  | 334/435 [00:00<00:00, 521.78it/s]Loading weights:  89%|████████▉ | 387/435 [00:00<00:00, 523.51it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 522.73it/s]
+[20:30:18] mask from ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-50pct: 240 linears, kept 667,287,552/1,334,575,104 = 0.5000 (per layer 0.5000-0.5000), rows uniform=True, sha256 25c825009fc3a998
+=== g13_mask done 2026-12-02T20:30:20Z ===
+=== g13_eval_dense start 2026-12-02T20:30:20Z ===
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 54/435 [00:00<00:00, 516.78it/s]Loading weights:  24%|██▍       | 106/435 [00:00<00:00, 505.05it/s]Loading weights:  38%|███▊      | 165/435 [00:00<00:00, 485.36it/s]Loading weights:  50%|█████     | 219/435 [00:00<00:00, 487.31it/s]Loading weights:  64%|██████▍   | 278/435 [00:00<00:00, 519.61it/s]Loading weights:  76%|███████▌  | 331/435 [00:00<00:00, 503.44it/s]Loading weights:  89%|████████▉ | 388/435 [00:00<00:00, 523.26it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 510.83it/s]
+[transformers] [1mGatedDeltaNetForCausalLM LOAD REPORT[0m from: m-a-p/1.3B-100B-GatedDeltaNet-pure
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+model.layers.{0...23}.attn.D | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[20:32:28] dense: wikitext2 ppl=10.319 (elsa 10.307), c4 ppl=13.777 (elsa 13.759)
+[20:32:28] wrote /scratch/work-gdn1.3b/results/dense.json
+=== g13_eval_dense done 2026-12-02T20:32:29Z ===
+=== g13_eval_sparse start 2026-12-02T20:32:29Z ===
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 8690.06it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[20:33:27] sparse: wikitext2 ppl=12.327 (elsa 12.312), c4 ppl=14.940 (elsa 14.920)
+[20:33:27] wrote /scratch/work-gdn1.3b/results/sparse.json
+=== g13_eval_sparse done 2026-12-02T20:33:28Z ===
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 10144.58it/s]
+/scratch/venv/lib/python3.12/site-packages/transformers/modeling_utils.py:3204: FutureWarning: `gradient_checkpointing_enable` is deprecated and will be removed in v6. Use `activation_checkpointing_enable` instead.
+  warnings.warn(
+[20:33:45]   arm=init0 trainable=667,287,552 steps=2 tokens/step=4,096 total_tokens=8,192 warmup=1
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+Traceback (most recent call last):
+  File "/scratch/code/scripts/idea1.py", line 305, in <module>
+    main()
+  File "/scratch/code/scripts/idea1.py", line 300, in main
+    {"download": cmd_download, "prepare": cmd_prepare, "mask": cmd_mask, "eval": cmd_eval,
+  File "/scratch/code/scripts/idea1.py", line 209, in cmd_train
+    res["train"] = train(model, masks, a.arm, train_tokens, seqlen=a.seqlen, micro_bs=a.micro_bs,
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/code/lightswitch/train.py", line 106, in train
+    opt.step()
+  File "/scratch/venv/lib/python3.12/site-packages/torch/optim/optimizer.py", line 533, in wrapper
+    out = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/venv/lib/python3.12/site-packages/torch/optim/optimizer.py", line 81, in _use_grad
+    ret = func(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/scratch/venv/lib/python3.12/site-packages/torch/optim/adam.py", line 238, in step
+    has_complex = self._init_group(
+                  ^^^^^^^^^^^^^^^^^
+  File "/scratch/venv/lib/python3.12/site-packages/torch/_dynamo/eval_frame.py", line 1263, in _fn
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/scratch/venv/lib/python3.12/site-packages/torch/optim/adam.py", line 182, in _init_group
+    state["exp_avg_sq"] = torch.zeros_like(
+                          ^^^^^^^^^^^^^^^^^
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 44.00 MiB. GPU 0 has a total capacity of 23.61 GiB of which 13.81 MiB is free. Including non-PyTorch memory, this process has 23.59 GiB memory in use. Of the allocated memory 21.04 GiB is allocated by PyTorch, and 532.44 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)
+=== g13_probe FAILED (allowed) ===
+memory.used [MiB], memory.total [MiB]
+1 MiB, 24576 MiB
+=== g340_mask start 2026-12-02T20:36:57Z ===
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights:  19%|█▉        | 82/435 [00:00<00:00, 695.06it/s]Loading weights:  35%|███▍      | 152/435 [00:00<00:00, 652.63it/s]Loading weights:  50%|█████     | 218/435 [00:00<00:00, 631.48it/s]Loading weights:  66%|██████▌   | 287/435 [00:00<00:00, 626.17it/s]Loading weights:  83%|████████▎ | 361/435 [00:00<00:00, 633.06it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 657.30it/s]
+[20:37:04] mask from ikimyaii/GatedDeltaNet-340M-semi-structured-EHWS-ALPS_phase1-50pct: 240 linears, kept 166,821,888/333,643,776 = 0.5000 (per layer 0.5000-0.5000), rows uniform=True, sha256 0f1d54ef13aa966e
+=== g340_mask done 2026-12-02T20:37:05Z ===
+=== g340_eval_dense start 2026-12-02T20:37:05Z ===
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights:  17%|█▋        | 72/435 [00:00<00:00, 717.56it/s]Loading weights:  33%|███▎      | 144/435 [00:00<00:00, 608.23it/s]Loading weights:  47%|████▋     | 206/435 [00:00<00:00, 594.79it/s]Loading weights:  61%|██████    | 266/435 [00:00<00:00, 595.16it/s]Loading weights:  75%|███████▌  | 328/435 [00:00<00:00, 598.29it/s]Loading weights:  90%|█████████ | 392/435 [00:00<00:00, 601.86it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 617.18it/s]
+[transformers] [1mGatedDeltaNetForCausalLM LOAD REPORT[0m from: m-a-p/340M-20B-GatedDeltaNet-pure-baseline
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+model.layers.{0...23}.attn.D | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[20:38:19] dense: wikitext2 ppl=16.451 (elsa 16.428), c4 ppl=19.965 (elsa 19.936)
+[20:38:19] wrote /scratch/work-gdn340m/results/dense.json
+=== g340_eval_dense done 2026-12-02T20:38:20Z ===
+=== g340_eval_sparse start 2026-12-02T20:38:20Z ===
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 10326.06it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[20:38:42] sparse: wikitext2 ppl=19.519 (elsa 19.491), c4 ppl=21.353 (elsa 21.321)
+[20:38:42] wrote /scratch/work-gdn340m/results/sparse.json
+=== g340_eval_sparse done 2026-12-02T20:38:43Z ===
+=== g340_train_init0 start 2026-12-02T20:38:43Z ===
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 8216.35it/s]
+[20:38:51]   arm=init0 trainable=166,821,888 steps=8 tokens/step=16,384 total_tokens=131,072 warmup=1
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[20:41:12]   step=1 loss=3.081 lr=5e-05 gnorm=0.1989 tok_per_s=115.9 elapsed_s=141.4 max_mem_gb=9.206
+[20:41:13]   step=2 loss=2.908 lr=5e-05 gnorm=0.1829 tok_per_s=1.494e+04 elapsed_s=142.5 max_mem_gb=11.69
+[20:41:14]   step=3 loss=3.083 lr=4.777e-05 gnorm=0.1804 tok_per_s=1.487e+04 elapsed_s=143.6 max_mem_gb=11.69
+[20:41:15]   step=4 loss=3.151 lr=4.153e-05 gnorm=0.1777 tok_per_s=1.484e+04 elapsed_s=144.7 max_mem_gb=11.69
+[20:41:17]   step=5 loss=3.058 lr=3.251e-05 gnorm=0.2026 tok_per_s=1.484e+04 elapsed_s=145.8 max_mem_gb=11.69
+[20:41:18]   step=6 loss=2.93 lr=2.249e-05 gnorm=0.1793 tok_per_s=1.483e+04 elapsed_s=146.9 max_mem_gb=11.69
+[20:41:19]   step=7 loss=2.924 lr=1.347e-05 gnorm=0.1778 tok_per_s=1.481e+04 elapsed_s=148 max_mem_gb=11.69
+[20:41:20]   step=8 loss=2.679 lr=7.228e-06 gnorm=0.193 tok_per_s=1.48e+04 elapsed_s=149.1 max_mem_gb=11.69
+[20:41:27] verify: {'kept_bitwise_unchanged': True, 'kept_changed_frac': 0.0, 'free_changed_vs_original_frac': 1.0, 'free_nonzero_frac': 1.0}
+[20:41:43] ON : wikitext2 ppl=19.500 (elsa 19.472), c4 ppl=21.326 (elsa 21.294)
+[20:41:59] OFF: wikitext2 ppl=19.519 (elsa 19.491), c4 ppl=21.353 (elsa 21.321)
+[20:41:59] wrote /scratch/work-gdn340m/results/init0.json
+=== g340_train_init0 done 2026-12-02T20:42:00Z ===
+=== g340_train_initorig start 2026-12-02T20:42:00Z ===
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 8986.91it/s]
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 9181.56it/s]
+[transformers] [1mGatedDeltaNetForCausalLM LOAD REPORT[0m from: m-a-p/340M-20B-GatedDeltaNet-pure-baseline
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+model.layers.{0...23}.attn.D | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[20:42:07] free slots filled from m-a-p/340M-20B-GatedDeltaNet-pure-baseline
+[20:42:08]   arm=initorig trainable=166,821,888 steps=8 tokens/step=16,384 total_tokens=131,072 warmup=1
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[20:42:10]   step=1 loss=3.099 lr=5e-05 gnorm=0.2067 tok_per_s=8504 elapsed_s=1.927 max_mem_gb=9.206
+[20:42:11]   step=2 loss=2.925 lr=5e-05 gnorm=0.1971 tok_per_s=1.484e+04 elapsed_s=3.031 max_mem_gb=11.69
+[20:42:13]   step=3 loss=3.098 lr=4.777e-05 gnorm=0.1929 tok_per_s=1.483e+04 elapsed_s=4.135 max_mem_gb=11.69
+[20:42:14]   step=4 loss=3.172 lr=4.153e-05 gnorm=0.1915 tok_per_s=1.483e+04 elapsed_s=5.241 max_mem_gb=11.69
+[20:42:15]   step=5 loss=3.071 lr=3.251e-05 gnorm=0.214 tok_per_s=1.453e+04 elapsed_s=6.368 max_mem_gb=11.69
+[20:42:16]   step=6 loss=2.932 lr=2.249e-05 gnorm=0.1867 tok_per_s=1.453e+04 elapsed_s=7.495 max_mem_gb=11.69
+[20:42:17]   step=7 loss=2.93 lr=1.347e-05 gnorm=0.1866 tok_per_s=1.444e+04 elapsed_s=8.63 max_mem_gb=11.69
+[20:42:18]   step=8 loss=2.696 lr=7.228e-06 gnorm=0.1846 tok_per_s=1.429e+04 elapsed_s=9.777 max_mem_gb=11.69
+[20:42:26] verify: {'kept_bitwise_unchanged': True, 'kept_changed_frac': 0.0, 'free_changed_vs_original_frac': 0.9999955641312488, 'free_nonzero_frac': 1.0}
+[20:42:42] ON : wikitext2 ppl=18.421 (elsa 18.395), c4 ppl=21.527 (elsa 21.495)
+[20:42:58] OFF: wikitext2 ppl=19.519 (elsa 19.491), c4 ppl=21.353 (elsa 21.321)
+[20:42:58] wrote /scratch/work-gdn340m/results/initorig.json
+=== g340_train_initorig done 2026-12-02T20:42:59Z ===
+=== g340_train_fullft start 2026-12-02T20:42:59Z ===
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 10222.90it/s]
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 9311.02it/s]
+[transformers] [1mGatedDeltaNetForCausalLM LOAD REPORT[0m from: m-a-p/340M-20B-GatedDeltaNet-pure-baseline
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+model.layers.{0...23}.attn.D | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[20:43:06] free slots filled from m-a-p/340M-20B-GatedDeltaNet-pure-baseline
+[20:43:07]   arm=fullft trainable=333,643,776 steps=8 tokens/step=16,384 total_tokens=131,072 warmup=1
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[20:43:09]   step=1 loss=3.099 lr=5e-05 gnorm=0.3563 tok_per_s=8972 elapsed_s=1.826 max_mem_gb=8.895
+[20:43:10]   step=2 loss=2.923 lr=5e-05 gnorm=0.3302 tok_per_s=1.517e+04 elapsed_s=2.906 max_mem_gb=11.38
+[20:43:11]   step=3 loss=3.093 lr=4.777e-05 gnorm=0.3123 tok_per_s=1.514e+04 elapsed_s=3.988 max_mem_gb=11.38
+[20:43:12]   step=4 loss=3.164 lr=4.153e-05 gnorm=0.3031 tok_per_s=1.498e+04 elapsed_s=5.082 max_mem_gb=11.38
+[20:43:14]   step=5 loss=3.061 lr=3.251e-05 gnorm=0.3367 tok_per_s=1.473e+04 elapsed_s=6.194 max_mem_gb=11.38
+[20:43:15]   step=6 loss=2.921 lr=2.249e-05 gnorm=0.2849 tok_per_s=1.468e+04 elapsed_s=7.31 max_mem_gb=11.38
+[20:43:16]   step=7 loss=2.918 lr=1.347e-05 gnorm=0.2844 tok_per_s=1.46e+04 elapsed_s=8.433 max_mem_gb=11.38
+[20:43:17]   step=8 loss=2.686 lr=7.228e-06 gnorm=0.2798 tok_per_s=1.456e+04 elapsed_s=9.558 max_mem_gb=11.38
+[20:43:24] verify: {'kept_bitwise_unchanged': False, 'kept_changed_frac': 0.9999847082416428, 'free_changed_vs_original_frac': 0.9999958099023553, 'free_nonzero_frac': 1.0}
+[20:43:40] ON : wikitext2 ppl=18.253 (elsa 18.227), c4 ppl=21.293 (elsa 21.262)
+[20:43:57] OFF: wikitext2 ppl=19.601 (elsa 19.573), c4 ppl=21.380 (elsa 21.348)
+[20:43:57] wrote /scratch/work-gdn340m/results/fullft.json
+=== g340_train_fullft done 2026-12-02T20:43:58Z ===
+run             switch           c4 ppl_elsa  wikitext2 ppl_elsa
+dense           -                     13.759              10.307
+sparse          -                     14.920              12.312
+run             switch           c4 ppl_elsa  wikitext2 ppl_elsa
+dense           -                     19.936              16.428
+fullft          ON                    21.262              18.227
+fullft          OFF                   21.348              19.573
+init0           ON                    21.294              19.472
+init0           OFF                   21.321              19.491
+initorig        ON                    21.495              18.395
+initorig        OFF                   21.321              19.491
+sparse          -                     21.321              19.491
+fullft: kept bit-identical=False, free slots nonzero=1.000, tokens=131,072, 0.2 min
+init0: kept bit-identical=True, free slots nonzero=1.000, tokens=131,072, 2.5 min
+initorig: kept bit-identical=True, free slots nonzero=1.000, tokens=131,072, 0.2 min
+=== SMOKE_OK 2026-12-02T20:44:10Z ===
+=== DUMP 2026-12-02T20:44:10Z ===
+=== FILE work-gdn1.3b/results/dense.json ===
+{
+  "mode": "dense",
+  "model": "m-a-p/1.3B-100B-GatedDeltaNet-pure",
+  "eval_dtype": "fp16",
+  "ppl": {
+    "wikitext2": {
+      "ppl": 10.3190483613988,
+      "ppl_elsa": 10.30729501525899,
+      "nll": 2.3339915427587807,
+      "windows": 163,
+      "tokens": 333661
+    },
+    "c4": {
+      "ppl": 13.776955389016107,
+      "ppl_elsa": 13.759321704808876,
+      "nll": 2.6229972969804325,
+      "windows": 256,
+      "tokens": 524032
+    }
+  },
+  "eval_seconds": 119.39451432228088,
+  "env": {
+    "host": "lightswitch-ehws-smoke-1202-r1-x4x8p",
+    "torch": "2.11.0+cu128",
+    "python": "3.12.16",
+    "slurm_job": null,
+    "transformers": "5.24.1",
+    "fla": "0.6.0",
+    "gpu": "NVIDIA GeForce RTX 3090"
+  }
+}
+=== FILE work-gdn1.3b/results/sparse.json ===
+{
+  "mode": "sparse",
+  "model": "m-a-p/1.3B-100B-GatedDeltaNet-pure",
+  "eval_dtype": "fp16",
+  "sparse_model": "ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-50pct",
+  "mask_sha256": "25c825009fc3a998e35dbbba5468edec1265f6e73066bbc9169c7778bf8d4e08",
+  "ppl": {
+    "wikitext2": {
+      "ppl": 12.327403009508417,
+      "ppl_elsa": 12.31229300253151,
+      "nll": 2.5118246712700167,
+      "windows": 163,
+      "tokens": 333661
+    },
+    "c4": {
+      "ppl": 14.939984584959623,
+      "ppl_elsa": 14.920271852936846,
+      "nll": 2.7040411479075943,
+      "windows": 256,
+      "tokens": 524032
+    }
+  },
+  "eval_seconds": 49.34787607192993,
+  "env": {
+    "host": "lightswitch-ehws-smoke-1202-r1-x4x8p",
+    "torch": "2.11.0+cu128",
+    "python": "3.12.16",
+    "slurm_job": null,
+    "transformers": "5.24.1",
+    "fla": "0.6.0",
+    "gpu": "NVIDIA GeForce RTX 3090"
+  }
+}
+=== FILE work-gdn340m/results/dense.json ===
+{
+  "mode": "dense",
+  "model": "m-a-p/340M-20B-GatedDeltaNet-pure-baseline",
+  "eval_dtype": "fp16",
+  "ppl": {
+    "wikitext2": {
+      "ppl": 16.450906584472744,
+      "ppl_elsa": 16.428427425699194,
+      "nll": 2.800380587210897,
+      "windows": 163,
+      "tokens": 333661
+    },
+    "c4": {
+      "ppl": 19.964732469821776,
+      "ppl_elsa": 19.935567388431362,
+      "nll": 2.993967340466565,
+      "windows": 256,
+      "tokens": 524032
+    }
+  },
+  "eval_seconds": 66.57080841064453,
+  "env": {
+    "host": "lightswitch-ehws-smoke-1202-r1-x4x8p",
+    "torch": "2.11.0+cu128",
+    "python": "3.12.16",
+    "slurm_job": null,
+    "transformers": "5.24.1",
+    "fla": "0.6.0",
+    "gpu": "NVIDIA GeForce RTX 3090"
+  }
+}
+=== FILE work-gdn340m/results/fullft.json ===
+{
+  "arm": "fullft",
+  "model": "m-a-p/340M-20B-GatedDeltaNet-pure-baseline",
+  "sparse_model": "ikimyaii/GatedDeltaNet-340M-semi-structured-EHWS-ALPS_phase1-50pct",
+  "eval_dtype": "fp16",
+  "mask_sha256": "0f1d54ef13aa966ebe65e37446dea342f9a2f21863e900c4182ab98480b32988",
+  "hparams": {
+    "lr": 5e-05,
+    "micro_bs": 2,
+    "grad_accum": 4,
+    "seqlen": 2048,
+    "max_steps": 8,
+    "warmup_frac": 0.05,
+    "clip": 1.0,
+    "seed": 0,
+    "grad_ckpt": false
+  },
+  "train": {
+    "arm": "fullft",
+    "steps": 8,
+    "tokens": 131072,
+    "trainable": 333643776,
+    "train_seconds": 9.559902667999268,
+    "max_mem_gb": 11.381338119506836
+  },
+  "verify": {
+    "kept_bitwise_unchanged": false,
+    "kept_changed_frac": 0.9999847082416428,
+    "free_changed_vs_original_frac": 0.9999958099023553,
+    "free_nonzero_frac": 1.0
+  },
+  "ppl_on": {
+    "wikitext2": {
+      "ppl": 18.253306229445908,
+      "ppl_elsa": 18.227438871869786,
+      "nll": 2.9043462268777294,
+      "windows": 163,
+      "tokens": 333661
+    },
+    "c4": {
+      "ppl": 21.29328535839895,
+      "ppl_elsa": 21.261510647904025,
+      "nll": 3.058391781626647,
+      "windows": 256,
+      "tokens": 524032
+    }
+  },
+  "ppl_off": {
+    "wikitext2": {
+      "ppl": 19.601317919116916,
+      "ppl_elsa": 19.57285929215586,
+      "nll": 2.9755968047471835,
+      "windows": 163,
+      "tokens": 333661
+    },
+    "c4": {
+      "ppl": 21.379754388164045,
+      "ppl_elsa": 21.347808401406066,
+      "nll": 3.062444417605938,
+      "windows": 256,
+      "tokens": 524032
+    }
+  },
+  "env": {
+    "host": "lightswitch-ehws-smoke-1202-r1-x4x8p",
+    "torch": "2.11.0+cu128",
+    "python": "3.12.16",
+    "slurm_job": null,
+    "transformers": "5.24.1",
+    "fla": "0.6.0",
+    "gpu": "NVIDIA GeForce RTX 3090"
+  }
+}
+=== FILE work-gdn340m/results/init0.json ===
+{
+  "arm": "init0",
+  "model": "m-a-p/340M-20B-GatedDeltaNet-pure-baseline",
+  "sparse_model": "ikimyaii/GatedDeltaNet-340M-semi-structured-EHWS-ALPS_phase1-50pct",
+  "eval_dtype": "fp16",
+  "mask_sha256": "0f1d54ef13aa966ebe65e37446dea342f9a2f21863e900c4182ab98480b32988",
+  "hparams": {
+    "lr": 5e-05,
+    "micro_bs": 2,
+    "grad_accum": 4,
+    "seqlen": 2048,
+    "max_steps": 8,
+    "warmup_frac": 0.05,
+    "clip": 1.0,
+    "seed": 0,
+    "grad_ckpt": false
+  },
+  "train": {
+    "arm": "init0",
+    "steps": 8,
+    "tokens": 131072,
+    "trainable": 166821888,
+    "train_seconds": 149.09091186523438,
+    "max_mem_gb": 11.692068099975586
+  },
+  "verify": {
+    "kept_bitwise_unchanged": true,
+    "kept_changed_frac": 0.0,
+    "free_changed_vs_original_frac": 1.0,
+    "free_nonzero_frac": 1.0
+  },
+  "ppl_on": {
+    "wikitext2": {
+      "ppl": 19.4999786513378,
+      "ppl_elsa": 19.471716438475834,
+      "nll": 2.970413370765912,
+      "windows": 163,
+      "tokens": 333661
+    },
+    "c4": {
+      "ppl": 21.325838730412617,
+      "ppl_elsa": 21.293999558843936,
+      "nll": 3.0599194234560105,
+      "windows": 256,
+      "tokens": 524032
+    }
+  },
+  "ppl_off": {
+    "wikitext2": {
+      "ppl": 19.51894994965981,
+      "ppl_elsa": 19.49065098642622,
+      "nll": 2.971385785975511,
+      "windows": 163,
+      "tokens": 333661
+    },
+    "c4": {
+      "ppl": 21.35270079381753,
+      "ppl_elsa": 21.32080841267285,
+      "nll": 3.061178232555455,
+      "windows": 256,
+      "tokens": 524032
+    }
+  },
+  "env": {
+    "host": "lightswitch-ehws-smoke-1202-r1-x4x8p",
+    "torch": "2.11.0+cu128",
+    "python": "3.12.16",
+    "slurm_job": null,
+    "transformers": "5.24.1",
+    "fla": "0.6.0",
+    "gpu": "NVIDIA GeForce RTX 3090"
+  }
+}
+=== FILE work-gdn340m/results/initorig.json ===
+{
+  "arm": "initorig",
+  "model": "m-a-p/340M-20B-GatedDeltaNet-pure-baseline",
+  "sparse_model": "ikimyaii/GatedDeltaNet-340M-semi-structured-EHWS-ALPS_phase1-50pct",
+  "eval_dtype": "fp16",
+  "mask_sha256": "0f1d54ef13aa966ebe65e37446dea342f9a2f21863e900c4182ab98480b32988",
+  "hparams": {
+    "lr": 5e-05,
+    "micro_bs": 2,
+    "grad_accum": 4,
+    "seqlen": 2048,
+    "max_steps": 8,
+    "warmup_frac": 0.05,
+    "clip": 1.0,
+    "seed": 0,
+    "grad_ckpt": false
+  },
+  "train": {
+    "arm": "initorig",
+    "steps": 8,
+    "tokens": 131072,
+    "trainable": 166821888,
+    "train_seconds": 9.779175996780396,
+    "max_mem_gb": 11.692068099975586
+  },
+  "verify": {
+    "kept_bitwise_unchanged": true,
+    "kept_changed_frac": 0.0,
+    "free_changed_vs_original_frac": 0.9999955641312488,
+    "free_nonzero_frac": 1.0
+  },
+  "ppl_on": {
+    "wikitext2": {
+      "ppl": 18.42128656179132,
+      "ppl_elsa": 18.39509887283613,
+      "nll": 2.913506874305058,
+      "windows": 163,
+      "tokens": 333661
+    },
+    "c4": {
+      "ppl": 21.52713255903974,
+      "ppl_elsa": 21.494894255911017,
+      "nll": 3.0693141189970268,
+      "windows": 256,
+      "tokens": 524032
+    }
+  },
+  "ppl_off": {
+    "wikitext2": {
+      "ppl": 19.51894994965981,
+      "ppl_elsa": 19.49065098642622,
+      "nll": 2.971385785975511,
+      "windows": 163,
+      "tokens": 333661
+    },
+    "c4": {
+      "ppl": 21.35270079381753,
+      "ppl_elsa": 21.32080841267285,
+      "nll": 3.061178232555455,
+      "windows": 256,
+      "tokens": 524032
+    }
+  },
+  "env": {
+    "host": "lightswitch-ehws-smoke-1202-r1-x4x8p",
+    "torch": "2.11.0+cu128",
+    "python": "3.12.16",
+    "slurm_job": null,
+    "transformers": "5.24.1",
+    "fla": "0.6.0",
+    "gpu": "NVIDIA GeForce RTX 3090"
+  }
+}
+=== FILE work-gdn340m/results/sparse.json ===
+{
+  "mode": "sparse",
+  "model": "m-a-p/340M-20B-GatedDeltaNet-pure-baseline",
+  "eval_dtype": "fp16",
+  "sparse_model": "ikimyaii/GatedDeltaNet-340M-semi-structured-EHWS-ALPS_phase1-50pct",
+  "mask_sha256": "0f1d54ef13aa966ebe65e37446dea342f9a2f21863e900c4182ab98480b32988",
+  "ppl": {
+    "wikitext2": {
+      "ppl": 19.51894994965981,
+      "ppl_elsa": 19.49065098642622,
+      "nll": 2.971385785975511,
+      "windows": 163,
+      "tokens": 333661
+    },
+    "c4": {
+      "ppl": 21.35270079381753,
+      "ppl_elsa": 21.32080841267285,
+      "nll": 3.061178232555455,
+      "windows": 256,
+      "tokens": 524032
+    }
+  },
+  "eval_seconds": 15.96516752243042,
+  "env": {
+    "host": "lightswitch-ehws-smoke-1202-r1-x4x8p",
+    "torch": "2.11.0+cu128",
+    "python": "3.12.16",
+    "slurm_job": null,
+    "transformers": "5.24.1",
+    "fla": "0.6.0",
+    "gpu": "NVIDIA GeForce RTX 3090"
+  }
+}
+=== FILE work-gdn1.3b/runs/init0_probe/train_log.jsonl ===
+
+=== FILE work-gdn340m/runs/fullft/train_log.jsonl ===
+{"step": 1, "loss": 3.099446992263831, "lr": 5e-05, "gnorm": 0.35626962780952454, "tok_per_s": 8971.864626169896, "elapsed_s": 1.82615327835083, "max_mem_gb": 8.895383358001709}
+{"step": 2, "loss": 2.922769744977406, "lr": 5e-05, "gnorm": 0.33020687103271484, "tok_per_s": 15166.320258094247, "elapsed_s": 2.9064416885375977, "max_mem_gb": 11.381338119506836}
+{"step": 3, "loss": 3.0925452787234367, "lr": 4.777179952780443e-05, "gnorm": 0.31225788593292236, "tok_per_s": 15143.213033487205, "elapsed_s": 3.9883785247802734, "max_mem_gb": 11.381338119506836}
+{"step": 4, "loss": 3.1640607706208783, "lr": 4.1528520541821506e-05, "gnorm": 0.3031019866466522, "tok_per_s": 14982.524630437692, "elapsed_s": 5.081919193267822, "max_mem_gb": 11.381338119506836}
+{"step": 5, "loss": 3.0609017555225635, "lr": 3.250672101401707e-05, "gnorm": 0.3367033302783966, "tok_per_s": 14731.611602990333, "elapsed_s": 6.194085359573364, "max_mem_gb": 11.381338119506836}
+{"step": 6, "loss": 2.920841308355215, "lr": 2.249327898598293e-05, "gnorm": 0.2849334478378296, "tok_per_s": 14678.01602974585, "elapsed_s": 7.310312509536743, "max_mem_gb": 11.381338119506836}
+{"step": 7, "loss": 2.91775502259404, "lr": 1.3471479458178499e-05, "gnorm": 0.2843674123287201, "tok_per_s": 14595.824427377149, "elapsed_s": 8.432825326919556, "max_mem_gb": 11.381338119506836}
+{"step": 8, "loss": 2.6857027278391397, "lr": 7.228200472195573e-06, "gnorm": 0.27975451946258545, "tok_per_s": 14564.564884761665, "elapsed_s": 9.55774736404419, "max_mem_gb": 11.381338119506836}
+
+=== FILE work-gdn340m/runs/init0/train_log.jsonl ===
+{"step": 1, "loss": 3.080579525677821, "lr": 5e-05, "gnorm": 0.19889193773269653, "tok_per_s": 115.89966075749074, "elapsed_s": 141.36365795135498, "max_mem_gb": 9.206113338470459}
+{"step": 2, "loss": 2.908109380724841, "lr": 5e-05, "gnorm": 0.18290184438228607, "tok_per_s": 14935.406209629324, "elapsed_s": 142.46064853668213, "max_mem_gb": 11.692068099975586}
+{"step": 3, "loss": 3.082573678706644, "lr": 4.777179952780443e-05, "gnorm": 0.18035732209682465, "tok_per_s": 14872.95811494642, "elapsed_s": 143.56224513053894, "max_mem_gb": 11.692068099975586}
+{"step": 4, "loss": 3.1509933434408586, "lr": 4.1528520541821506e-05, "gnorm": 0.17773810029029846, "tok_per_s": 14840.193894915425, "elapsed_s": 144.66627383232117, "max_mem_gb": 11.692068099975586}
+{"step": 5, "loss": 3.0575089522204753, "lr": 3.250672101401707e-05, "gnorm": 0.20257821679115295, "tok_per_s": 14842.972966446461, "elapsed_s": 145.7700958251953, "max_mem_gb": 11.692068099975586}
+{"step": 6, "loss": 2.929817322701667, "lr": 2.249327898598293e-05, "gnorm": 0.17932340502738953, "tok_per_s": 14832.961010513956, "elapsed_s": 146.87466287612915, "max_mem_gb": 11.692068099975586}
+{"step": 7, "loss": 2.923654710017709, "lr": 1.3471479458178499e-05, "gnorm": 0.17777171730995178, "tok_per_s": 14805.681860704017, "elapsed_s": 147.9812650680542, "max_mem_gb": 11.692068099975586}
+{"step": 8, "loss": 2.6789835234298667, "lr": 7.228200472195573e-06, "gnorm": 0.1930210143327713, "tok_per_s": 14800.796547373464, "elapsed_s": 149.08823251724243, "max_mem_gb": 11.692068099975586}
+
+=== FILE work-gdn340m/runs/initorig/train_log.jsonl ===
+{"step": 1, "loss": 3.099446992263831, "lr": 5e-05, "gnorm": 0.20668713748455048, "tok_per_s": 8504.015336054095, "elapsed_s": 1.926619291305542, "max_mem_gb": 9.206113338470459}
+{"step": 2, "loss": 2.925462626805233, "lr": 5e-05, "gnorm": 0.1971081644296646, "tok_per_s": 14839.341470272073, "elapsed_s": 3.0307114124298096, "max_mem_gb": 11.692068099975586}
+{"step": 3, "loss": 3.0979198312316805, "lr": 4.777179952780443e-05, "gnorm": 0.19289492070674896, "tok_per_s": 14830.428925944621, "elapsed_s": 4.135467052459717, "max_mem_gb": 11.692068099975586}
+{"step": 4, "loss": 3.1719102435538287, "lr": 4.1528520541821506e-05, "gnorm": 0.19154244661331177, "tok_per_s": 14826.454880911722, "elapsed_s": 5.240518808364868, "max_mem_gb": 11.692068099975586}
+{"step": 5, "loss": 3.071079092021098, "lr": 3.250672101401707e-05, "gnorm": 0.21397580206394196, "tok_per_s": 14532.212661688485, "elapsed_s": 6.367945194244385, "max_mem_gb": 11.692068099975586}
+{"step": 6, "loss": 2.9321788197094834, "lr": 2.249327898598293e-05, "gnorm": 0.1867447793483734, "tok_per_s": 14533.014797902426, "elapsed_s": 7.495309352874756, "max_mem_gb": 11.692068099975586}
+{"step": 7, "loss": 2.9304836703674586, "lr": 1.3471479458178499e-05, "gnorm": 0.18655066192150116, "tok_per_s": 14440.33842930705, "elapsed_s": 8.629908800125122, "max_mem_gb": 11.692068099975586}
+{"step": 8, "loss": 2.6963077576846453, "lr": 7.228200472195573e-06, "gnorm": 0.1846408247947693, "tok_per_s": 14287.25092986345, "elapsed_s": 9.776665449142456, "max_mem_gb": 11.692068099975586}
+
+=== FILE work-gdn1.3b/data/meta.json ===
+{
+  "n_calib": 0,
+  "seqlen": 2048,
+  "train_tokens": 5000000,
+  "c4_eval_windows": 256,
+  "c4_eval_docs": 1100,
+  "c4_eval_tokens": 524288,
+  "seed": 0,
+  "wikitext2_tokens": 334661,
+  "tokenizer": "m-a-p/1.3B-100B-GatedDeltaNet-pure",
+  "calib_file": "en/c4-train.00000-of-01024.json.gz",
+  "train_file_order": [
+    "en/c4-train.00001-of-01024.json.gz",
+    "en/c4-train.00002-of-01024.json.gz",
+    "en/c4-train.00003-of-01024.json.gz",
+    "en/c4-train.00004-of-01024.json.gz",
+    "en/c4-train.00005-of-01024.json.gz",
+    "en/c4-train.00006-of-01024.json.gz",
+    "en/c4-train.00007-of-01024.json.gz"
+  ],
+  "val_file": "en/c4-validation.00000-of-00008.json.gz",
+  "wiki_file": "wikitext-2-raw-v1/test-00000-of-00001.parquet"
+}
+=== FILE work-gdn340m/data/meta.json ===
+{
+  "n_calib": 0,
+  "seqlen": 2048,
+  "train_tokens": 5000000,
+  "c4_eval_windows": 256,
+  "c4_eval_docs": 1100,
+  "c4_eval_tokens": 524288,
+  "seed": 0,
+  "wikitext2_tokens": 334661,
+  "tokenizer": "m-a-p/1.3B-100B-GatedDeltaNet-pure",
+  "calib_file": "en/c4-train.00000-of-01024.json.gz",
+  "train_file_order": [
+    "en/c4-train.00001-of-01024.json.gz",
+    "en/c4-train.00002-of-01024.json.gz",
+    "en/c4-train.00003-of-01024.json.gz",
+    "en/c4-train.00004-of-01024.json.gz",
+    "en/c4-train.00005-of-01024.json.gz",
+    "en/c4-train.00006-of-01024.json.gz",
+    "en/c4-train.00007-of-01024.json.gz"
+  ],
+  "val_file": "en/c4-validation.00000-of-00008.json.gz",
+  "wiki_file": "wikitext-2-raw-v1/test-00000-of-00001.parquet"
+}
+=== DUMP END ===

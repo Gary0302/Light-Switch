@@ -51,8 +51,37 @@ nrp_deployment:
       memory: 16Gi
       expected_wall_h: 1
 
+    - name: lightswitch-ehws340m-{init0,initorig,fullft}-1202-r1
+      manifest: nrp/ehws-arm-job.yaml (commit 8a4dabe)
+      gpu: NVIDIA-GeForce-RTX-3090
+      cpu: 2
+      memory: 16Gi
+      expected_wall_h: 2.5
+  anvil:   # the 1.3B model does not fit 24 GB for training (probe OOM); it trains on A100 40 GB
+    setup: anvil/ehws-setup.sh on the login node, 2026-12-02 (work dir work-ehws-gdn1.3b-50, mask sha256 25c825009fc3a998)
+    jobs: {init0: 22528558, initorig: 22528559, fullft: 22528560}
+    sbatch: anvil/ehws-arm.sbatch (gpu partition, 10 h limit, micro-batch 1 x accum 32, --save-weights)
+
 status:
-  overall: SMOKE_PENDING
-  per_job: {}
-  results: {}
+  overall: PRODUCTION_SUBMITTED
+  per_job:
+    lightswitch-ehws-smoke-1202-r1:
+      pod: lightswitch-ehws-smoke-1202-r1-x4x8p
+      node: uicnrp-fiona2.evl.uic.edu
+      gpu: RTX 3090 25.4 GB
+      state: Complete (SMOKE_OK)
+      wall: "2026-12-02T20:28Z -> 20:44Z"
+      note: "log in results/idea1-ehws-1202/nrp-smoke-r1/job.log"
+  results:
+    smoke_gdn1.3b:
+      mask: "240 linears, kept 667,287,552 / 1,334,575,104 = 0.5000, every row uniform, sha256 25c825009fc3a998"
+      dense_elsa: [10.307, 13.759]     # document 10.31 / 13.76 (results.json 10.3071 / 13.7594)
+      ehws50_elsa: [12.312, 14.920]    # document 12.31 / 14.92 (results.json 12.3123 / 14.9202)
+      train_probe_24gb: "OOM at 21.0 GB allocated with activation checkpointing, micro-batch 1 (expected)"
+    smoke_gdn340m:
+      mask: "240 linears, kept 166,821,888 / 333,643,776 = 0.5000, every row uniform, sha256 0f1d54ef13aa966e"
+      dense_elsa: [16.428, 19.936]     # document 16.42 / 19.94
+      ehws50_elsa: [19.491, 21.321]    # document 19.49 / 21.32
+      switch: "init0 and initorig: kept weights bit-identical after 8 steps, OFF = 19.491 / 21.321 exactly; fullft kept weights change (control)"
+      speed: "about 14,800 tokens/s at micro-batch 2, peak 11.7 GB"
   repairs: []
