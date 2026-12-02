@@ -1,0 +1,45 @@
+#!/bin/bash
+# Idea 1 on the EHWS Gated DeltaNet-1.3B 50% model: one arm on one A100 (gpu partition).
+# Needs anvil/ehws-setup.sh to have run on the login node (work dir with data/ and mask.pt).
+#   sbatch --export=ALL,ARM=init0    anvil/ehws-arm.sbatch   # also writes the dense / sparse baselines
+#   sbatch --export=ALL,ARM=initorig anvil/ehws-arm.sbatch
+#   sbatch --export=ALL,ARM=fullft   anvil/ehws-arm.sbatch
+# One pass over 100M C4 tokens: 1,525 steps x 65,536 tokens (micro-batch 1 x accum 32), lr 5e-5,
+# the same recipe as the Qwen3.5 Wanda run. fp32 weights + grads + AdamW for 1.33B trainable
+# linears are ~21 GB; if the first try runs out of memory it retries with activation checkpointing.
+# Optional: STEPS=<n> caps the optimizer steps.
+#SBATCH -A cis261249-gpu
+#SBATCH -p gpu
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --gpus-per-node=1
+#SBATCH --cpus-per-task=16
+#SBATCH --time=10:00:00
+#SBATCH -J ls-ehws
+#SBATCH -o /anvil/scratch/x-fyang9/lightswitch/logs/%x-%j.out
+set -euo pipefail
+: "${ARM:?set ARM=init0|initorig|fullft}"
+source /anvil/scratch/x-fyang9/lightswitch/code/anvil/env.sh
+export HF_HUB_OFFLINE=1 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+cd "$LS_CODE"
+W=${W:-$LS_ROOT/work-ehws-gdn1.3b-50}
+P="python -u scripts/idea1.py --work $W --model m-a-p/1.3B-100B-GatedDeltaNet-pure --sparse-model ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-50pct --eval-dtype fp16"
+nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
+test -f "$W/mask.pt" && test -f "$W/data/meta.json" || { echo "run anvil/ehws-setup.sh first" >&2; exit 2; }
+if [ "$ARM" = init0 ]; then
+  $P eval --mode dense
+  $P eval --mode sparse
+fi
+EXTRA=(--save-weights)
+if [ -n "${STEPS:-}" ]; then EXTRA+=(--max-steps "$STEPS"); fi
+LOG="$LS_ROOT/logs/ehws-train-$ARM-$SLURM_JOB_ID.log"
+if ! $P train --arm "$ARM" --micro-bs 1 --grad-accum 32 --log-every 10 "${EXTRA[@]}" 2>&1 | tee "$LOG"; then
+  if grep -q "OutOfMemoryError" "$LOG"; then
+    echo "=== OOM without activation checkpointing; retrying with --grad-ckpt ==="
+    $P train --arm "$ARM" --micro-bs 1 --grad-accum 32 --log-every 10 --grad-ckpt "${EXTRA[@]}"
+  else
+    exit 1
+  fi
+fi
+$P summary --metric ppl_elsa
+echo ARM_OK
