@@ -57,10 +57,19 @@ nrp_deployment:
       cpu: 2
       memory: 16Gi
       expected_wall_h: 2.5
-  anvil:   # the 1.3B model does not fit 24 GB for training (probe OOM); it trains on A100 40 GB
-    setup: anvil/ehws-setup.sh on the login node, 2026-12-02 (work dir work-ehws-gdn1.3b-50, mask sha256 25c825009fc3a998)
-    jobs: {init0: 22528558, initorig: 22528559, fullft: 22528560}
-    sbatch: anvil/ehws-arm.sbatch (gpu partition, 10 h limit, micro-batch 1 x accum 32, --save-weights)
+    - name: lightswitch-ehws340m80-{init0,initorig,fullft}-1202-r1   # Gary 2026-12-02: "try the 80 sparsity version" "(in parallel)"
+      manifest: nrp/ehws-arm-job.yaml (commit 4d65c42, __SP__=80, __SPARSE__=ikimyaii/GatedDeltaNet-340M-semi-structured-EHWS-80pct)
+      gpu: NVIDIA-GeForce-RTX-3090
+    - name: lightswitch-ehws13b{50,80}-{init0,initorig,fullft}-1202-r1   # Gary 2026-12-02: "line up for nrp, I think it will be faster"
+      manifest: nrp/ehws13b-arm-job.yaml (commit 5cfb660)
+      gpu: nvidia.com/rtxa6000 (48 GB), 2 CPU / 24Gi
+  anvil:   # the 1.3B model does not fit 24 GB for training (probe OOM); backups on A100 40 GB
+    setup: anvil/ehws-setup.sh on the login node, 2026-12-02 (work-ehws-gdn1.3b-50, mask 25c825009fc3a998;
+           work-ehws-gdn1.3b-80 with data -> the 50 dir, mask 558a8e99bc176349, kept 0.2001, rows uniform)
+    jobs: {s50: {init0: "22528558 (scancelled: NRP twin started first)", initorig: 22528559, fullft: 22528560},
+           s80: {init0: 22529768, initorig: 22529769, fullft: 22529770}}
+    sbatch: anvil/ehws-arm.sbatch (gpu partition, 10 h limit, micro-batch 1 x accum 32, --save-weights; SP=80 for 80 %)
+    dedupe: "the watcher scancels an Anvil job when its NRP twin runs, or deletes the pending NRP Job when Anvil runs first"
 
 status:
   overall: PRODUCTION_SUBMITTED
