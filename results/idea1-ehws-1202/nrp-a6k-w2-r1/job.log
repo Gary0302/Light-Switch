@@ -1273,3 +1273,14 @@ Notes:
 {"step": 1525, "loss": 2.713773148037715, "lr": 5.000052882907761e-06, "gnorm": 0.1343742460012436, "tok_per_s": 6303.801200520013, "elapsed_s": 15911.974126338959, "max_mem_gb": 27.97870111465454}
 
 === TASK 13b90-fullft done 2026-12-03T15:53:05Z ===
+=== worker w2: no task for 15 min, exiting 2026-12-03T16:08:07Z ===
+total 184
+drwxr-xr-x  2 root root  4096 Dec  3 15:53 .
+drwxrwxrwx 12 root root  4096 Dec  3 11:25 ..
+-rw-r--r--  1 root root    21 Dec  3 06:20 13b50-fullft.DONE
+-rw-r--r--  1 root root 53476 Dec  3 06:20 13b50-fullft.log
+-rw-r--r--  1 root root    21 Dec  3 11:19 13b50-initorig.DONE
+-rw-r--r--  1 root root 51215 Dec  3 11:19 13b50-initorig.log
+-rw-r--r--  1 root root    21 Dec  3 15:53 13b90-fullft.DONE
+-rw-r--r--  1 root root 51777 Dec  3 15:53 13b90-fullft.log
+-rw-r--r--  1 root root   197 Dec  3 01:46 env-lightswitch-a6k-w2-1203-r1-gbsh8.txt

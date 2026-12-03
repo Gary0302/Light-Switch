@@ -184,11 +184,14 @@ within 1.3 % / 1.4 % of `fullft`, whose kept 10 % drift to 45.3 / 36.5.
 
 **Learning rate (80 %).** `init0` at lr 2e-4 instead of 5e-5 reaches 18.478 / 17.471 (from
 20.554 / 19.387): 30 % / 56 % of the gap instead of 13 % / 34 %, still far behind `initorig`
-(12.509 / 14.683). `initorig` at lr 2e-4 is running.
+(12.509 / 14.683). `initorig` also gains from the higher rate: 12.254 / 14.067 at lr 2e-4
+(83 % / 96 % of the gap), now better than `fullft` at lr 5e-5 (12.402 / 14.508), with the OFF switch
+still bit-identical to the EHWS model. lr 5e-5 was too low for this model; `fullft` was not rerun
+at 2e-4, so the arms are compared at 5e-5 in the tables above.
 
 Logs: `results/idea1-ehws-1202/nrp-13b50-init0-r1`, `nrp-13b80-fullft-r1` (single-arm Jobs) and
 `nrp-a6k-w{2,3,4}-r1` (A6000 workers; one log per worker, tasks marked `=== TASK`).
 
 ### Still running
 
-1.3B 80 % `initorig` at lr 2e-4 (worker w3), 1.3B 90 % `init0` (w4).
+1.3B 90 % `init0` (worker w4).
