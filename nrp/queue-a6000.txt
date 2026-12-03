@@ -4,7 +4,7 @@
 # running worker more work; edit the file on branch idea1-complement of the fork and push.
 commit 40ef511c666c9e111094e229a4937fdcf54255c8
 
-w1 13b50-initorig m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-50pct initorig --micro-bs 1 --grad-accum 32
+w2 13b50-initorig m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-50pct initorig --micro-bs 1 --grad-accum 32
 w2 13b50-fullft   m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-50pct fullft   --micro-bs 1 --grad-accum 32
 w3 13b80-init0    m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-80pct init0    --micro-bs 1 --grad-accum 32
 w4 13b80-initorig m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-80pct initorig --micro-bs 1 --grad-accum 32
