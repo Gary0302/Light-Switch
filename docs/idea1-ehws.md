@@ -146,7 +146,29 @@ Gary asked whether starting the free slots from noise helps. It does not:
 
 Not repeated on 1.3B, given how clear the 340M result is.
 
+### Gated DeltaNet-1.3B (NRP RTX A6000, 2026-12-03)
+
+Micro-batch 1 x accum 32 (same 65,536 tokens per step), about 5,600-6,200 tokens/s, 5 h per arm.
+
+| Run | 50 %: ON | 50 %: OFF | 80 %: ON | 80 %: OFF |
+|---|---|---|---|---|
+| dense (original) | 10.307 / 13.759 | – | 10.307 / 13.759 | – |
+| EHWS (sparse) | – | 12.312 / 14.920 | – | 22.033 / 22.252 |
+| `init0` | 12.577 / 14.389 | = EHWS (bit-identical) | 20.554 / 19.387 | = EHWS (bit-identical) |
+| `initorig` | running | | **12.509** / 14.683 | = EHWS (bit-identical) |
+| `fullft` (control) | 11.647 / **13.697** | 12.725 / 14.694 | **12.402** / **14.508** | 25.954 / 24.487 |
+
+- The 340M picture holds at 1.3B. At 80 %, `initorig` turns the EHWS model (22.0 / 22.3) into a
+  12.5 / 14.7 model in the same tensor, closing 81 % (WikiText-2) and 89 % (C4) of the gap to the
+  dense model; switching OFF gives the EHWS model bit for bit. `fullft` is only 0.9 % / 1.2 %
+  better and destroys the sparse model (its kept 20 % drift to 26.0 / 24.5).
+- `init0` again recovers little (13 % / 34 % at 80 %; at 50 % WikiText-2 gets slightly worse),
+  and its loss stops falling after ~500 steps. A follow-up at lr 2e-4 asks whether that is the
+  learning rate (`init0_lr2e-4`, running).
+
+Logs: `results/idea1-ehws-1202/nrp-13b50-init0-r1`, `nrp-13b80-fullft-r1` (single-arm Jobs) and
+`nrp-a6k-w{2,3,4}-r1` (A6000 workers; one log per worker, tasks marked `=== TASK`).
+
 ### Still running
 
-1.3B 50 % and 80 % on NRP A6000s (two single-arm Jobs plus the A6000 workers,
-`nrp/queue-a6000.txt`).
+1.3B 50 % `initorig` (worker w2), 1.3B 80 % `init0` at lr 2e-4 (w3), 1.3B 90 % `initorig` (w4).
