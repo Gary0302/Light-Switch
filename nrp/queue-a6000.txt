@@ -12,3 +12,4 @@ w3 13b80-init0-lr2e-4 m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-
 w4 13b90-initorig m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-90pct initorig --micro-bs 1 --grad-accum 32
 w2 13b90-fullft m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-90pct fullft --micro-bs 1 --grad-accum 32
 w3 13b80-initorig-lr2e-4 m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-80pct initorig --micro-bs 1 --grad-accum 32 --lr 2e-4 --tag _lr2e-4
+w4 13b90-init0 m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-90pct init0 --micro-bs 1 --grad-accum 32
