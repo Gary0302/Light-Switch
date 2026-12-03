@@ -176,10 +176,11 @@ Micro-batch 1 x accum 32 (same 65,536 tokens per step), about 5,600-6,200 tokens
 | EHWS 90 % (sparse) | – | 37.667 / 32.785 (document: 37.67 / 32.78) |
 | `initorig` | **13.339 / 15.377** | = EHWS (bit-identical) |
 | `init0` | running | |
-| `fullft` (control) | running | |
+| `fullft` (control) | **13.173 / 15.169** | 45.349 / 36.481 |
 
 At 90 %, `initorig` hides a 13.3 / 15.4 model inside the 10 % EHWS model's tensor: 89 %
-(WikiText-2) and 92 % (C4) of the gap to the dense model, with the OFF switch exact.
+(WikiText-2) and 92 % (C4) of the gap to the dense model, with the OFF switch exact. That is
+within 1.3 % / 1.4 % of `fullft`, whose kept 10 % drift to 45.3 / 36.5.
 
 **Learning rate (80 %).** `init0` at lr 2e-4 instead of 5e-5 reaches 18.478 / 17.471 (from
 20.554 / 19.387): 30 % / 56 % of the gap instead of 13 % / 34 %, still far behind `initorig`
@@ -190,4 +191,4 @@ Logs: `results/idea1-ehws-1202/nrp-13b50-init0-r1`, `nrp-13b80-fullft-r1` (singl
 
 ### Still running
 
-1.3B 80 % `initorig` at lr 2e-4 (worker w3), 1.3B 90 % `init0` (w4) and `fullft` (w2).
+1.3B 80 % `initorig` at lr 2e-4 (worker w3), 1.3B 90 % `init0` (w4).
