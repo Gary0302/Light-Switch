@@ -25,7 +25,12 @@ Arms (same names as the Qwen run):
 |---|---|---|
 | `init0` | 0 (the EHWS checkpoint as is) | free slots only |
 | `initorig` | the dense model's values at those positions | free slots only |
+| `initnoise` | zero-mean Gaussian noise; per row, RMS = scale x RMS of the dense values pruned from that row (scale 1.0 and 0.1) | free slots only |
 | `fullft` (control) | as `initorig` | every position of the same linears, so there is no switch |
+
+`initnoise` was Gary's question (2026-12-02): does starting the free slots from noise help?
+At scale 1.0 the noise has the size of the pruned values, so `initnoise` vs `initorig` tells
+whether the pruned values themselves matter or only their magnitude.
 
 Note that EHWS refit and retrained the kept weights (and the norms, embeddings and lm_head),
 so `initorig` at step 0 is not the dense model: it is EHWS's kept weights plus the dense
@@ -69,5 +74,34 @@ uicnrp-fiona2, commit `9e7c25c`, torch 2.11.0+cu128, transformers 5.24.1, fla 0.
 
 ## Results
 
-Pending: 340M arms on NRP 3090s (`lightswitch-ehws340m-<arm>-1202-r1`), 1.3B arms on Anvil
-(jobs 22528558 / 22528559 / 22528560).
+All runs: one pass over 100M C4 tokens, lr 5e-5, seed 0, ELSA-protocol perplexity
+(WikiText-2 / C4, lower is better). One seed and one learning rate, so differences of a few
+percent are not established.
+
+### Gated DeltaNet-340M, EHWS 50 % (NRP RTX 3090, 2026-12-02)
+
+| Run | Switch ON | Switch OFF | Kept weights bit-identical |
+|---|---|---|---|
+| dense (original) | 16.428 / 19.936 | – | – |
+| EHWS 50 % (sparse) | – | 19.491 / 21.321 | – |
+| `init0` | 19.657 / 20.640 | 19.491 / 21.321 | yes |
+| `initorig` | **18.010** / 19.884 | 19.491 / 21.321 | yes |
+| `fullft` (control) | 18.083 / **19.557** | 20.499 / 21.126 | no |
+
+- The switch is exact: after 1,525 steps both free-slot arms switch OFF to the EHWS model's
+  perplexity to the last digit.
+- `initorig` is the best switchable model: it closes 48 % of the WikiText-2 gap to the dense
+  model (19.49 -> 18.01) and is slightly below the dense model on C4 (19.88 vs 19.94; C4 is the
+  training distribution). It matches the unconstrained `fullft` (better on WikiText-2, worse on
+  C4) while keeping the EHWS model intact.
+- `init0` gains on C4 (49 % of the gap) but is slightly worse than EHWS on WikiText-2
+  (19.66 vs 19.49): starting the free slots from 0 and training on C4 alone mostly fits C4.
+  EHWS itself was trained with a KD loss from the dense model; this run uses plain CE.
+
+Logs: `results/idea1-ehws-1202/nrp-340m50-<arm>-r1/job.log` (each ends with the result JSON and
+train log between `=== FILE` markers).
+
+### Still running
+
+340M 80 % (all arms), 340M `initnoise` (50 % and 80 %, scale 1.0 and 0.1), 1.3B 50 % and 80 %
+(NRP A6000, with Anvil jobs as backups that are cancelled when the NRP twin starts).
