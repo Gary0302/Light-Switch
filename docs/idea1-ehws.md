@@ -168,9 +168,26 @@ Micro-batch 1 x accum 32 (same 65,536 tokens per step), about 5,600-6,200 tokens
   and its loss stops falling after ~500 steps. A follow-up at lr 2e-4 asks whether that is the
   learning rate (`init0_lr2e-4`, running).
 
+**90 % (only 10.01 % of each pruned linear kept; same count in every row)**
+
+| Run | Switch ON | Switch OFF |
+|---|---|---|
+| dense (original) | 10.307 / 13.759 | – |
+| EHWS 90 % (sparse) | – | 37.667 / 32.785 (document: 37.67 / 32.78) |
+| `initorig` | **13.339 / 15.377** | = EHWS (bit-identical) |
+| `init0` | running | |
+| `fullft` (control) | running | |
+
+At 90 %, `initorig` hides a 13.3 / 15.4 model inside the 10 % EHWS model's tensor: 89 %
+(WikiText-2) and 92 % (C4) of the gap to the dense model, with the OFF switch exact.
+
+**Learning rate (80 %).** `init0` at lr 2e-4 instead of 5e-5 reaches 18.478 / 17.471 (from
+20.554 / 19.387): 30 % / 56 % of the gap instead of 13 % / 34 %, still far behind `initorig`
+(12.509 / 14.683). `initorig` at lr 2e-4 is running.
+
 Logs: `results/idea1-ehws-1202/nrp-13b50-init0-r1`, `nrp-13b80-fullft-r1` (single-arm Jobs) and
 `nrp-a6k-w{2,3,4}-r1` (A6000 workers; one log per worker, tasks marked `=== TASK`).
 
 ### Still running
 
-1.3B 80 % `init0` at lr 2e-4 (worker w3), 1.3B 90 % `initorig` (w4) and `fullft` (w2).
+1.3B 80 % `initorig` at lr 2e-4 (worker w3), 1.3B 90 % `init0` (w4) and `fullft` (w2).
