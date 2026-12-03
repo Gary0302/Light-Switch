@@ -70,6 +70,15 @@ nrp_deployment:
            s80: {init0: 22529768, initorig: 22529769, fullft: 22529770}}
     sbatch: anvil/ehws-arm.sbatch (gpu partition, 10 h limit, micro-batch 1 x accum 32, --save-weights; SP=80 for 80 %)
     dedupe: "the watcher scancels an Anvil job when its NRP twin runs, or deletes the pending NRP Job when Anvil runs first"
+    cancelled_2026-12-03: "all remaining Anvil backups (22528559/60, 22529768/69; 22529770 was already cancelled
+      when its NRP twin started). Gary wants the work on NRP A6000s, held by worker Jobs."
+  a6000_workers:   # Gary 2026-12-03: "hold on to A6000 so we can keep use it, don't release back to cluster"
+    manifest: nrp/ehws-worker-job.yaml (lightswitch-a6k-w{1..4}-1203-r1)
+    queue: nrp/queue-a6000.txt on branch idea1-complement (re-read before every task; append lines to feed workers)
+    rule: "a worker exits after 15 min without a task, so no GPU sits idle (NRP flags idle GPUs, bans sleep Jobs)"
+    replaced: "the four pending single-arm Jobs ehws13b50-{initorig,fullft}, ehws13b80-{init0,initorig} (deleted before they started)"
+    speed: "A6000, 1.3B: 5,600-6,140 tok/s at the 300 W cap; 3090 equivalent estimated at ~3,100-3,900 (from 340M on 3090
+      scaled by FLOPs), so about 1.5x. GeForce Ampere runs bf16 tensor cores with fp32 accumulate at half rate."
 
 status:
   overall: PRODUCTION_SUBMITTED
