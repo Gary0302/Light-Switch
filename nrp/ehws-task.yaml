@@ -81,7 +81,14 @@ nrp_deployment:
       scaled by FLOPs), so about 1.5x. GeForce Ampere runs bf16 tensor cores with fp32 accumulate at half rate."
 
 status:
-  overall: PRODUCTION_SUBMITTED
+  overall: ALL_DONE   # 2026-12-03T18:51Z; results and summary in docs/idea1-ehws.md, logs in results/idea1-ehws-1202/
+  done:
+    340m50: [init0, initorig, fullft, initnoise s1, initnoise s0.1]
+    340m80: [init0, initorig, fullft, initnoise s1, initnoise s0.1]
+    13b50: [init0, initorig, fullft]
+    13b80: [init0, initorig, fullft, init0 lr2e-4, initorig lr2e-4]
+    13b90: [init0, initorig, fullft]
+  gpu_hours: "about 25 on 3090s (340M, 10 runs) and about 58 on A6000s (1.3B, 11 runs); 0 Anvil SU (all Anvil backups cancelled before starting)"
   per_job:
     lightswitch-ehws-smoke-1202-r1:
       pod: lightswitch-ehws-smoke-1202-r1-x4x8p

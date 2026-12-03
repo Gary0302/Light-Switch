@@ -74,9 +74,24 @@ uicnrp-fiona2, commit `9e7c25c`, torch 2.11.0+cu128, transformers 5.24.1, fla 0.
 
 ## Results
 
-All runs: one pass over 100M C4 tokens, lr 5e-5, seed 0, ELSA-protocol perplexity
-(WikiText-2 / C4, lower is better). One seed and one learning rate, so differences of a few
-percent are not established.
+All runs: one pass over 100M C4 tokens, lr 5e-5 unless noted, seed 0, ELSA-protocol perplexity
+(WikiText-2 / C4, lower is better). One seed, so differences of a few percent are not established.
+
+### Summary
+
+Freeze the EHWS model, train only its zero positions starting from the values that were pruned
+away (`initorig`): one weight tensor then holds the EHWS model (switch OFF, bit-for-bit) and a
+model close to the dense one (switch ON). Gated DeltaNet-1.3B:
+
+| EHWS sparsity | OFF = EHWS model | ON with `initorig` | share of the gap to dense closed | `fullft` ON (no switch) |
+|---|---|---|---|---|
+| 50 % | 12.312 / 14.920 | 11.611 / 13.898 | 35 % / 88 % | 11.647 / 13.697 |
+| 80 % | 22.033 / 22.252 | 12.509 / 14.683 (lr 2e-4: 12.254 / 14.067) | 81 % / 89 % (83 % / 96 %) | 12.402 / 14.508 |
+| 90 % | 37.667 / 32.785 | 13.339 / 15.377 | 89 % / 92 % | 13.173 / 15.169 |
+
+Dense: 10.307 / 13.759. Starting the free slots from 0 (`init0`, the README's sketch) or from
+noise recovers far less (13-40 % at 80-90 %); training every position (`fullft`) is at most 1.4 %
+better than `initorig` and destroys the sparse model. The 340M model shows the same pattern.
 
 ### Gated DeltaNet-340M, EHWS 50 % (NRP RTX 3090, 2026-12-02)
 
@@ -165,8 +180,8 @@ Micro-batch 1 x accum 32 (same 65,536 tokens per step), about 5,600-6,200 tokens
 - At 50 %, `initorig` (11.61 / 13.90) closes 35 % of the WikiText-2 gap and 88 % of the C4 gap,
   slightly ahead of `fullft` on WikiText-2 (11.61 vs 11.65) and behind it on C4 (13.90 vs 13.70).
 - `init0` again recovers little (13 % / 34 % at 80 %; at 50 % WikiText-2 gets slightly worse),
-  and its loss stops falling after ~500 steps. A follow-up at lr 2e-4 asks whether that is the
-  learning rate (`init0_lr2e-4`, running).
+  and its loss stops falling after ~500 steps (at 90 %: 27 % / 40 %). See the learning-rate note
+  below.
 
 **90 % (only 10.01 % of each pruned linear kept; same count in every row)**
 
@@ -175,7 +190,7 @@ Micro-batch 1 x accum 32 (same 65,536 tokens per step), about 5,600-6,200 tokens
 | dense (original) | 10.307 / 13.759 | – |
 | EHWS 90 % (sparse) | – | 37.667 / 32.785 (document: 37.67 / 32.78) |
 | `initorig` | **13.339 / 15.377** | = EHWS (bit-identical) |
-| `init0` | running | |
+| `init0` | 30.305 / 25.260 | = EHWS (bit-identical) |
 | `fullft` (control) | **13.173 / 15.169** | 45.349 / 36.481 |
 
 At 90 %, `initorig` hides a 13.3 / 15.4 model inside the 10 % EHWS model's tensor: 89 %
@@ -192,6 +207,3 @@ at 2e-4, so the arms are compared at 5e-5 in the tables above.
 Logs: `results/idea1-ehws-1202/nrp-13b50-init0-r1`, `nrp-13b80-fullft-r1` (single-arm Jobs) and
 `nrp-a6k-w{2,3,4}-r1` (A6000 workers; one log per worker, tasks marked `=== TASK`).
 
-### Still running
-
-1.3B 90 % `init0` (worker w4).
