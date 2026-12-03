@@ -1,0 +1,10 @@
+# Light-Switch A6000 worker queue, read by nrp/ehws-worker-job.yaml before every task.
+# Line: <worker> <task_id> <dense_repo> <sparse_repo> <arm> <train args...>
+# A worker runs, in order, the lines addressed to it that it has not done yet. Append lines to give a
+# running worker more work; edit the file on branch idea1-complement of the fork and push.
+commit 40ef511c666c9e111094e229a4937fdcf54255c8
+
+w1 13b50-initorig m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-50pct initorig --micro-bs 1 --grad-accum 32
+w2 13b50-fullft   m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-50pct fullft   --micro-bs 1 --grad-accum 32
+w3 13b80-init0    m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-80pct init0    --micro-bs 1 --grad-accum 32
+w4 13b80-initorig m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-80pct initorig --micro-bs 1 --grad-accum 32

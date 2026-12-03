@@ -1,0 +1,206 @@
+# Light-Switch A6000 worker (see nrp/ehws-task.yaml). Gary 2026-12-03: "hold on to A6000 so we can keep
+# using it", since an A6000 trains about 1.5x faster than a 3090 here (full-rate bf16 tensor cores with
+# fp32 accumulate; GeForce cards run that at half rate).
+#
+# Once scheduled, the worker keeps its GPU busy: before each task it re-reads the queue file
+# nrp/queue-a6000.txt from the fork branch idea1-complement and runs the next line addressed to its
+# WORKER id that it has not done yet. New work is added by pushing new lines to that file. When no task
+# is left for it, it polls for up to 15 minutes and then exits, so it never sits on an idle GPU for long
+# (NRP flags idle GPUs and bans sleep Jobs).
+#
+# Queue line:  <worker> <task_id> <dense_repo> <sparse_repo> <arm> <train args...>
+#   e.g.       w1 13b50-initorig m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-50pct initorig --micro-bs 1 --grad-accum 32
+# "commit <sha>" sets the code commit for the tasks after it; "#" starts a comment.
+# Each task prints its result JSON and train log between "=== FILE <task_id>/..." markers.
+#
+# Placeholders: __WORKER__ (w1, w2, ...), __R__ (attempt), __COMMIT__ (code for tasks before any
+# "commit" line). Submit:
+#   sed -e "s/__WORKER__/w1/g" -e "s/__R__/r1/g" -e "s/__COMMIT__/<sha>/g" nrp/ehws-worker-job.yaml | kubectl apply -f -
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: lightswitch-a6k-__WORKER__-1203-__R__
+  namespace: garyyang
+  labels: {app: lightswitch, chain: a6k-__WORKER__}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 604800      # 7 days, includes Pending time
+  ttlSecondsAfterFinished: 604800
+  template:
+    metadata:
+      labels: {app: lightswitch, chain: a6k-__WORKER__}
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: run
+        image: python:3.12-slim-bookworm
+        command: ["bash", "-lc"]
+        args:
+        - |
+          set -euo pipefail
+          export HF_HOME=/scratch/hf_home UV_CACHE_DIR=/scratch/uv_cache TRITON_CACHE_DIR=/scratch/triton
+          export TOKENIZERS_PARALLELISM=true PYTHONUNBUFFERED=1
+          OUT=/scratch/out
+          mkdir -p "$OUT"
+          echo "=== worker $WORKER start $(date -u +%FT%TZ) node=$NODE_NAME ==="
+
+          apt-get update -qq && apt-get install -y -qq --no-install-recommends gcc libc6-dev > /dev/null
+          export CC=gcc
+          pip install -q uv
+          uv venv -q /scratch/venv --python "$(command -v python3)"
+          source /scratch/venv/bin/activate
+          uv pip install -q --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0
+          uv pip install -q transformers==5.24.1 flash-linear-attention==0.6.0 fla-core==0.6.0 \
+              huggingface_hub==2.5.0 numpy==2.5.5 pyarrow==26.0.1 safetensors==0.8.0 tokenizers==0.23.3
+
+          python -u - <<'PY' | tee -a "$OUT/env-$(hostname).txt"
+          import importlib.metadata as m, os, sys, torch
+          print(f"node={os.environ.get('NODE_NAME')} worker={os.environ['WORKER']} python={sys.version.split()[0]}")
+          print(f"torch={torch.__version__} cuda={torch.version.cuda}")
+          assert torch.cuda.is_available(), "no CUDA device visible"
+          p = torch.cuda.get_device_properties(0)
+          print(f"gpu={p.name} vram={p.total_memory/1e9:.1f}GB")
+          pins = {"torch": "2.11.0+cu128", "transformers": "5.24.1", "flash-linear-attention": "0.6.0", "fla-core": "0.6.0"}
+          for k, v in pins.items():
+              got = m.version(k)
+              print(f"{k}={got}")
+              assert got == v, f"{k} {got} != {v}"
+          assert p.total_memory / 1e9 >= float(os.environ.get("MIN_VRAM_GB", "0")), "card too small"
+          PY
+
+          # One task = one fresh bash process: errexit is ignored inside an `if` condition, so the task
+          # must not run as a function there. Args: <commit> <task_id> <dense> <sparse> <arm> <train args...>
+          cat > /scratch/run_task.sh <<'EOS'
+          set -euo pipefail
+          commit=$1 task=$2 dense=$3 sparse=$4 arm=$5; shift 5
+          if [ ! -d "/scratch/code-$commit" ]; then
+            python3 - "$commit" <<'PY'
+          import hashlib, io, sys, tarfile, urllib.request
+          sha = sys.argv[1]
+          url = f"https://codeload.github.com/Gary0302/Light-Switch/tar.gz/{sha}"
+          blob = urllib.request.urlopen(url, timeout=120).read()
+          print("code tarball", url, len(blob), "bytes sha256", hashlib.sha256(blob).hexdigest(), flush=True)
+          with tarfile.open(fileobj=io.BytesIO(blob)) as t:
+              t.extractall(f"/scratch/src-{sha}", filter="data")
+          PY
+            mv /scratch/src-"$commit"/Light-Switch-* "/scratch/code-$commit"
+          fi
+          cd "/scratch/code-$commit"
+          for repo in "$dense" "$sparse"; do
+            python -u -c "import sys; from huggingface_hub import snapshot_download as s; print(s(sys.argv[1], allow_patterns=['*.json','*.safetensors','*.model']))" "$repo"
+          done
+          if [ ! -e /scratch/c4.DONE ]; then python -u scripts/idea1.py download --train-shards 2; touch /scratch/c4.DONE; fi
+          export HF_HUB_OFFLINE=1
+          W="/scratch/work-${sparse##*/}"
+          P="python -u scripts/idea1.py --work $W --model $dense --sparse-model $sparse --eval-dtype fp16"
+          # every model here uses the same Llama 32k tokenizer: build the token files once and share them
+          if [ ! -e /scratch/data/meta.json ]; then
+            python -u scripts/idea1.py --work /scratch --model "$dense" prepare --n-calib 0 \
+              --train-tokens 100000000 --c4-eval-windows 256 --c4-eval-docs 1100
+          fi
+          mkdir -p "$W"
+          ln -sfn /scratch/data "$W/data"
+          $P mask
+          if [ "$arm" = init0 ]; then
+            $P eval --mode dense
+            $P eval --mode sparse
+          fi
+          $P train --arm "$arm" --log-every 10 "$@"
+          for f in "$W"/results/*.json "$W"/runs/*/train_log.jsonl; do
+            if [ -f "$f" ] && [ ! -e "$f.dumped" ]; then echo "=== FILE $task/${f#"$W"/} ==="; cat "$f"; echo; touch "$f.dumped"; fi
+          done
+          EOS
+
+          # next_task -> prints "<commit> <task_id> <dense> <sparse> <arm> <args...>", or nothing
+          next_task() {
+            python3 - <<'PY'
+          import os, sys, time, urllib.request
+          url = os.environ["QUEUE_URL"] + f"?t={int(time.time())}"
+          for attempt in range(5):
+              try:
+                  text = urllib.request.urlopen(url, timeout=60).read().decode()
+                  break
+              except Exception as e:
+                  print(f"queue fetch failed ({e}); retry", file=sys.stderr)
+                  time.sleep(30)
+          else:
+              raise SystemExit(0)
+          commit = os.environ["COMMIT"]
+          for line in text.splitlines():
+              line = line.split("#", 1)[0].split()
+              if not line:
+                  continue
+              if line[0] == "commit":
+                  commit = line[1]
+                  continue
+              if line[0] != os.environ["WORKER"] or len(line) < 5:
+                  continue
+              if os.path.exists(f"/scratch/out/{line[1]}.DONE") or os.path.exists(f"/scratch/out/{line[1]}.FAILED"):
+                  continue
+              print(commit, *line[1:])
+              break
+          PY
+          }
+
+          idle_since=$(date +%s)
+          while true; do
+            line=$(next_task)
+            if [ -z "$line" ]; then
+              if [ $(( $(date +%s) - idle_since )) -ge 900 ]; then
+                echo "=== worker $WORKER: no task for 15 min, exiting $(date -u +%FT%TZ) ==="
+                break
+              fi
+              sleep 180
+              continue
+            fi
+            set -- $line
+            task=$2
+            echo "=== TASK $task start $(date -u +%FT%TZ): $line ==="
+            if bash /scratch/run_task.sh "$@" 2>&1 | tee "$OUT/$task.log"; then
+              date -u +%FT%TZ > "$OUT/$task.DONE"
+              echo "=== TASK $task done $(date -u +%FT%TZ) ==="
+            else
+              date -u +%FT%TZ > "$OUT/$task.FAILED"
+              echo "=== TASK $task FAILED $(date -u +%FT%TZ) ===" >&2
+            fi
+            idle_since=$(date +%s)
+          done
+          ls -la "$OUT"
+        env:
+        - name: WORKER
+          value: "__WORKER__"
+        - name: COMMIT
+          value: "__COMMIT__"
+        - name: QUEUE_URL
+          value: "https://raw.githubusercontent.com/Gary0302/Light-Switch/idea1-complement/nrp/queue-a6000.txt"
+        - name: MIN_VRAM_GB
+          value: "44"
+        - name: PYTORCH_CUDA_ALLOC_CONF
+          value: expandable_segments:True
+        - name: NODE_NAME
+          valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
+        resources:
+          requests:
+            cpu: "2"
+            memory: "24Gi"
+            ephemeral-storage: "4Gi"
+            nvidia.com/rtxa6000: "1"
+          limits:
+            cpu: "2"
+            memory: "24Gi"
+            ephemeral-storage: "45Gi"
+            nvidia.com/rtxa6000: "1"
+        volumeMounts:
+        - name: scratch
+          mountPath: /scratch
+      volumes:
+      - name: scratch
+        emptyDir: {sizeLimit: 40Gi}
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: NotIn
+                values: [hcc-chase-shor-c4715.unl.edu, hcc-chase-shor-c4709.unl.edu, ry-gpu-08.sdsc.optiputer.net]
