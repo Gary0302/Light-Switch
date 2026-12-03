@@ -101,7 +101,28 @@ percent are not established.
 Logs: `results/idea1-ehws-1202/nrp-340m50-<arm>-r1/job.log` (each ends with the result JSON and
 train log between `=== FILE` markers).
 
+### Gated DeltaNet-340M, EHWS 80 % (NRP RTX 3090, 2026-12-03)
+
+The OFF model keeps 20.01 % of each pruned linear (same count in every row); 80 % of the
+positions are free slots.
+
+| Run | Switch ON | Switch OFF | Kept weights bit-identical |
+|---|---|---|---|
+| dense (original) | 16.429 / 19.936 | – | – |
+| EHWS 80 % (sparse) | – | 36.536 / 32.095 | – |
+| `init0` | 33.301 / 28.322 | 36.536 / 32.095 | yes |
+| `initorig` | **19.909** / 21.435 | 36.536 / 32.095 | yes |
+| `fullft` (control) | **19.789** / **21.098** | 43.523 / 35.517 | no |
+
+- `initorig` turns the 80 % EHWS model (36.5 / 32.1) into a 19.9 / 21.4 model in the same
+  weights, closing 83 % (WikiText-2) and 88 % (C4) of the gap to the dense model, while the OFF
+  switch still gives the EHWS model exactly.
+- That is within 1 % (WikiText-2) and 2 % (C4) of `fullft`, which trains every position and
+  loses the sparse model: its kept 20 % drift to 43.5 / 35.5.
+- `init0` recovers only 16 % / 31 %: from zero, 100M tokens are far too few to rebuild 80 % of
+  the weights. Starting from the pruned values is what makes the difference.
+
 ### Still running
 
-340M 80 % (all arms), 340M `initnoise` (50 % and 80 %, scale 1.0 and 0.1), 1.3B 50 % and 80 %
-(NRP A6000, with Anvil jobs as backups that are cancelled when the NRP twin starts).
+340M `initnoise` (50 % and 80 %, scale 1.0 and 0.1); 1.3B 50 % and 80 % on NRP A6000s
+(two single-arm Jobs plus the A6000 workers, `nrp/queue-a6000.txt`).
