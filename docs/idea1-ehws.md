@@ -155,13 +155,15 @@ Micro-batch 1 x accum 32 (same 65,536 tokens per step), about 5,600-6,200 tokens
 | dense (original) | 10.307 / 13.759 | – | 10.307 / 13.759 | – |
 | EHWS (sparse) | – | 12.312 / 14.920 | – | 22.033 / 22.252 |
 | `init0` | 12.577 / 14.389 | = EHWS (bit-identical) | 20.554 / 19.387 | = EHWS (bit-identical) |
-| `initorig` | running | | **12.509** / 14.683 | = EHWS (bit-identical) |
+| `initorig` | **11.611** / 13.898 | = EHWS (bit-identical) | **12.509** / 14.683 | = EHWS (bit-identical) |
 | `fullft` (control) | 11.647 / **13.697** | 12.725 / 14.694 | **12.402** / **14.508** | 25.954 / 24.487 |
 
 - The 340M picture holds at 1.3B. At 80 %, `initorig` turns the EHWS model (22.0 / 22.3) into a
   12.5 / 14.7 model in the same tensor, closing 81 % (WikiText-2) and 89 % (C4) of the gap to the
   dense model; switching OFF gives the EHWS model bit for bit. `fullft` is only 0.9 % / 1.2 %
   better and destroys the sparse model (its kept 20 % drift to 26.0 / 24.5).
+- At 50 %, `initorig` (11.61 / 13.90) closes 35 % of the WikiText-2 gap and 88 % of the C4 gap,
+  slightly ahead of `fullft` on WikiText-2 (11.61 vs 11.65) and behind it on C4 (13.90 vs 13.70).
 - `init0` again recovers little (13 % / 34 % at 80 %; at 50 % WikiText-2 gets slightly worse),
   and its loss stops falling after ~500 steps. A follow-up at lr 2e-4 asks whether that is the
   learning rate (`init0_lr2e-4`, running).
@@ -171,4 +173,4 @@ Logs: `results/idea1-ehws-1202/nrp-13b50-init0-r1`, `nrp-13b80-fullft-r1` (singl
 
 ### Still running
 
-1.3B 50 % `initorig` (worker w2), 1.3B 80 % `init0` at lr 2e-4 (w3), 1.3B 90 % `initorig` (w4).
+1.3B 80 % `init0` at lr 2e-4 (worker w3), 1.3B 90 % `initorig` (w4) and `fullft` (w2).
