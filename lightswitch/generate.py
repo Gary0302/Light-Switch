@@ -24,13 +24,36 @@ def _sample(logits: torch.Tensor, temperature: float, top_p: float, gen: torch.G
     return torch.multinomial(probs, 1, generator=gen).squeeze(-1)
 
 
+def _stop_prefix(tok, seq: list[int], stop) -> tuple[int, bool]:
+    """Shortest prefix of `seq` whose decoding contains a stop string (binary search; containment is
+    monotone in the prefix length). Returns (length, found)."""
+    if not stop:
+        return len(seq), False
+    has = lambda j: any(s in tok.decode(seq[:j], skip_special_tokens=True) for s in stop)  # noqa: E731
+    if not has(len(seq)):
+        return len(seq), False
+    lo, hi = 1, len(seq)
+    while lo < hi:
+        mid = (lo + hi) // 2
+        if has(mid):
+            hi = mid
+        else:
+            lo = mid + 1
+    return lo, True
+
+
 @torch.no_grad()
 def generate(model, tok, prompts: list[str], max_new: int, temperature: float = 0.0, top_p: float = 1.0,
-             stop=(), batch_size: int = 32, seed: int = 0, check_every: int = 8, log=print) -> list[dict]:
+             stop=(), batch_size: int = 32, seed: int = 0, check_every: int = 8, mask_decode: bool = True,
+             log=print) -> list[dict]:
     """Returns, in input order, dict(text, ids, n_new, stopped) per prompt.
 
-    `text` is cut at the first stop string or EOS; `n_new` counts generated tokens up to the point
-    where the sequence was marked finished (stop strings are checked every `check_every` steps)."""
+    `ids` are the sampled tokens up to and including the token that completes the first stop string
+    (or the EOS token), i.e. exactly what a policy-gradient step should score. `text` is their decoding,
+    cut before the stop string. `n_new` counts generated tokens until the sequence was marked finished
+    (stop strings are checked every `check_every` steps). With mask_decode=False the decode steps run
+    without attention_mask (every new token is real; the prompt padding is already folded into the
+    per-sequence state by the varlen prefill)."""
     dev = next(model.parameters()).device
     eos, pad = tok.eos_token_id, (tok.pad_token_id if tok.pad_token_id is not None else tok.eos_token_id)
     enc = [tok(p).input_ids for p in prompts]
@@ -69,18 +92,21 @@ def generate(model, tok, prompts: list[str], max_new: int, temperature: float = 
             if bool(done.all()) or t + 1 == max_new:
                 break
             mask = torch.cat([mask, torch.ones((B, 1), dtype=mask.dtype, device=dev)], 1)
-            o = model.model(input_ids=nxt[:, None], attention_mask=mask, past_key_values=cache, use_cache=True)
+            o = model.model(input_ids=nxt[:, None], attention_mask=mask if mask_decode else None,
+                            past_key_values=cache, use_cache=True)
             cache, logits = o.past_key_values, model.lm_head(o.last_hidden_state[:, -1])
         new = new.tolist()
         for r, i in enumerate(idx):
-            seq = new[r]
-            if eos in seq:
-                seq = seq[: seq.index(eos)]
-                stopped[r] = True
-            txt = tok.decode(seq, skip_special_tokens=True)
+            seq = new[r][: int(n_new[r])]
+            keep, hit = _stop_prefix(tok, seq, stop)
+            if hit:
+                seq = seq[:keep]
+            elif eos in seq:
+                seq = seq[: seq.index(eos) + 1]
+                hit = True
+            txt = tok.decode([t for t in seq if t != eos], skip_special_tokens=True)
             cut = min([txt.find(s) for s in stop if s in txt], default=-1)
-            out[i] = dict(text=txt if cut < 0 else txt[:cut], ids=seq, n_new=int(n_new[r]),
-                          stopped=bool(stopped[r] or cut >= 0))
+            out[i] = dict(text=txt if cut < 0 else txt[:cut], ids=seq, n_new=int(n_new[r]), stopped=bool(hit))
             n_tok += int(n_new[r])
         del cache, o
         if (b0 // batch_size) % 10 == 0:

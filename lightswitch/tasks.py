@@ -124,9 +124,9 @@ def mbpp_block(r: dict, with_code: bool) -> str:
     return s
 
 
-def mbpp_problems(prompt_rows: list[dict], rows: list[dict], split: str) -> list[Problem]:
+def mbpp_problems(prompt_rows: list[dict], rows: list[dict], split: str, n_shot: int = 3) -> list[Problem]:
     by_id = {r["task_id"]: r for r in prompt_rows}
-    shots = "".join(mbpp_block(by_id[i], True) for i in MBPP_SHOT_IDS)
+    shots = "".join(mbpp_block(by_id[i], True) for i in MBPP_SHOT_IDS[:n_shot])
     return [Problem("mbpp", f"mbpp-{r['task_id']}", shots + mbpp_block(r, False),
                     dict(tests=list(r["test_list"]), setup=r.get("test_setup_code") or ""), MBPP_STOP)
             for r in rows]
@@ -172,15 +172,28 @@ def mbpp_score(completion: str, ref: dict) -> dict:
 
 # ------------------------------------------------------------------ dispatch
 
-def load_problems(task: str, split: str, n_shot: int = 8) -> list[Problem]:
+def load_rows(task: str, split: str) -> list[dict]:
+    """split may join several with '+', e.g. 'train+validation'."""
+    repo, f = (GSM8K_REPO, GSM8K_FILE) if task == "gsm8k" else (MBPP_REPO, MBPP_FILE)
+    return [r for sp in split.split("+") for r in read_parquet(repo, f.format(split=sp))]
+
+
+def load_problems(task: str, split: str, n_shot: int = 8, mbpp_shots: int = 3) -> list[Problem]:
+    """Few-shot (base model) or zero-shot (n_shot=0 / mbpp_shots=0, after SFT) problems."""
     if task == "gsm8k":
-        train = read_parquet(GSM8K_REPO, GSM8K_FILE.format(split="train"))
-        rows = train if split == "train" else read_parquet(GSM8K_REPO, GSM8K_FILE.format(split=split))
+        train = load_rows("gsm8k", "train")
+        rows = train if split == "train" else load_rows("gsm8k", split)
         return gsm8k_problems(train, rows, split, n_shot)
     if task == "mbpp":
-        prompt = read_parquet(MBPP_REPO, MBPP_FILE.format(split="prompt"))
-        return mbpp_problems(prompt, read_parquet(MBPP_REPO, MBPP_FILE.format(split=split)), split)
+        return mbpp_problems(load_rows("mbpp", "prompt"), load_rows("mbpp", split), split, mbpp_shots)
     raise ValueError(task)
+
+
+def sft_pairs(task: str, rows: list[dict]) -> list[tuple[str, str]]:
+    """(zero-shot prompt, target) pairs; the target ends with the task's stop marker."""
+    if task == "gsm8k":
+        return [(f"Question: {r['question']}\nAnswer:", f" {gsm8k_solution(r['answer'])}\n\n") for r in rows]
+    return [(mbpp_block(r, False), _clean_code(r["code"]) + "\n[DONE]") for r in rows]
 
 
 def score(problem: Problem, completion: str) -> dict:
