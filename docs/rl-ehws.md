@@ -32,16 +32,19 @@ measured this before any RL code was written: greedy accuracy on the whole test 
 8-shot; MBPP 499 of 500, the standard 3-shot; one MBPP prompt is longer than 2,048 tokens and is
 dropped), and k = 16 samples per problem on the first 128 problems at T = 0.7 and 1.0.
 
-| EHWS-50 1.3B | greedy | T=0.7 pass@1 | T=0.7 pass@16 | T=0.7 mixed groups | T=1.0 pass@16 |
+| Model, task | greedy | T=0.7 pass@1 | T=0.7 pass@16 | T=0.7 mixed groups | T=1.0 pass@16 |
 |---|---|---|---|---|---|
-| GSM8K (8-shot) | 0.0 % (last number: 2.2 %) | 0.1 % | 1.6 % | 1.6 % | 0 % |
-| MBPP (3-shot) | 0.0 % | 0.05 % | 0.8 % | 0.8 % | 0 % |
+| EHWS-50, GSM8K (8-shot) | 0.0 % (last number: 2.2 %) | 0.1 % | 1.6 % | 1.6 % | 0 % |
+| EHWS-50, MBPP (3-shot) | 0.0 % | 0.05 % | 0.8 % | 0.8 % | 0 % |
+| dense, GSM8K (8-shot) | 0.7 % (last number: 1.6 %) | 0.8 % | 9.4 % | 9.4 % | 1.6 % |
+| dense, MBPP (3-shot) | 0.2 % | 0.2 % | 1.6 % | 1.6 % | 1.6 % |
 
-The model almost never solves either task: at T = 0.7 only 2 of 128 GSM8K problems and 1 of 128 MBPP
-problems get a single correct sample out of 16, and at T = 1.0 none do. 35 % of greedy GSM8K answers
-loop until the 256-token limit. GRPO started from this model would see a zero advantage on ~99 % of
-its groups. The dense model is being probed the same way (pending), to separate the base model's
-ability from the pruning.
+The EHWS model almost never solves either task: at T = 0.7 only 2 of 128 GSM8K problems and 1 of 128
+MBPP problems get a single correct sample out of 16, and at T = 1.0 none do. 35 % of greedy GSM8K
+answers loop until the 256-token limit. GRPO started from this model would see a zero advantage on
+~99 % of its groups. The dense model is only a little better (GSM8K pass@16 9.4 %, MBPP 1.6 %): this
+1.3B model, trained on 100B tokens, has almost no math-word-problem or Python ability to begin with,
+and pruning to 50 % removes most of what there is.
 
 **Change to the plan:** each specialist first gets a supervised warm-up (SFT) in its own private
 slots, then GRPO. The warm-up also teaches a zero-shot answer format, so RL prompts are ~100-300 tokens
