@@ -1,0 +1,6552 @@
+=== start 2026-12-05T10:08:10Z node=hpc-nrp-g1.nmsu.edu commit=1ee87993acd00c22fd85e3221861ae6f48ed5044 ===
+code tarball https://codeload.github.com/Gary0302/Light-Switch/tar.gz/1ee87993acd00c22fd85e3221861ae6f48ed5044 428079 bytes sha256 660c8eee64dc3831f84480e9f4e68b71c3b466671a28ff0ee8ee50b001d0484a
+debconf: delaying package configuration, since apt-utils is not installed
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+node=hpc-nrp-g1.nmsu.edu python=3.12.16 commit=1ee87993acd00c22fd85e3221861ae6f48ed5044
+torch=2.11.0+cu128 cuda=12.8
+gpu=NVIDIA GeForce RTX 3090 vram=25.4GB
+torch=2.11.0+cu128
+transformers=5.24.1
+flash-linear-attention=0.6.0
+fla-core=0.6.0
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:01,  5.22it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:01,  5.00it/s]Fetching 8 files:  50%|█████     | 4/8 [00:00<00:00,  9.39it/s]Fetching 8 files:  88%|████████▊ | 7/8 [00:09<00:01,  1.76s/it]Fetching 8 files: 100%|██████████| 8/8 [00:18<00:00,  3.42s/it]Fetching 8 files: 100%|██████████| 8/8 [00:18<00:00,  2.37s/it]
+/scratch/hf_home/hub/models--m-a-p--1.3B-100B-GatedDeltaNet-pure/snapshots/930ed6ae4ac629c86cb9855bb3dcb0a0974a29aa
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:01,  3.96it/s]Fetching 6 files:  33%|███▎      | 2/6 [00:00<00:00,  4.38it/s]Fetching 6 files:  67%|██████▋   | 4/6 [00:00<00:00,  8.18it/s]Fetching 6 files:  83%|████████▎ | 5/6 [00:20<00:00,  8.18it/s]Fetching 6 files: 100%|██████████| 6/6 [00:21<00:00,  5.05s/it]Fetching 6 files: 100%|██████████| 6/6 [00:21<00:00,  3.61s/it]
+/scratch/hf_home/hub/models--ikimyaii--GatedDeltaNet-1.3B-semi-structured-EHWS-50pct/snapshots/c99f25e40f4882fd963c08e1c30acff17df0c5b2
+=== ehws50_gsm8k start 2026-12-05T10:09:38Z ===
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights:   0%|          | 1/435 [00:00<02:45,  2.63it/s]Loading weights:  16%|█▌        | 69/435 [00:00<00:01, 186.58it/s]Loading weights:  25%|██▌       | 109/435 [00:00<00:01, 170.87it/s]Loading weights:  32%|███▏      | 139/435 [00:00<00:01, 195.53it/s]Loading weights:  39%|███▊      | 168/435 [00:01<00:01, 193.02it/s]Loading weights:  44%|████▍     | 193/435 [00:01<00:01, 202.32it/s]Loading weights:  50%|█████     | 218/435 [00:01<00:01, 189.15it/s]Loading weights:  56%|█████▋    | 245/435 [00:01<00:00, 201.70it/s]Loading weights:  62%|██████▏   | 269/435 [00:01<00:00, 193.68it/s]Loading weights:  67%|██████▋   | 290/435 [00:01<00:00, 197.09it/s]Loading weights:  73%|███████▎  | 319/435 [00:01<00:00, 212.73it/s]Loading weights:  79%|███████▊  | 342/435 [00:01<00:00, 196.98it/s]Loading weights:  83%|████████▎ | 363/435 [00:01<00:00, 196.14it/s]Loading weights:  89%|████████▉ | 389/435 [00:02<00:00, 209.00it/s]Loading weights:  94%|█████████▍| 411/435 [00:02<00:00, 209.69it/s]Loading weights: 100%|█████████▉| 433/435 [00:02<00:00, 207.85it/s]Loading weights: 100%|██████████| 435/435 [00:02<00:00, 189.27it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[10:10:16] model ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-50pct: target linears kept 0.5000 (nonzero share), tokenizer bos=1 eos=2
+[10:10:21] gsm8k: 1319 test problems, prompt tokens 1155-1321, max_new 256
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[10:12:23] padding check: {'n': 6, 'identical': 5, 'first_diff_at': [48, 48, 48, 48, 48, 11], 'max_new': 48}
+[10:13:05]   gen 64/1319 prompts, 11,032 tokens, 277 tok/s, 40s
+[10:16:08]   gen 704/1319 prompts, 101,608 tokens, 454 tok/s, 224s
+[10:19:32]   gen 1319/1319 prompts, 173,112 tokens, 405 tok/s, 428s
+[10:19:33] greedy: {'n': 1319, 'acc': 0.0, 'gen_s': 429.4, 'tok_s': 403.1, 'mean_new': 131.24488248673237, 'unstopped': 0.34874905231235787, 'acc_flex': 0.021986353297952996, 'has_answer_line': 0.01288855193328279}
+[10:19:33] --- example gsm8k-test-0 reward=0.0
+Janet sells 16 eggs every day for $2 per fresh duck egg.
+She sells 16*2 = 32 eggs every day.
+She sells 32*2 = 64 eggs every day.
+She sells 64*2 = 128 eggs every day.
+She sells 128*2 = 248 eggs every day.
+She sells 248*2 = 488 eggs every day.
+She sells 488*2 = 964 eggs every day.
+She sells 964*2 = 1848 eggs every day.
+She sells 1848*2 = 3288 eggs every day.
+She sells 3288*2 = 6488 eggs every day.
+She sells 6488*2 = 12888 eggs every day.
+She sells 12888*2 = 25684 eggs every day.
+She sells 25684*2 = 52564 eggs every day
+---
+[10:19:33] --- example gsm8k-test-1 reward=0.0
+2 x 2 = 4
+There are 4 bolts of blue fiber and 2 bolts of white fiber.
+Therefore, 4 x 2 = 8.
+
+---
+[10:19:55]   gen 64/2048 prompts, 12,536 tokens, 654 tok/s, 19s
+[10:22:59]   gen 704/2048 prompts, 115,328 tokens, 567 tok/s, 203s
+[10:26:02]   gen 1344/2048 prompts, 209,488 tokens, 542 tok/s, 386s
+[10:29:04]   gen 1984/2048 prompts, 296,304 tokens, 521 tok/s, 569s
+[10:29:23] sampled T=0.7: {'T': 0.7, 'n': 128, 'k': 16, 'mean_reward': 0.0009765625, 'pass@1': 0.0009765625, 'pass@4': 0.00390625, 'pass@16': 0.015625, 'frac_mixed': 0.015625, 'frac_all_wrong': 0.984375, 'gen_s': 589.9, 'tok_s': 515.4, 'mean_new': 148.453125, 'unstopped': 0.28369140625}
+[10:29:44]   gen 64/2048 prompts, 14,448 tokens, 777 tok/s, 19s
+[10:32:49]   gen 704/2048 prompts, 159,752 tokens, 783 tok/s, 204s
+[10:35:54]   gen 1344/2048 prompts, 298,520 tokens, 769 tok/s, 388s
+[10:38:58]   gen 1984/2048 prompts, 441,616 tokens, 771 tok/s, 573s
+[10:39:17] sampled T=1.0: {'T': 1.0, 'n': 128, 'k': 16, 'mean_reward': 0.0, 'pass@1': 0.0, 'pass@4': 0.0, 'pass@16': 0.0, 'frac_mixed': 0.0, 'frac_all_wrong': 1.0, 'gen_s': 594.1, 'tok_s': 767.9, 'mean_new': 222.7578125, 'unstopped': 0.7587890625}
+[10:39:17] wrote /scratch/probe/ehws50-gsm8k.json
+=== ehws50_gsm8k done 2026-12-05T10:39:19Z ===
+=== ehws50_mbpp start 2026-12-05T10:39:19Z ===
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 51/435 [00:00<00:00, 447.92it/s]Loading weights:  22%|██▏       | 96/435 [00:00<00:01, 324.09it/s]Loading weights:  30%|███       | 131/435 [00:00<00:00, 319.19it/s]Loading weights:  38%|███▊      | 164/435 [00:00<00:00, 286.21it/s]Loading weights:  45%|████▌     | 197/435 [00:00<00:00, 287.00it/s]Loading weights:  54%|█████▎    | 233/435 [00:00<00:00, 279.19it/s]Loading weights:  62%|██████▏   | 269/435 [00:00<00:00, 288.01it/s]Loading weights:  70%|███████   | 305/435 [00:01<00:00, 294.40it/s]Loading weights:  77%|███████▋  | 335/435 [00:01<00:00, 295.79it/s]Loading weights:  84%|████████▍ | 365/435 [00:01<00:00, 283.84it/s]Loading weights:  91%|█████████ | 395/435 [00:01<00:00, 286.55it/s]Loading weights:  99%|█████████▉| 431/435 [00:01<00:00, 292.98it/s]Loading weights: 100%|██████████| 435/435 [00:01<00:00, 298.78it/s]
+[10:39:49] model ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-50pct: target linears kept 0.5000 (nonzero share), tokenizer bos=1 eos=2
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[10:39:52] mbpp: 500 test problems, prompt tokens 717-4410, max_new 256
+Traceback (most recent call last):
+  File "/scratch/code/scripts/rl_probe.py", line 144, in <module>
+    main()
+  File "/scratch/code/scripts/rl_probe.py", line 87, in main
+    assert max(n_tok) + a.max_new <= 2048 + 512, "prompt + generation far beyond the 2,048 training length"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: prompt + generation far beyond the 2,048 training length
+=== ehws50_mbpp FAILED 2026-12-05T10:39:54Z ===
+=== DUMP 2026-12-05T10:39:54Z ===
+=== FILE probe/ehws50-gsm8k.json ===
+{
+ "model": "ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-50pct",
+ "label": "ehws50",
+ "task": "gsm8k",
+ "args": {
+  "model": "ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-50pct",
+  "label": "ehws50",
+  "out": "/scratch/probe",
+  "task": "gsm8k",
+  "n_greedy": -1,
+  "n_sample": 128,
+  "k": 16,
+  "temps": [
+   0.7,
+   1.0
+  ],
+  "max_new": 256,
+  "batch_size": 64,
+  "n_shot": 8,
+  "seed": 0
+ },
+ "kept_frac": 0.5,
+ "prompt_tokens": [
+  1155,
+  1321
+ ],
+ "padding_check": {
+  "n": 6,
+  "identical": 5,
+  "first_diff_at": [
+   48,
+   48,
+   48,
+   48,
+   48,
+   11
+  ],
+  "max_new": 48
+ },
+ "greedy": {
+  "n": 1319,
+  "acc": 0.0,
+  "gen_s": 429.4,
+  "tok_s": 403.1,
+  "mean_new": 131.24488248673237,
+  "unstopped": 0.34874905231235787,
+  "acc_flex": 0.021986353297952996,
+  "has_answer_line": 0.01288855193328279
+ },
+ "greedy_records": [
+  {
+   "pid": "gsm8k-test-0",
+   "reward": 0.0,
+   "text": "Janet sells 16 eggs every day for $2 per fresh duck egg.\nShe sells 16*2 = 32 eggs every day.\nShe sells 32*2 = 64 eggs every day.\nShe sells 64*2 = 128 eggs every day.\nShe sells 128*2 = 248 eggs every day.\nShe sells 248*2 = 488 eggs every day.\nShe sells 488*2 = 964 eggs every day.\nShe sells 964*2 = 1848 eggs every day.\nShe sells 1848*2 = 3288 eggs every day.\nShe sells 3288*2 = 6488 eggs every day.\nShe sells 6488*2 = 12888 eggs every day.\nShe sells 12888*2 = 25684 eggs every day.\nShe sells 25684*2 = 52564 eggs every day"
+  },
+  {
+   "pid": "gsm8k-test-1",
+   "reward": 0.0,
+   "text": "2 x 2 = 4\nThere are 4 bolts of blue fiber and 2 bolts of white fiber.\nTherefore, 4 x 2 = 8.\n"
+  },
+  {
+   "pid": "gsm8k-test-2",
+   "reward": 0.0,
+   "text": "Josh made $15000 in profit.\nThe house was worth $80,000 before he put in the repairs.\nThe house was worth $150,000 after he put in the repairs.\nThat means Josh made $15000 in profit.\n"
+  },
+  {
+   "pid": "gsm8k-test-3",
+   "reward": 0.0,
+   "text": "60/3 = 180 meters.\n"
+  },
+  {
+   "pid": "gsm8k-test-4",
+   "reward": 0.0,
+   "text": "20*3 = 60 cups of feed.\nShe gives her chickens 15 cups of feed in the morning, 25 cups of feed in the afternoon, and 35 cups of feed in the evening.\nSo in the final meal of the day, she gives her chickens 60/3 = 15 cups of feed.\n"
+  },
+  {
+   "pid": "gsm8k-test-5",
+   "reward": 0.0,
+   "text": "He needs to pay 16*5 = 80.\nBut he only has 15 dollars.\nSo he needs to spend 15/2 = 7.5 dollars on each pair of glasses.\nThat means he needs to spend 15/2 * 7.5 = 12.5 dollars on the 16 pairs of glasses.\nBut he only has 12.5 dollars.\nSo he needs to spend 12.5/2 = 6.25 dollars on the 16 pairs of glasses.\nThat means he needs to spend 12.5/2 = 6.25 dollars on the 16 pairs of glasses.\nThat means he needs to spend 12.5/2 = 6.25 dollars on the 16 pairs of glasses.\nThat means he needs to spend 12.5/2 = 6.25 dollars on the 16 pairs of glasses.\nThat means he needs to spend 12.5/2 = 6.25 dollars on the 16 pairs of glasses.\nThat means he needs to spend 12.5/2 ="
+  },
+  {
+   "pid": "gsm8k-test-6",
+   "reward": 0.0,
+   "text": "Charleston has 10 sheep, Seattle has 20 sheep, and Toulouse has 4 times as many sheep as Charleston.\nSo, Toulouse has 40 sheep, Charleston has 20 sheep, and Seattle has 40 sheep.\nToulouse has 40 sheep, Charleston has 20 sheep, and Seattle has 40 sheep.\nToulouse has 40 sheep, Charleston has 20 sheep, and Seattle has 40 sheep.\nToulouse has 40 sheep, Charleston has 20 sheep, and Seattle has 40 sheep.\nToulouse has 40 sheep, Charleston has 20 sheep, and Seattle has 40 sheep.\nToulouse has 40 sheep, Charleston has 20 sheep, and Seattle has 40 sheep.\nToulouse has 40 sheep, Charleston has 20 sheep, and Seattle has 40 sheep.\nToulouse has 40 sheep, Charleston has 20 sheep, and Seattle has 40 sheep.\nToulouse has 40 sheep, Charleston has 20"
+  },
+  {
+   "pid": "gsm8k-test-7",
+   "reward": 0.0,
+   "text": "200/2 = 100 MB/minute.\nThat means Carla has to download 100 MB/minute.\nBut 100 MB/minute is 100 MB/minute.\nSo Carla has to download 100 MB/minute * 100 MB/minute = 100 MB/minute.\nThat means she has to download 100 MB/minute * 100 MB/minute = 100 MB/minute.\nThat means she has to download 100 MB/minute * 100 MB/minute = 100 MB/minute.\nThat means she has to download 100 MB/minute * 100 MB/minute = 100 MB/minute.\nThat means she has to download 100 MB/minute * 100 MB/minute = 100 MB/minute.\nThat means she has to download 100 MB/minute * 100 MB/minute = 100 MB/minute.\nThat means she has to download 100 MB/minute * 100 MB/"
+  },
+  {
+   "pid": "gsm8k-test-8",
+   "reward": 0.0,
+   "text": "John drove 120 miles in 4 hours.\nHe drove 60 miles in the first hour, and 30 miles in the second hour.\nHe drove 120 miles in the third hour, and 80 miles in the fourth hour.\nSo he drove 120 + 20 + 30 = 240 miles in the fourth hour.\n"
+  },
+  {
+   "pid": "gsm8k-test-9",
+   "reward": 0.0,
+   "text": "45*1.2 = $56.\n"
+  },
+  {
+   "pid": "gsm8k-test-10",
+   "reward": 0.0,
+   "text": "The number of downloads in the first month was 60.\nThe number of downloads in the second month was 30.\nThe number of downloads in the third month was 60 - 30 = 30.\nSo the total number of downloads in the three months was 60 - 30 - 30 = 120.\n"
+  },
+  {
+   "pid": "gsm8k-test-11",
+   "reward": 0.0,
+   "text": "68 + 8 + 6 = $128.\n"
+  },
+  {
+   "pid": "gsm8k-test-12",
+   "reward": 0.0,
+   "text": "Carlos will earn $3 a year for 7 years.\nThat means he will earn $120 a year.\nThat means he will earn $120*3 = $360 a year.\nThat means he will earn $360*120 = $3,600 a year.\nThat means he will earn $3,600 a year.\nThat means he will earn $3,600 a year.\nThat means he will earn $3,600 a year.\nThat means he will earn $3,600 a year.\nThat means he will earn $3,600 a year.\nThat means he will earn $3,600 a year.\nThat means he will earn $3,600 a year.\nThat means he will earn $3,600 a year.\nThat means he will earn $3,600 a year.\nThat means he will earn $3,600 a year.\nThat means he will earn $3,600 a year.\nThat means he will earn $3,600 a year.\nThat means he will earn $"
+  },
+  {
+   "pid": "gsm8k-test-13",
+   "reward": 0.0,
+   "text": "Melanie started with 5.\nShe sold 3/4 of her vacuum cleaners at the green house, and 1/4 at the red house, and 1/2 at the orange house.\nTherefore, Melanie started with 5.\n"
+  },
+  {
+   "pid": "gsm8k-test-14",
+   "reward": 0.0,
+   "text": "20% * 25% * 20% = 100%\n"
+  },
+  {
+   "pid": "gsm8k-test-15",
+   "reward": 0.0,
+   "text": "2.5% * 2.5% = 1.25%\nThe profit is 1.25% * 2.5% = 3.75%\n"
+  },
+  {
+   "pid": "gsm8k-test-16",
+   "reward": 0.0,
+   "text": "The first train covers 80 miles in 2 days, and the second train covers 150 miles in 2 days.\nSo the total distance covered by the two trains is 80 + 150 = 240 miles.\n"
+  },
+  {
+   "pid": "gsm8k-test-17",
+   "reward": 0.0,
+   "text": "35*20 = 650 hours a year.\nOr 650/20 = 25 hours a week.\nOr 25 hours a week * 50 weeks a year = 1500 hours a year.\nOr 1500 hours a year * 20 = 30000 hours a year.\nOr 30000 hours a year * 20 = 600000 hours a year.\nOr 600000 hours a year.\nOr 600000 hours a year * 20 = 12000000 hours a year.\nOr 12000000 hours a year.\nOr 12000000 hours a year.\nOr 12000000 hours a year.\nOr 12000000 hours a year.\nOr 12000000 hours a year.\nOr 12000000 hours a year.\nOr 12000000 hours a year"
+  },
+  {
+   "pid": "gsm8k-test-18",
+   "reward": 0.0,
+   "text": "3*4 = 12\nClaire will eat 12 dozen eggs in 4 weeks.\n"
+  },
+  {
+   "pid": "gsm8k-test-19",
+   "reward": 0.0,
+   "text": "She needs to walk 12 miles in 1 hour, so she needs to walk 4 miles in 1 hour.\nSo she needs to walk 4 miles in 1 hour.\nShe needs to walk 4 miles in 1 hour.\nShe needs to walk 4 miles in 1 hour.\nShe needs to walk 4 miles in 1 hour.\nShe needs to walk 4 miles in 1 hour.\nShe needs to walk 4 miles in 1 hour.\nShe needs to walk 4 miles in 1 hour.\nShe needs to walk 4 miles in 1 hour.\nShe needs to walk 4 miles in 1 hour.\nShe needs to walk 4 miles in 1 hour.\nShe needs to walk 4 miles in 1 hour.\nShe needs to walk 4 miles in 1 hour.\nShe needs to walk 4 miles in 1 hour.\nShe needs to walk 4 miles in 1 hour.\nShe needs to walk 4 miles in 1 hour.\nShe needs to walk 4 miles in 1 hour.\nShe needs to walk 4 miles in 1 hour.\nShe needs to walk 4 miles"
+  },
+  {
+   "pid": "gsm8k-test-20",
+   "reward": 0.0,
+   "text": "10 + 15 = 25 liters.\nI pour the orange drink into the pineapple drink, and then I pour the pineapple drink into the remaining 24 liters.\nSo I pour 24 liters of pineapple drink into the remaining 25 liters.\nAnd then I pour the remaining 24 liters of pineapple drink into the remaining 25 liters.\nAnd then I pour the remaining 24 liters of pineapple drink into the remaining 25 liters.\nAnd then I pour the remaining 24 liters of pineapple drink into the remaining 25 liters.\nAnd then I pour the remaining 24 liters of pineapple drink into the remaining 25 liters.\nAnd then I pour the remaining 24 liters of pineapple drink into the remaining 25 liters.\nAnd then I pour the remaining 24 liters of pineapple drink into the remaining 25 liters.\nAnd then I pour the remaining 24 liters of pineapple drink into the remaining 25 liters.\nAnd then I pour the remaining 24 liters of pineapple drink"
+  },
+  {
+   "pid": "gsm8k-test-21",
+   "reward": 0.0,
+   "text": "6 years before 23 = 18 years ago.\n"
+  },
+  {
+   "pid": "gsm8k-test-22",
+   "reward": 0.0,
+   "text": "8 + 2 + 2 = 14 DVDs.\n"
+  },
+  {
+   "pid": "gsm8k-test-23",
+   "reward": 0.0,
+   "text": "1:00 PM to 5:00 PM = 1:00 PM to 1:00 PM + 1:00 PM to 5:00 PM = 1:00 PM to 5:00 PM\nSo the candle will be 1:00 PM to 5:00 PM + 1:00 PM to 5:00 PM = 1:00 PM to 5:00 PM - 1:00 PM = 1:00 PM to 5:00 PM.\n"
+  },
+  {
+   "pid": "gsm8k-test-24",
+   "reward": 0.0,
+   "text": "Kyle bought the book for $19.50.\nThe original price was $20.00.\nSo, the discounted price is $19.50 - $20.00 = $5.50.\n"
+  },
+  {
+   "pid": "gsm8k-test-25",
+   "reward": 0.0,
+   "text": "50 - 12 = 36\n36 x 12 = 480\n480 - 12 = 448\n448 - 12 = 424\n424 - 12 = 360\n360 - 12 = 300\n300 - 12 = 240\n240 - 12 = 208\n208 - 12 = 196\n196 - 12 = 184\n184 - 12 = 168\n168 - 12 = 156\n156 - 12 = 144\n144 - 12 = 136\n136 - 12 = 129\n129 - 12 = 126\n126 - 12 = 124\n124 - 12 = 118\n118 - 12 = 115\n115 - 12 = 11"
+  },
+  {
+   "pid": "gsm8k-test-26",
+   "reward": 0.0,
+   "text": "Mishka spent 3/4 of the money on shorts, 1/4 of the money on pants, and 1/2 of the money on shoes.\nThat means he spent 3/4 of the money on shorts, 1/4 of the money on pants, and 1/2 of the money on shoes.\nThat means he spent 3/4 of the money on shorts, 1/4 of the money on pants, and 1/2 of the money on shoes.\nThat means he spent 3/4 of the money on shorts, 1/4 of the money on pants, and 1/2 of the money on shoes.\nThat means he spent 3/4 of the money on shorts, 1/4 of the money on pants, and 1/2 of the money on shoes.\nThat means he spent 3/4 of the money on shorts, 1/4 of the money on pants, and 1/2 of the money on shoes.\nThat means he spent 3/4 of the money on shorts, 1/4 of the money on pants, and 1/2 of the money on shoes.\nThat means he spent"
+  },
+  {
+   "pid": "gsm8k-test-27",
+   "reward": 0.0,
+   "text": "Cynthia will spend $24.00 on ice cream.\nShe bought 15 cartons of ice cream, and each carton cost $4.00.\nTherefore, she spent $17.00 on ice cream.\n"
+  },
+  {
+   "pid": "gsm8k-test-28",
+   "reward": 0.0,
+   "text": "Henry's first stop was 20 miles, and his second stop was 15 miles.\nSo, he traveled 20 miles between his first and second stops.\nAnd then, he traveled 15 miles between his second and third stops.\nSo, he traveled 20 + 15 = 35 miles between his first and second stops.\nAnd then, he traveled 20 + 15 = 35 miles between his second and third stops.\n#### 35 miles\n"
+  },
+  {
+   "pid": "gsm8k-test-29",
+   "reward": 0.0,
+   "text": "Gloria buys the boots and the high heels.\nThe boots cost $33 and the high heels cost $50.\nTherefore, the boots cost $27.\nThe high heels cost $50.\nTherefore, the high heels cost $27.\nTherefore, the boots cost $27.\n"
+  },
+  {
+   "pid": "gsm8k-test-30",
+   "reward": 0.0,
+   "text": "Allen's age is 162/7=21.\nDarrell's age is 162/11=15.\nDarrell's age is 162/11 = 15.\nDarrell's age is 162/11 = 15.\nDarrell's age is 162/11 = 15.\nDarrell's age is 162/11 = 15.\nDarrell's age is 162/11 = 15.\nDarrell's age is 162/11 = 15.\nDarrell's age is 162/11 = 15.\nDarrell's age is 162/11 = 15.\nDarrell's age is 162/11 = 15.\nDarrell's age is 162/11 = 15.\nDarrell's age is 162/11 = 15.\nD"
+  },
+  {
+   "pid": "gsm8k-test-31",
+   "reward": 0.0,
+   "text": "The average is 100.\nGunter has 80 jelly beans in the jar.\nHe asked his friends how many they think are in the jar.\nOne says 20 more than half the first one.\nAnother says 25% more than the first one.\nAnd another says 25% less than the first one.\nSo the average is 100.\n"
+  },
+  {
+   "pid": "gsm8k-test-32",
+   "reward": 0.0,
+   "text": "John takes care of 100 dogs a week.\nHe takes 100/5 = 20 hours a week to take care of dogs.\n"
+  },
+  {
+   "pid": "gsm8k-test-33",
+   "reward": 0.0,
+   "text": "Gretchen has 110 - 30 = 80 coins.\n"
+  },
+  {
+   "pid": "gsm8k-test-34",
+   "reward": 0.0,
+   "text": "Siobhan has 25 jewels.\nThere are 2 fewer jewels than Aaron.\nThere are 5 more jewels than half of Raymond's jewels.\nThere are 40 jewels altogether.\nThere are 25 jewels altogether.\nThere are 40 jewels altogether.\n"
+  },
+  {
+   "pid": "gsm8k-test-35",
+   "reward": 0.0,
+   "text": "40 - 20 = 20 ping pong points.\nIn the first 20 minutes, he scored 4 points.\nIn the second 20 minutes, he scored 25% more points.\nIn the first 20 minutes, he scored 4 points.\nIn the second 20 minutes, he scored 25% more points.\nIn the first 20 minutes, he scored 4 points.\nIn the second 20 minutes, he scored 25% more points.\nIn the first 20 minutes, he scored 4 points.\nIn the second 20 minutes, he scored 25% more points.\nIn the first 20 minutes, he scored 4 points.\nIn the second 20 minutes, he scored 25% more points.\nIn the first 20 minutes, he scored 4 points.\nIn the second 20 minutes, he scored 25% more points.\nIn the first 20 minutes, he scored 4 points.\nIn the second 20 minutes, he scored 25% more points.\nIn the first 20 minutes"
+  },
+  {
+   "pid": "gsm8k-test-36",
+   "reward": 0.0,
+   "text": "Terry eats 2 yogurts a day, so he spends $20.00 on yogurt over 30 days.\nThat means he spends $20.00 on yogurt for 30 days.\nThat means he spends $20.00 on yogurt for 30 days.\nThat means he spends $20.00 on yogurt for 30 days.\nThat means he spends $20.00 on yogurt for 30 days.\nThat means he spends $20.00 on yogurt for 30 days.\nThat means he spends $20.00 on yogurt for 30 days.\nThat means he spends $20.00 on yogurt for 30 days.\nThat means he spends $20.00 on yogurt for 30 days.\nThat means he spends $20.00 on yogurt for 30 days.\nThat means he spends $20.00 on yogurt for 30 days.\nThat means he"
+  },
+  {
+   "pid": "gsm8k-test-37",
+   "reward": 0.0,
+   "text": "He has 13 lego sets.\nHe sells 13 lego sets for $15 each.\nThen he sells 8 video games for $20 each.\nSo he has 13 lego sets and 8 video games.\nAnd he has 5 lego sets left.\nSo he has 13 - 8 = 7 lego sets.\n"
+  },
+  {
+   "pid": "gsm8k-test-38",
+   "reward": 0.0,
+   "text": "John runs 30 miles a week.\nHe runs 3 hours the first day and half as much the other two days he runs.\nSo he runs 30/3 = 12 miles a day.\n"
+  },
+  {
+   "pid": "gsm8k-test-39",
+   "reward": 0.0,
+   "text": "Dana can run at 3 miles per hour.\nShe can walk at 2 miles per hour.\nShe can skip at 3 miles per hour.\nShe can walk at 2 miles per hour.\nShe can skip at 3 miles per hour.\nShe can walk at 2 miles per hour.\nShe can skip at 3 miles per hour.\nShe can walk at 2 miles per hour.\nShe can skip at 3 miles per hour.\nShe can walk at 2 miles per hour.\nShe can skip at 3 miles per hour.\nShe can walk at 2 miles per hour.\nShe can skip at 3 miles per hour.\nShe can walk at 2 miles per hour.\nShe can skip at 3 miles per hour.\nShe can walk at 2 miles per hour.\nShe can skip at 3 miles per hour.\nShe can walk at 2 miles per hour.\nShe can skip at 3 miles per hour.\nShe can walk at 2 miles per hour.\nShe can skip at 3 miles per hour.\nShe can walk at 2 miles per hour.\nShe can skip at 3 miles per hour.\nShe can"
+  },
+  {
+   "pid": "gsm8k-test-40",
+   "reward": 0.0,
+   "text": "Suzy's iPhone is 1 year old.\nBen's iPhone is 2 years old.\nSuzy's iPhone is 3 years old.\nBen's iPhone is 4 years old.\nSuzy's iPhone is 5 years old.\nBen's iPhone is 6 years old.\nSuzy's iPhone is 7 years old.\nBen's iPhone is 8 years old.\nSuzy's iPhone is 9 years old.\nBen's iPhone is 10 years old.\nSuzy's iPhone is 11 years old.\nBen's iPhone is 12 years old.\nSuzy's iPhone is 13 years old.\nBen's iPhone is 14 years old.\nSuzy's iPhone is 15 years old.\nBen's iPhone is 16 years old.\nSuzy's iPhone is 17 years old.\nBen's iPhone is 18 years old.\nSuzy's iPhone is 19 years old.\nBen's iPhone is 20 years old.\nSuzy's iPhone is 21 years old.\nBen'"
+  },
+  {
+   "pid": "gsm8k-test-41",
+   "reward": 0.0,
+   "text": "400 feet outside of the dragon's flames.\nThe great dragon, Perg, was 1000 feet high.\nThe great dragon, Perg, was 1000 feet wide.\nThe great dragon, Perg, was 1000 feet long.\nThe great dragon, Perg, was 1000 feet tall.\nThe great dragon, Perg, was 1000 feet wide.\nThe great dragon, Perg, was 1000 feet long.\nThe great dragon, Perg, was 1000 feet wide.\nThe great dragon, Perg, was 1000 feet long.\nThe great dragon, Perg, was 1000 feet tall.\nThe great dragon, Perg, was 1000 feet wide.\nThe great dragon, Perg, was 1000 feet long.\nThe great dragon, Perg, was 1000 feet tall.\nThe great dragon, Perg, was 1000 feet wide.\nThe great dragon, Perg, was 1000 feet long.\nThe great dragon,"
+  },
+  {
+   "pid": "gsm8k-test-42",
+   "reward": 0.0,
+   "text": "14 pieces of pie were taken by the guests.\nGrandma Jones cut each pie into 8 pieces and set the five pies out on the buffet table for the guests to serve themselves.\nAt the end of the evening, there were 14 pieces of pie remaining.\nSo 14 pieces of pie were taken by the guests.\nAnd 8 pieces of pie were left over.\nSo 14 - 8 = 7 pieces of pie were left over.\nSo 7 pieces of pie were taken by the guests.\n"
+  },
+  {
+   "pid": "gsm8k-test-43",
+   "reward": 0.0,
+   "text": "1800 - 300 = 1500 calories.\nSo you can eat 1500 calories from the 5 servings of chips.\n"
+  },
+  {
+   "pid": "gsm8k-test-44",
+   "reward": 0.0,
+   "text": "20 x $10 = $200.\nBut he only sells 20 candles.\nSo he has to sell 100 candles to make a profit.\nSo 20 x $10 = $200.\nBut he only sells 10 candles.\nSo 20 x $10 = $200.\nBut he only sells 10 candles.\nSo 20 x $10 = $200.\nBut he only sells 10 candles.\nSo 20 x $10 = $200.\nBut he only sells 10 candles.\nSo 20 x $10 = $200.\nBut he only sells 10 candles.\nSo 20 x $10 = $200.\nBut he only sells 10 candles.\nSo 20 x $10 = $200.\nBut he only sells 10 candles.\nSo 20 x $10 = $200.\nBut he only sells 10 cand"
+  },
+  {
+   "pid": "gsm8k-test-45",
+   "reward": 0.0,
+   "text": "Meredith spent 5/5*2 = 10 hours on writing articles on Monday, Tuesday, and Wednesday.\nShe spent 2/5*2 = 1/2 hours on writing articles on Tuesday.\nShe spent 1/2*2 = 1/4 hours on writing articles on Wednesday.\nSo, in total, Meredith spent 10 hours on writing articles on the three days.\n"
+  },
+  {
+   "pid": "gsm8k-test-46",
+   "reward": 0.0,
+   "text": "Candice bought 23 Post-it notes.\nThere are 28 cups of coffee in the coffee shop.\nThere are 28 + 8 = 36 Post-it notes in the package.\nThere are 28 + 8 = 36 Post-it notes in the coffee shop.\n"
+  },
+  {
+   "pid": "gsm8k-test-47",
+   "reward": 0.0,
+   "text": "He spent $200 on 200 blue ties that cost $40 each.\nThat means he spent $200 + $40 = $240 on blue ties.\n"
+  },
+  {
+   "pid": "gsm8k-test-48",
+   "reward": 0.0,
+   "text": "Tracy cut 12 pieces of wire.\nShe used 12/4 = 3 pieces of wire.\nShe used 12/2 = 6 pieces of wire.\nShe used 12/1 = 8 pieces of wire.\nShe used 12/1 = 8 pieces of wire.\nShe used 12/1 = 8 pieces of wire.\nShe used 12/1 = 8 pieces of wire.\nShe used 12/1 = 8 pieces of wire.\nShe used 12/1 = 8 pieces of wire.\nShe used 12/1 = 8 pieces of wire.\nShe used 12/1 = 8 pieces of wire.\nShe used 12/1 = 8 pieces of wire.\nShe used 12/1 = 8 pieces of wire.\nShe used 12/1 = 8 pieces of wire.\nShe used 12/1 = 8 pieces of wire.\nShe used 12/1 = 8 pieces of wire.\nShe used 12/1 = 8 pieces of wire.\nShe used 12"
+  },
+  {
+   "pid": "gsm8k-test-49",
+   "reward": 0.0,
+   "text": "Richard's building has 15 floors.\nThere are 8 units on each floor.\nThere are 15 units total.\nTherefore, Richard's building has 15/8 = 18 unoccupied units.\n"
+  },
+  {
+   "pid": "gsm8k-test-50",
+   "reward": 0.0,
+   "text": "Lloyd makes 252*2=524 eggs per week.\nHe sells them for $2 per dozen.\nSo he makes $120 per week.\n"
+  },
+  {
+   "pid": "gsm8k-test-51",
+   "reward": 0.0,
+   "text": "Tom's ship can travel at 10 mph.\nHe is sailing from 1 to 4 PM.\nHe then travels back at a rate of 6 mph.\nSo he is sailing from 1 to 4 PM.\nHe is sailing from 1 to 4 PM.\nHe is sailing from 1 to 4 PM.\nHe is sailing from 1 to 4 PM.\nHe is sailing from 1 to 4 PM.\nHe is sailing from 1 to 4 PM.\nHe is sailing from 1 to 4 PM.\nHe is sailing from 1 to 4 PM.\nHe is sailing from 1 to 4 PM.\nHe is sailing from 1 to 4 PM.\nHe is sailing from 1 to 4 PM.\nHe is sailing from 1 to 4 PM.\nHe is sailing from 1 to 4 PM.\nHe is sailing from 1 to 4 PM.\nHe is sailing from 1 to 4 PM.\nHe is sailing from 1 to 4 PM.\nHe is sailing from "
+  },
+  {
+   "pid": "gsm8k-test-52",
+   "reward": 0.0,
+   "text": "Uriah needs to remove 30 + 15 = 45 pieces.\n"
+  },
+  {
+   "pid": "gsm8k-test-53",
+   "reward": 0.0,
+   "text": "12/6 = 2.5\nThe mechanic earns 2.5 times more on the day with higher revenue.\n"
+  },
+  {
+   "pid": "gsm8k-test-54",
+   "reward": 0.0,
+   "text": "The number of kittens is 12.\nThe number of kittens is 12 because the number of adopted kittens is 12.\nThe number of adopted kittens is 12 because the number of adopted kittens is 12.\nThe number of adopted kittens is 12 because the number of adopted kittens is 12.\nThe number of adopted kittens is 12 because the number of adopted kittens is 12.\nThe number of adopted kittens is 12 because the number of adopted kittens is 12.\nThe number of adopted kittens is 12 because the number of adopted kittens is 12.\nThe number of adopted kittens is 12 because the number of adopted kittens is 12.\nThe number of adopted kittens is 12 because the number of adopted kittens is 12.\nThe number of adopted kittens is 12 because the number of adopted kittens is 12.\nThe number of adopted kittens is 12 because the number of adopted kittens is"
+  },
+  {
+   "pid": "gsm8k-test-55",
+   "reward": 0.0,
+   "text": "Jean has 30 lollipops.\nShe can fill 2 bags with 10 lollipops each.\nShe can fill 2 bags with 2 lollipops each.\nShe can fill 2 bags with 4 lollipops each.\nShe can fill 2 bags with 8 lollipops each.\nShe can fill 2 bags with 16 lollipops each.\nShe can fill 2 bags with 32 lollipops each.\nShe can fill 2 bags with 64 lollipops each.\nShe can fill 2 bags with 128 lollipops each.\nShe can fill 2 bags with 240 lollipops each.\nShe can fill 2 bags with 480 lollipops each.\nShe can fill 2 bags with 840 lollipops each.\nShe can fill 2 bags with 1600 lollipops each.\nShe can fill 2 bags with 3200 lollipops each.\nShe can fill 2 bags with 6400 lollipops each.\n"
+  },
+  {
+   "pid": "gsm8k-test-56",
+   "reward": 0.0,
+   "text": "Peter can go to the movies 42 times.\nHe has 42 dollars to spend.\nHe can go to the movies 42 times.\nHe can go to the movies 42 times.\nHe can go to the movies 42 times.\nHe can go to the movies 42 times.\nHe can go to the movies 42 times.\nHe can go to the movies 42 times.\nHe can go to the movies 42 times.\nHe can go to the movies 42 times.\nHe can go to the movies 42 times.\nHe can go to the movies 42 times.\nHe can go to the movies 42 times.\nHe can go to the movies 42 times.\nHe can go to the movies 42 times.\nHe can go to the movies 42 times.\nHe can go to the movies 42 times.\nHe can go to the movies 42 times.\nHe can go to the movies 42 times.\nHe can go to the movies 42 times.\nHe can go to the movies 42 times.\nHe can go to the movies"
+  },
+  {
+   "pid": "gsm8k-test-57",
+   "reward": 0.0,
+   "text": "5000/15 = 300 boxes.\nThe maximum number of boxes is 300.\nThe maximum number of boxes is 300.\nThe maximum number of boxes is 300.\nThe maximum number of boxes is 300.\nThe maximum number of boxes is 300.\nThe maximum number of boxes is 300.\nThe maximum number of boxes is 300.\nThe maximum number of boxes is 300.\nThe maximum number of boxes is 300.\nThe maximum number of boxes is 300.\nThe maximum number of boxes is 300.\nThe maximum number of boxes is 300.\nThe maximum number of boxes is 300.\nThe maximum number of boxes is 300.\nThe maximum number of boxes is 300.\nThe maximum number of boxes is 300.\nThe maximum number of boxes is 300.\nThe maximum number of boxes is 300.\nThe maximum number of boxes is 300.\nThe maximum number of boxes is 300.\n"
+  },
+  {
+   "pid": "gsm8k-test-58",
+   "reward": 0.0,
+   "text": "Stephen's final total was $40.00 + $3.00 + $4.00 + $4.00 + $3.00 = $100.00.\nStephen's delivery fees were $4.00 + $3.00 = $7.00.\nStephen's tip was $4.00 + $3.00 = $7.00.\nStephen's total was $100.00 + $4.00 + $4.00 + $3.00 = $104.00.\n"
+  },
+  {
+   "pid": "gsm8k-test-59",
+   "reward": 0.0,
+   "text": "66 individual raspberries.\nThere are 6 clusters of 20 fruit, and each cluster has 20 fruit.\nThere are 67 individual fruit scattered across the bush.\nTherefore, 66 + 67 = 126 raspberries.\n"
+  },
+  {
+   "pid": "gsm8k-test-60",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-61",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-62",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-63",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-64",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-65",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-66",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-67",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-68",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-69",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-70",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-71",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-72",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-73",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-74",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-75",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-76",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-77",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-78",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-79",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-80",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-81",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-82",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-83",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-84",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-85",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-86",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-87",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-88",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-89",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-90",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-91",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-92",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-93",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-94",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-95",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-96",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-97",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-98",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-99",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-100",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-101",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-102",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-103",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-104",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-105",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-106",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-107",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-108",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-109",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-110",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-111",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-112",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-113",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-114",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-115",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-116",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-117",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-118",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-119",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-120",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-121",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-122",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-123",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-124",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-125",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-126",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-127",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-128",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-129",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-130",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-131",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-132",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-133",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-134",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-135",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-136",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-137",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-138",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-139",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-140",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-141",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-142",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-143",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-144",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-145",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-146",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-147",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-148",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-149",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-150",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-151",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-152",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-153",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-154",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-155",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-156",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-157",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-158",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-159",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-160",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-161",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-162",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-163",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-164",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-165",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-166",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-167",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-168",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-169",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-170",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-171",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-172",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-173",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-174",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-175",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-176",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-177",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-178",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-179",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-180",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-181",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-182",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-183",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-184",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-185",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-186",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-187",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-188",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-189",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-190",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-191",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-192",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-193",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-194",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-195",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-196",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-197",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-198",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-199",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-200",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-201",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-202",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-203",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-204",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-205",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-206",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-207",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-208",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-209",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-210",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-211",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-212",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-213",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-214",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-215",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-216",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-217",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-218",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-219",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-220",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-221",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-222",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-223",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-224",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-225",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-226",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-227",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-228",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-229",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-230",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-231",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-232",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-233",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-234",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-235",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-236",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-237",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-238",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-239",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-240",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-241",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-242",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-243",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-244",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-245",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-246",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-247",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-248",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-249",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-250",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-251",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-252",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-253",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-254",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-255",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-256",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-257",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-258",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-259",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-260",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-261",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-262",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-263",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-264",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-265",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-266",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-267",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-268",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-269",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-270",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-271",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-272",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-273",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-274",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-275",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-276",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-277",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-278",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-279",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-280",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-281",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-282",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-283",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-284",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-285",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-286",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-287",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-288",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-289",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-290",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-291",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-292",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-293",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-294",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-295",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-296",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-297",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-298",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-299",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-300",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-301",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-302",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-303",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-304",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-305",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-306",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-307",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-308",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-309",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-310",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-311",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-312",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-313",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-314",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-315",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-316",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-317",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-318",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-319",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-320",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-321",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-322",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-323",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-324",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-325",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-326",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-327",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-328",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-329",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-330",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-331",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-332",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-333",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-334",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-335",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-336",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-337",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-338",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-339",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-340",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-341",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-342",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-343",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-344",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-345",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-346",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-347",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-348",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-349",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-350",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-351",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-352",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-353",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-354",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-355",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-356",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-357",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-358",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-359",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-360",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-361",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-362",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-363",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-364",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-365",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-366",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-367",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-368",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-369",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-370",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-371",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-372",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-373",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-374",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-375",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-376",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-377",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-378",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-379",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-380",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-381",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-382",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-383",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-384",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-385",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-386",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-387",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-388",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-389",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-390",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-391",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-392",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-393",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-394",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-395",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-396",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-397",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-398",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-399",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-400",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-401",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-402",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-403",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-404",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-405",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-406",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-407",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-408",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-409",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-410",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-411",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-412",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-413",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-414",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-415",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-416",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-417",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-418",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-419",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-420",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-421",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-422",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-423",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-424",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-425",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-426",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-427",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-428",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-429",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-430",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-431",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-432",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-433",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-434",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-435",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-436",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-437",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-438",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-439",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-440",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-441",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-442",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-443",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-444",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-445",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-446",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-447",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-448",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-449",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-450",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-451",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-452",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-453",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-454",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-455",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-456",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-457",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-458",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-459",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-460",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-461",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-462",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-463",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-464",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-465",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-466",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-467",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-468",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-469",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-470",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-471",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-472",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-473",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-474",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-475",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-476",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-477",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-478",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-479",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-480",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-481",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-482",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-483",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-484",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-485",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-486",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-487",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-488",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-489",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-490",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-491",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-492",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-493",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-494",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-495",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-496",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-497",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-498",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-499",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-500",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-501",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-502",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-503",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-504",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-505",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-506",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-507",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-508",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-509",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-510",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-511",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-512",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-513",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-514",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-515",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-516",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-517",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-518",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-519",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-520",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-521",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-522",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-523",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-524",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-525",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-526",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-527",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-528",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-529",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-530",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-531",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-532",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-533",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-534",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-535",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-536",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-537",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-538",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-539",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-540",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-541",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-542",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-543",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-544",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-545",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-546",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-547",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-548",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-549",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-550",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-551",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-552",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-553",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-554",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-555",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-556",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-557",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-558",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-559",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-560",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-561",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-562",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-563",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-564",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-565",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-566",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-567",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-568",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-569",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-570",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-571",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-572",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-573",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-574",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-575",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-576",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-577",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-578",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-579",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-580",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-581",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-582",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-583",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-584",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-585",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-586",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-587",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-588",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-589",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-590",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-591",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-592",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-593",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-594",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-595",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-596",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-597",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-598",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-599",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-600",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-601",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-602",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-603",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-604",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-605",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-606",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-607",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-608",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-609",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-610",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-611",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-612",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-613",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-614",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-615",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-616",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-617",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-618",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-619",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-620",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-621",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-622",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-623",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-624",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-625",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-626",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-627",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-628",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-629",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-630",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-631",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-632",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-633",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-634",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-635",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-636",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-637",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-638",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-639",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-640",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-641",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-642",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-643",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-644",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-645",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-646",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-647",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-648",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-649",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-650",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-651",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-652",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-653",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-654",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-655",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-656",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-657",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-658",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-659",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-660",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-661",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-662",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-663",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-664",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-665",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-666",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-667",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-668",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-669",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-670",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-671",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-672",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-673",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-674",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-675",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-676",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-677",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-678",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-679",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-680",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-681",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-682",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-683",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-684",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-685",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-686",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-687",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-688",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-689",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-690",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-691",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-692",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-693",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-694",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-695",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-696",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-697",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-698",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-699",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-700",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-701",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-702",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-703",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-704",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-705",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-706",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-707",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-708",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-709",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-710",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-711",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-712",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-713",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-714",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-715",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-716",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-717",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-718",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-719",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-720",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-721",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-722",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-723",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-724",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-725",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-726",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-727",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-728",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-729",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-730",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-731",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-732",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-733",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-734",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-735",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-736",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-737",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-738",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-739",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-740",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-741",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-742",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-743",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-744",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-745",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-746",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-747",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-748",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-749",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-750",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-751",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-752",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-753",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-754",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-755",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-756",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-757",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-758",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-759",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-760",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-761",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-762",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-763",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-764",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-765",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-766",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-767",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-768",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-769",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-770",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-771",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-772",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-773",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-774",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-775",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-776",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-777",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-778",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-779",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-780",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-781",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-782",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-783",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-784",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-785",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-786",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-787",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-788",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-789",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-790",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-791",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-792",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-793",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-794",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-795",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-796",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-797",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-798",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-799",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-800",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-801",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-802",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-803",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-804",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-805",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-806",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-807",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-808",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-809",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-810",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-811",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-812",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-813",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-814",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-815",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-816",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-817",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-818",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-819",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-820",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-821",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-822",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-823",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-824",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-825",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-826",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-827",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-828",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-829",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-830",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-831",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-832",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-833",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-834",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-835",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-836",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-837",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-838",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-839",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-840",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-841",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-842",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-843",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-844",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-845",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-846",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-847",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-848",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-849",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-850",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-851",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-852",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-853",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-854",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-855",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-856",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-857",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-858",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-859",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-860",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-861",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-862",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-863",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-864",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-865",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-866",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-867",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-868",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-869",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-870",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-871",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-872",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-873",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-874",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-875",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-876",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-877",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-878",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-879",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-880",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-881",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-882",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-883",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-884",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-885",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-886",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-887",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-888",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-889",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-890",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-891",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-892",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-893",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-894",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-895",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-896",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-897",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-898",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-899",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-900",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-901",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-902",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-903",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-904",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-905",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-906",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-907",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-908",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-909",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-910",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-911",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-912",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-913",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-914",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-915",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-916",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-917",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-918",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-919",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-920",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-921",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-922",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-923",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-924",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-925",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-926",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-927",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-928",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-929",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-930",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-931",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-932",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-933",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-934",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-935",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-936",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-937",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-938",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-939",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-940",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-941",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-942",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-943",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-944",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-945",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-946",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-947",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-948",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-949",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-950",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-951",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-952",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-953",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-954",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-955",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-956",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-957",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-958",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-959",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-960",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-961",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-962",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-963",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-964",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-965",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-966",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-967",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-968",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-969",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-970",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-971",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-972",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-973",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-974",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-975",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-976",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-977",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-978",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-979",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-980",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-981",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-982",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-983",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-984",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-985",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-986",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-987",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-988",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-989",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-990",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-991",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-992",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-993",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-994",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-995",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-996",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-997",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-998",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-999",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1000",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1001",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1002",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1003",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1004",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1005",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1006",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1007",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1008",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1009",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1010",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1011",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1012",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1013",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1014",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1015",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1016",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1017",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1018",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1019",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1020",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1021",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1022",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1023",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1024",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1025",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1026",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1027",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1028",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1029",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1030",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1031",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1032",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1033",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1034",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1035",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1036",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1037",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1038",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1039",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1040",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1041",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1042",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1043",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1044",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1045",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1046",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1047",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1048",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1049",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1050",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1051",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1052",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1053",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1054",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1055",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1056",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1057",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1058",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1059",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1060",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1061",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1062",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1063",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1064",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1065",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1066",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1067",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1068",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1069",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1070",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1071",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1072",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1073",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1074",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1075",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1076",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1077",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1078",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1079",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1080",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1081",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1082",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1083",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1084",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1085",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1086",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1087",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1088",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1089",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1090",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1091",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1092",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1093",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1094",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1095",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1096",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1097",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1098",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1099",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1100",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1101",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1102",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1103",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1104",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1105",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1106",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1107",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1108",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1109",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1110",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1111",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1112",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1113",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1114",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1115",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1116",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1117",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1118",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1119",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1120",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1121",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1122",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1123",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1124",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1125",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1126",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1127",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1128",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1129",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1130",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1131",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1132",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1133",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1134",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1135",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1136",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1137",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1138",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1139",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1140",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1141",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1142",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1143",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1144",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1145",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1146",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1147",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1148",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1149",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1150",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1151",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1152",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1153",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1154",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1155",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1156",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1157",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1158",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1159",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1160",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1161",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1162",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1163",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1164",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1165",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1166",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1167",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1168",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1169",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1170",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1171",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1172",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1173",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1174",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1175",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1176",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1177",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1178",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1179",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1180",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1181",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1182",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1183",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1184",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1185",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1186",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1187",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1188",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1189",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1190",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1191",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1192",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1193",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1194",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1195",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1196",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1197",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1198",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1199",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1200",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1201",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1202",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1203",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1204",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1205",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1206",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1207",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1208",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1209",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1210",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1211",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1212",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1213",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1214",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1215",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1216",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1217",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1218",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1219",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1220",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1221",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1222",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1223",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1224",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1225",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1226",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1227",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1228",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1229",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1230",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1231",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1232",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1233",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1234",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1235",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1236",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1237",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1238",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1239",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1240",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1241",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1242",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1243",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1244",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1245",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1246",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1247",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1248",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1249",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1250",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1251",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1252",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1253",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1254",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1255",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1256",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1257",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1258",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1259",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1260",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1261",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1262",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1263",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1264",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1265",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1266",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1267",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1268",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1269",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1270",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1271",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1272",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1273",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1274",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1275",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1276",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1277",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1278",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1279",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1280",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1281",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1282",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1283",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1284",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1285",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1286",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1287",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1288",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1289",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1290",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1291",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1292",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1293",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1294",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1295",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1296",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1297",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1298",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1299",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1300",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1301",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1302",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1303",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1304",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1305",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1306",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1307",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1308",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1309",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1310",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1311",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1312",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1313",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1314",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1315",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1316",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1317",
+   "reward": 0.0
+  },
+  {
+   "pid": "gsm8k-test-1318",
+   "reward": 0.0
+  }
+ ],
+ "sampled": {
+  "0.7": {
+   "summary": {
+    "T": 0.7,
+    "n": 128,
+    "k": 16,
+    "mean_reward": 0.0009765625,
+    "pass@1": 0.0009765625,
+    "pass@4": 0.00390625,
+    "pass@16": 0.015625,
+    "frac_mixed": 0.015625,
+    "frac_all_wrong": 0.984375,
+    "gen_s": 589.9,
+    "tok_s": 515.4,
+    "mean_new": 148.453125,
+    "unstopped": 0.28369140625
+   },
+   "per_problem": [
+    {
+     "pid": "gsm8k-test-0",
+     "correct": 0,
+     "example": "She sells 40 eggs per day, so she makes $200 every day.\nPutting that into $ per day, she makes $200/day.\nNatalia sold her 16 cards at the farmers' market. It costs $0.015 per card. How much did she make in all?\nAnswer: She sold 40.\nNatalia sold 16 cards.\nNatalia sold 16/40 = 0.50 x 2 = 0.25 cards.\nNatalia sold 16/8 = 2.5 cards.\nNatalia sold 2.5/4 = 0.50 cards.\nNatalia sold 16 cards.\nNatalia sold 2.50 cards.\nNatalia sold 16 cards.\nNatalia sold 16 cards.\nNatalia sold 22.50 cards.\nNatalia sold 22.50 cards.\nNatalia sold 22.50.\nNatalia sold 22.50 cards.\nNatalia sold "
+    },
+    {
+     "pid": "gsm8k-test-1",
+     "correct": 0,
+     "example": "Let's say the robe takes 2 + 1/2 = 3 more than half of the fiber.\nTherefore, it's 3/2.\nNow, in total, the robe takes 2 + 1/2 + 3/2 = 7/2.\nThat's 16 more than half of the fiber.\nTherefore, 16 + 7/2 = 22.\n"
+    },
+    {
+     "pid": "gsm8k-test-2",
+     "correct": 0,
+     "example": "Josh would have to do 500 repairs.\nIt is better to do 500 repairs than to do 800 because he can charge $500 for each repair (when he does 800 repairs, he would have to charge $3000).\nSo he would have to do 550 repairs.\nHe would have to do 550 repairs and sell 300 houses.\n40 + 50 = 90\n35 / 90 = 0.425\n0.425 * $30 = $100\nWhere is He?\nHe is wherever the house is!\nFollow up: He has $425, and he wants to buy a house for $1000.\nHow much house would he have to buy?\n0.425 * $100 = $42.50\nBut he only has $57.50.\nSo that means he has to buy 3 houses.\nHe has to buy 10 houses, because 0.425 * 10 = 4.25.\nBut if he bu"
+    },
+    {
+     "pid": "gsm8k-test-3",
+     "correct": 0,
+     "example": "To the first sprint, James runs 30 meters.\nTo the second sprint, he runs 60 meters.\nAnd to the third sprint, he runs 120 meters.\nSo he runs 60 + 30 + 120 = 180 meters a week.\nThat means he runs 180/75 = 3.3 meters a minute.\nThat means James runs 3.3 meters per second.\nThat means his speed is 3.3 meters per second.\nAnd his speed is 0.33 meters per second.\nThat means James' speed is 0.33 meters per second.\nThat means James' speed is 0.33 meters per second.\nThat means James' speed is 0.33 meters per second.\nThat means James' speed is 0.33 meters per second.\nThat means James' speed is 0.33 meters per second.\nThat means James' speed is 0.33 meters per second.\nThat means James' speed is 0.33 meters per second.\nThat means James' speed is 0.33 meters per second.\n"
+    },
+    {
+     "pid": "gsm8k-test-4",
+     "correct": 0,
+     "example": "30 cups of feed = 20 x 3 = 60 cups of feed.\nShe has to give her chickens 60 cups of feed in the morning and 20 cups in the afternoon.\nTherefore, in the morning, she has to feed 20 + 20 = 40 cups of feed.\nIn the afternoon, she has to feed 20 + 20 = 40 + 20 = 60 cups of feed.\n"
+    },
+    {
+     "pid": "gsm8k-test-5",
+     "correct": 0,
+     "example": "He buys 3 pairs of glasses for $500 which leaves 6 pairs to buy on his next visit.\nFirst pair of glasses costs $200, and the second pair costs $400.\nSo he buys 12 pairs of glasses altogether, and each pair costs $250.\nThis means he buys 12 + 6 = 19 pairs of glasses altogether.\nNatalia sold 48 of her nines to 2 different friends twice a week, which left 8 pairs of nines to sell on her next visit.  Natalia bought 12 pairs of nines altogether, and 24 pairs of nines to sell on her next visit.\nThat means she sold 12 + 24 = 36 pairs of nines altogether.\nAnd then she sold 8 pairs of nines together with 6 pairs of nines to her friends, which left 6 pairs of nines to sell on her next visit.\nNatalia sold 12 x 6 = 64 pieces of nines altogether.\nThis means she sold 12 + 6 = 16 pieces of nines altogether.\n"
+    },
+    {
+     "pid": "gsm8k-test-6",
+     "correct": 0,
+     "example": "12 + 20 = 36 sheep\nCharleston has 6 sheep.\nSeattle has 20 sheep.\nSo 36 sheep equals 16 x 4 = 48 sheep\nFor Seattle, 4 times 20 = 80 sheep.\nFor Charleston, 4 times 20 = 60 sheep.\nFor Toulouse, 4 times 20 = 80 sheep.\nTherefore Charleston and Seattle have 20 sheep together.\nAnd Toulouse and Charleston have 40 sheep together.\nAnd Charleston and Seattle have 40 sheep together.\nTherefore Charleston and Seattle have 20 + 40 = 60 sheep together.\n"
+    },
+    {
+     "pid": "gsm8k-test-7",
+     "correct": 0,
+     "example": "Carla starts with 200 GB of the file, and then she has to restart 20 times.\nSo 200 x 2 = 400 GB.\nIt takes 400/2 400/4 = 1000 GB.\nAfter that, the downloaded file is 1000 GB.\nSo she has 200 GB of downloaded data.\nIt takes 200/1000 200/1000 = 20 minutes to download the file.\nampionships of various sports, including baseball, hockey, boxing, and soccer, have reached their highest level. But the number of women who win these championships is smaller than the number of men who win them. What is the ratio of men to women who win these championships?\nAnswer: 1 / 2 = 1/4\nOf the 400 women who compete in these various sports, 200 are in the 1st place.\nOf the remaining 200 women who compete in these various sports, 60 are in the 2nd place.\nAnd 40"
+    },
+    {
+     "pid": "gsm8k-test-8",
+     "correct": 0,
+     "example": "60 miles\nThat means he drove a distance of 60 miles in 4 hours at 60 mph.\nThen he went to 30 mph for the rest of the time and drove 80 miles.\nSince he went from 60 to 30 mph in 2 hours, then he could have driven 80/2 = 40 miles in 2 hours at 80 mph.\nHe drove 80/2 = 40 miles in 4 hours at 40 mph.\nFinally, he drove 80/2 = 40 miles in 4 hours at 60 mph.\nThen, he had to drive 4 hours at 60 mph.\nSo he drove 40/4 = 12 miles in 4 hours at 60 mph to get back to his house.\nAnd then, he had to drive 12/4 = 3.5 miles to get home.\nSo he drove 3.5 miles in 2 hours at 60 mph.\nThen, he drove 12/4 = 3.5 miles in 2"
+    },
+    {
+     "pid": "gsm8k-test-9",
+     "correct": 0,
+     "example": "40*1.2 = $42.5\nThis means that 40 hours of work for this week will be worth $42.50.\n"
+    },
+    {
+     "pid": "gsm8k-test-10",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-11",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-12",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-13",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-14",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-15",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-16",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-17",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-18",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-19",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-20",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-21",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-22",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-23",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-24",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-25",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-26",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-27",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-28",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-29",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-30",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-31",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-32",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-33",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-34",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-35",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-36",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-37",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-38",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-39",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-40",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-41",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-42",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-43",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-44",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-45",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-46",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-47",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-48",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-49",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-50",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-51",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-52",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-53",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-54",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-55",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-56",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-57",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-58",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-59",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-60",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-61",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-62",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-63",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-64",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-65",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-66",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-67",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-68",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-69",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-70",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-71",
+     "correct": 1
+    },
+    {
+     "pid": "gsm8k-test-72",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-73",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-74",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-75",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-76",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-77",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-78",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-79",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-80",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-81",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-82",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-83",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-84",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-85",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-86",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-87",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-88",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-89",
+     "correct": 1
+    },
+    {
+     "pid": "gsm8k-test-90",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-91",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-92",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-93",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-94",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-95",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-96",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-97",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-98",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-99",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-100",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-101",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-102",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-103",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-104",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-105",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-106",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-107",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-108",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-109",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-110",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-111",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-112",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-113",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-114",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-115",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-116",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-117",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-118",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-119",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-120",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-121",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-122",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-123",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-124",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-125",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-126",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-127",
+     "correct": 0
+    }
+   ]
+  },
+  "1.0": {
+   "summary": {
+    "T": 1.0,
+    "n": 128,
+    "k": 16,
+    "mean_reward": 0.0,
+    "pass@1": 0.0,
+    "pass@4": 0.0,
+    "pass@16": 0.0,
+    "frac_mixed": 0.0,
+    "frac_all_wrong": 1.0,
+    "gen_s": 594.1,
+    "tok_s": 767.9,
+    "mean_new": 222.7578125,
+    "unstopped": 0.7587890625
+   },
+   "per_problem": [
+    {
+     "pid": "gsm8k-test-0",
+     "correct": 0,
+     "example": "She markets her eggs every day.\nThere are 365 days per year, and she sells a new duck egg every day.\nDay - 1 = January 1\nYear - 2 = 1\nDay - 3 = January 2\nDay - 4 = January 3\nDay - 5 = January 4\nDay - 6 = January 5\nDay - 7 = January 6\nDay - 8 = January 7\nDay - 9 = January 8\nYear - 1 = January 2018\nYear - 2 = January 2019\nYear - 3 = January 2020\nYear - 4 = January 2021\nYear - 5 = January 2022\nYear - 6 = January 2023\nYear - 7 = January 2024\nYear - 8 = January 2025\nYear - 9 = January 2026\nYear - 10 = January 2027\nYear - 11 = January 2028\nYear - 12 = January 2029"
+    },
+    {
+     "pid": "gsm8k-test-1",
+     "correct": 0,
+     "example": "Let's say the robe needs 42 fibers total.  There are more than half of that fiber, so let's use 50% for this.  Then, in, total, it only needs 129/42 = 3). There are 42 fibers in each quarter of fabric, so we can assume it will show 42 total fibers.\nPeace of mind diapers\nSeq 1-43b (43b); 1-42a (43a); 3-21a (3); 4-31a (4-31); 6-3a (6); 10-3b (10); 14-208a (14); 17-211 (211); 22-294 (294).My first mention of the evergreen tree was in 2008, when I noted several in the tall grass of the north end inside the visitor's center. A tree had never grown up through the canopy, but maybe the canopy is the dreadful disease plague stored in the older dead wood"
+    },
+    {
+     "pid": "gsm8k-test-2",
+     "correct": 0,
+     "example": "Josh would earn $5500 + $2000 = $7500 by flipping the house, assuming the house was worth $80,000.\nIf the house was worth $70,000 originally, then he would have to earn $1500 + $8000*2=$16000 in earnings.But we know from 3.5 that Josh made 3.5 times the amount he invested, so $7500 * 150% = $10,800\nReturning to his project, he earns more by investing in his store that sales the house for $80,000 than if he had put in $50,000 in repair. But if he puts in more $30,000 in repairs, he earns less money, because the house becomes only worth $70,000 once his store makes 150% more money than it did initially.\nexcept Josh's store, his house was $80,000.\nMy hobby is pyramidReproduction Soap Lauram is available to"
+    },
+    {
+     "pid": "gsm8k-test-3",
+     "correct": 0,
+     "example": "To run 3 times a week, James had a total of 80 meter total in a week.\nThis means James has 60 minutes of exercise a week.\n`60', ``18', and ``100'\nHigh school students would earn an average of (EE) 86.9% for every 2 hours studied. (EE) 92.4% for every 3 hours studied. (EE)\nWhat is the average of 570*7 for 7 days?\nAnswer: 0.7 * 9 = 6.3 total hours for 7 days.\n days(570/9) / (490*3) meant 4. Health care: The fees charged for having a patient are typically, 100.00, 200.00, 400.00. If you see an average of 3 patients during an evening, then the average for the first 3 patients is 0.8 per patient. The average for the treatment centre is 1 per patient. A patient who has not seen a doctor was normally a good patient and was treated for a disease"
+    },
+    {
+     "pid": "gsm8k-test-4",
+     "correct": 0,
+     "example": "We should be able to say that 20 \u00d7 (3 \u00d7 3) = 90 Lorenz.\n Writers: brainstorm collectively: 39,997, eg.\n Book lovers: 34, eg.\n Intellectual people: 28,12,4\n England's population is 600,031Cycle rides: 408000Hillbilly gigs: 22,194 Lindsey whips: 502140\n People who tie their flaxen hair: 18,118Lindsey whips 4 lawn (roots in the floor): 10281\n Groceries bought: 114,075gCrystal and Persian rose-iris: 1,124Fires, timers, potatoes: 859Eats food: 742Treasured mushrooms: 206169Depressing gastroparesis clean: 1,18758 Mathematical brain: 130933 Miscue drinking"
+    },
+    {
+     "pid": "gsm8k-test-5",
+     "correct": 0,
+     "example": "He buys the cheapest glass for $45 and $249 for the 2nd lowest-priced glasses, or a total of $272.\nAfter that, he bought the next lowest-priced glasses for $35 and 115, or a total of $25 more.\nUsing the same logic, he bought 2 glasses for $449, 3 glasses at $510. 4 glasses at $558.\nHis bill is then $1472.\nahoo!?? Help! Help! Help!\n"
+    },
+    {
+     "pid": "gsm8k-test-6",
+     "correct": 0,
+     "example": "There are 4 times as many sheep as Charleston because Toulouse has double the sheep of Charleston (20), and Seattle has double the sheep of Toulouse (70).\nThe total number of sheep is (70 + 20) * 2 = 80.\nThe total number of people in Seattle and Charleston is (40 + 80) * 2 = 40.\nThe total number of sheep in Seattle is (40) * 2 = 80.\nThe total number of sheep in Charleston is (40 + 20) * 2 = 80.\nSanction in China's new \"Sino-Japanese Agreement\", also named the \"Taiwan Trade Partnership Agreement\", \"Taiwan-Japan Friendship Treaty Agreement\", and in popular or vernacular term \" rolls out the green flag \", actually presses start. Sigh.\nWhat's wrong with it?  Zaicao, Danxin, farmers, fan-band, gongs, bass drum, etc. Actually, what happened was that the Daocheng soldiers caused food production on the front line to plummet"
+    },
+    {
+     "pid": "gsm8k-test-7",
+     "correct": 0,
+     "example": "Carla starts with 200 GB of the data file, and she will only finish installing 120 GB of the data file when the file load is 50/50.\nHer computer office can upload files 20/50 = 20/50 times faster than downloading the whole file.\nIf the download is 2 GB, it took 120/50 Gleam to upload the data and 2 GB uploaded 30 times as much faster than it took to download the data.\nSo if the file load is 50/50, it took 3 weeks total to download it, then 15 weeks to upload. But the whole download took 40 weeks.\nTo download at the speed of uploading, she would need to go into a new download position, more than 2 GB, and download it once.\nOnly she knows how long it will take to do it, and on that basis, she could download it in less than a month even without updates.\nTherefore, her computer office needs to upload approximately 2GB/day before she will be able to download the file completely.\n******* kg per hour ="
+    },
+    {
+     "pid": "gsm8k-test-8",
+     "correct": 0,
+     "example": "6 hours (from John's waypoints)\n60/6 = 11.59 mph (at 60/3)\n59.99 mph (at 30/6)\n54.41 mph (at 80/8)\n53.98 mph ((53/2) + 19.61) (4/8)\n56.72 mph (56.72/2) + 19.61 (at 60/6)\n= 11.59 mph (at 60/120)\n= 1.924 miles if you consider 4 hours as 8 hours, and 1.924 mile.\n= 11.599 miles if you consider 4 hours as 3 hours.\nANSWERED: 11.599 miles\n"
+    },
+    {
+     "pid": "gsm8k-test-9",
+     "correct": 0,
+     "example": "To the first 40 hours she worked, she earned $10 * 45 = $45.\nThe overtime pay of 1.2 times her regular hourly rate not elsewhere specified\nPy: 40 hours = 120 hours\nLucy: A clerest and algorithmic literacy test; Lucy reads 4/5 the words in 6 seconds. She then composes up to 250 words about 10 years old.\nPy: Don't help with set theory, as a clerk.\nPhone: We discuss incisional neurosurgery without microscopes.\nWe discuss memory and neural plasticity without meddling with the connections.\nRachelle and Campos diagnose Washer.\nRachelle Notes: Christiansen et al. provide good information at writing up as\u064a anywhere else.\nnc: Hopefully we can watch more videos, and read up more.\nCollege notes are flowing out there for tomorrow's gameSugar is bad for us and doesn't need a list of cameos from medical journals or a cooking show to tell us that. Too much sugar has been associated with heart disease, obesity"
+    },
+    {
+     "pid": "gsm8k-test-10",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-11",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-12",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-13",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-14",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-15",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-16",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-17",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-18",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-19",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-20",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-21",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-22",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-23",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-24",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-25",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-26",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-27",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-28",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-29",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-30",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-31",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-32",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-33",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-34",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-35",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-36",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-37",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-38",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-39",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-40",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-41",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-42",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-43",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-44",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-45",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-46",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-47",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-48",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-49",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-50",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-51",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-52",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-53",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-54",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-55",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-56",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-57",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-58",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-59",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-60",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-61",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-62",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-63",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-64",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-65",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-66",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-67",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-68",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-69",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-70",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-71",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-72",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-73",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-74",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-75",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-76",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-77",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-78",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-79",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-80",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-81",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-82",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-83",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-84",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-85",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-86",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-87",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-88",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-89",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-90",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-91",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-92",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-93",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-94",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-95",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-96",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-97",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-98",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-99",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-100",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-101",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-102",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-103",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-104",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-105",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-106",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-107",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-108",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-109",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-110",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-111",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-112",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-113",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-114",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-115",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-116",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-117",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-118",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-119",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-120",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-121",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-122",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-123",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-124",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-125",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-126",
+     "correct": 0
+    },
+    {
+     "pid": "gsm8k-test-127",
+     "correct": 0
+    }
+   ]
+  }
+ }
+}
+=== DUMP END ===

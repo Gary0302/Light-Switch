@@ -8,7 +8,7 @@
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: lightswitch-rlprobe-1205-r1
+  name: lightswitch-rlprobe-1205-r2
   namespace: garyyang
   labels: {app: lightswitch, chain: rl-probe}
 spec:
@@ -96,8 +96,8 @@ spec:
           }
 
           P="python -u scripts/rl_probe.py --out /scratch/probe"
-          # EHWS-50 first: it is the RL starting point.
-          step ehws50_gsm8k $P --model $EHWS50 --label ehws50 --task gsm8k
+          # EHWS-50 first: it is the RL starting point. ehws50_gsm8k ran in r1 (results/rl-ehws-1205/nrp-probe-r1);
+          # r1 stopped at ehws50_mbpp (an over-long 3-shot prompt hit an assert; such problems are now dropped).
           step ehws50_mbpp  $P --model $EHWS50 --label ehws50 --task mbpp
           step dense_gsm8k  $P --model $DENSE  --label dense  --task gsm8k
           step dense_mbpp   $P --model $DENSE  --label dense  --task mbpp

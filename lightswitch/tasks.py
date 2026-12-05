@@ -189,6 +189,14 @@ def load_problems(task: str, split: str, n_shot: int = 8, mbpp_shots: int = 3) -
     raise ValueError(task)
 
 
+def fit_length(problems: list[Problem], tok, max_prompt: int) -> tuple[list[Problem], list[str]]:
+    """Drop problems whose prompt is longer than max_prompt tokens (the models were trained on 2,048)."""
+    keep, dropped = [], []
+    for p in problems:
+        (keep if len(tok(p.prompt).input_ids) <= max_prompt else dropped).append(p)
+    return keep, [p.pid for p in dropped]
+
+
 def sft_pairs(task: str, rows: list[dict]) -> list[tuple[str, str]]:
     """(zero-shot prompt, target) pairs; the target ends with the task's stop marker."""
     if task == "gsm8k":

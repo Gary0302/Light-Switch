@@ -82,12 +82,14 @@ def main():
         f"tokenizer bos={tok.bos_token_id} eos={tok.eos_token_id}")
 
     probs = tasks.load_problems(a.task, "test", a.n_shot)
+    n_all = len(probs)
+    probs, dropped = tasks.fit_length(probs, tok, 2048 - a.max_new)
     n_tok = [len(tok(p.prompt).input_ids) for p in probs]
-    log(f"{a.task}: {len(probs)} test problems, prompt tokens {min(n_tok)}-{max(n_tok)}, max_new {a.max_new}")
-    assert max(n_tok) + a.max_new <= 2048 + 512, "prompt + generation far beyond the 2,048 training length"
+    log(f"{a.task}: {len(probs)} of {n_all} test problems fit 2,048 tokens with {a.max_new} new "
+        f"(dropped {dropped}), prompt tokens {min(n_tok)}-{max(n_tok)}")
 
     res = dict(model=a.model, label=a.label, task=a.task, args=vars(a), kept_frac=st["kept_frac"],
-               prompt_tokens=[min(n_tok), max(n_tok)])
+               prompt_tokens=[min(n_tok), max(n_tok)], n_test=n_all, dropped_too_long=dropped)
     res["padding_check"] = check_padding(model, tok, probs)
     log(f"padding check: {res['padding_check']}")
 

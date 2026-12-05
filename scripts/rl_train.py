@@ -92,8 +92,10 @@ def main():
     from transformers import AutoTokenizer
 
     tok = AutoTokenizer.from_pretrained(a.sparse_model)
-    test_own = tasks.load_problems(task, "test", n_shot=0, mbpp_shots=0)
-    test_cross = tasks.load_problems(cross, "test", n_shot=0, mbpp_shots=0)
+    lim = 2048 - a.max_new
+    test_own, drop_own = tasks.fit_length(tasks.load_problems(task, "test", n_shot=0, mbpp_shots=0), tok, lim)
+    test_cross, drop_cross = tasks.fit_length(tasks.load_problems(cross, "test", n_shot=0, mbpp_shots=0), tok, lim)
+    res["dropped_too_long"] = {task: drop_own, cross: drop_cross}
 
     def ev(probs, n, examples=3):
         return rl.evaluate(gen_model, tok, probs if n < 0 else probs[:n], max_new=a.max_new, gen_bs=a.gen_bs,
@@ -119,7 +121,8 @@ def main():
         show("after SFT", res["eval_after_sft"])
 
     if a.grpo_steps > 0:
-        probs = tasks.load_problems(task, split, n_shot=0, mbpp_shots=0)
+        probs, drop_train = tasks.fit_length(tasks.load_problems(task, split, n_shot=0, mbpp_shots=0), tok, lim)
+        res["dropped_too_long"]["train"] = drop_train
         res["grpo"] = rl.grpo(model, gen_model, params, tok, probs, steps=a.grpo_steps, prompts_per_step=a.grpo_prompts,
                               k=a.k, lr=a.grpo_lr, temperature=a.temperature, max_new=a.max_new, micro=a.grpo_micro,
                               clip=a.clip, seed=a.seed, amp_dtype=amp, gen_bs=a.gen_bs, log=log, log_path=log_path,
