@@ -81,3 +81,34 @@ does not count as a pass.
 the dense model's pruned values). In one pod: math (SFT, GRPO 150 steps x 32 prompts x 8 samples,
 lr 2e-6, T = 1.0), then code (same), then every switch (OFF / math / code / both) on the whole
 GSM8K and MBPP test splits, zero-shot, with OFF checked bit for bit against the EHWS checkpoint.
+
+### Results so far
+
+`zero`, first attempt (`lightswitch-rl-zero-1205-r1`, zero-shot, greedy):
+
+| Stage | GSM8K (math switch ON) | MBPP (code switch ON) |
+|---|---|---|
+| start (= EHWS model) | 0.0 % (256) | 0.0 % (256) |
+| after SFT | 10.5 % (256) | 8.6 % (256) |
+| after GRPO, 150 steps, lr 2e-6 | 10.3 % (all 1,319) | crashed, see below |
+
+- The math SFT alone takes the math switch from 0 % to about 10 % on GSM8K; the dense model reaches
+  0.7 % greedy with 8 shots. Switching OFF keeps the EHWS model, and with only the math half on, MBPP
+  stays at 0 %.
+- GRPO at lr 2e-6 did not add anything measurable: on the same 256 test problems the evals every 25
+  steps read 10.9, 12.1, 12.1, 13.3, 11.7, 10.9 % (standard error about 2 %), and the training reward
+  stayed at 7-11 %. 16-44 % of the groups were mixed, so there was signal; at 2e-6, 150 steps can
+  move each weight by at most 3e-4. A follow-up runs GRPO at lr 1e-5 for 200 steps
+  (`lightswitch-rl-math-lr1e-5-1205-r1`, `nrp/rl-math-job.yaml`).
+- After training both halves, the core and the other half were bit-identical (sha256).
+
+Repairs (execution, not results):
+- `rl-orig-1205-r1` sat Pending for 2.5 h (free A6000s only on nodes with 1 CPU left, or on excluded
+  nodes); replaced by `r2` with 1 CPU / 24Gi.
+- `rl-zero-1205-r1` crashed at its first code GRPO step: a sampled completion contained a null byte,
+  which `subprocess` refuses as an argument (`ValueError: embedded null byte`). The checker now fails
+  such completions (commit `08df584`). The math delta was lost with the pod, so `zero` reruns in full as
+  `r2` with the fix. `rl-orig-1205-r2` was still in its math step, so the fixed `lightswitch/tasks.py`
+  (sha256 `dca469c0...`) was copied into its pod before its code step started; its code step and switch
+  eval run that file.
+
