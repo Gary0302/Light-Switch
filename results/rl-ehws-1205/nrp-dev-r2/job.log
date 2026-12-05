@@ -1,0 +1,655 @@
+=== start 2026-12-05T10:58:15Z node=hcc-prp-c5036.unl.edu commit=b77787f479e03669884c5fdb6af4247a45a3fadf ===
+code tarball https://codeload.github.com/Gary0302/Light-Switch/tar.gz/b77787f479e03669884c5fdb6af4247a45a3fadf 451904 bytes sha256 d8a4e69ed0e7e7740a10bd3d3e710d64fdf3065eb4d0a0ef373b6a4950365de9
+debconf: delaying package configuration, since apt-utils is not installed
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+node=hcc-prp-c5036.unl.edu python=3.12.16 commit=b77787f479e03669884c5fdb6af4247a45a3fadf
+torch=2.11.0+cu128 cuda=12.8
+gpu=NVIDIA RTX A6000 vram=51.0GB
+torch=2.11.0+cu128
+transformers=5.24.1
+flash-linear-attention=0.6.0
+fla-core=0.6.0
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:01,  4.47it/s]Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:01,  5.91it/s]Fetching 8 files:  62%|██████▎   | 5/8 [00:00<00:00, 12.53it/s]Fetching 8 files:  88%|████████▊ | 7/8 [00:04<00:00,  1.15it/s]Fetching 8 files: 100%|██████████| 8/8 [00:08<00:00,  1.64s/it]Fetching 8 files: 100%|██████████| 8/8 [00:08<00:00,  1.11s/it]
+/scratch/hf_home/hub/models--m-a-p--1.3B-100B-GatedDeltaNet-pure/snapshots/930ed6ae4ac629c86cb9855bb3dcb0a0974a29aa
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:01,  4.50it/s]Fetching 6 files:  33%|███▎      | 2/6 [00:00<00:00,  6.09it/s]Fetching 6 files:  50%|█████     | 3/6 [00:00<00:00,  5.55it/s]Fetching 6 files:  83%|████████▎ | 5/6 [00:00<00:00,  9.10it/s]Fetching 6 files: 100%|██████████| 6/6 [00:09<00:00,  1.63s/it]
+/scratch/hf_home/hub/models--ikimyaii--GatedDeltaNet-1.3B-semi-structured-EHWS-50pct/snapshots/c99f25e40f4882fd963c08e1c30acff17df0c5b2
+=== bench start 2026-12-05T10:59:10Z ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights:  20%|██        | 89/435 [00:00<00:00, 813.14it/s]Loading weights:  39%|███▉      | 171/435 [00:00<00:00, 663.85it/s]Loading weights:  55%|█████▍    | 239/435 [00:00<00:00, 589.64it/s]Loading weights:  70%|██████▉   | 303/435 [00:00<00:00, 603.43it/s]Loading weights:  84%|████████▍ | 365/435 [00:00<00:00, 583.76it/s]Loading weights:  99%|█████████▉| 431/435 [00:00<00:00, 591.32it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 609.67it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+{"shots": 8, "mask_decode": true, "bs": 64, "seconds": 112.9, "tok_s": 290, "same_as_ref": 1.0, "max_mem_gb": 11.07}
+{"shots": 8, "mask_decode": false, "bs": 64, "seconds": 28.6, "tok_s": 1144, "same_as_ref": 1.0, "max_mem_gb": 11.08}
+{"shots": 8, "mask_decode": false, "bs": 128, "seconds": 34.8, "tok_s": 941, "same_as_ref": 0.59375, "max_mem_gb": 19.28}
+{"shots": 8, "mask_decode": false, "bs": 256, "seconds": 32.7, "tok_s": 1002, "same_as_ref": 0.53125, "max_mem_gb": 35.59}
+{"shots": 8, "mask_decode": true, "bs": 256, "seconds": 18.7, "tok_s": 1752, "same_as_ref": 0.53125, "max_mem_gb": 35.59}
+{"shots": 0, "mask_decode": true, "bs": 64, "seconds": 36.7, "tok_s": 893, "same_as_ref": 1.0, "max_mem_gb": 35.59}
+{"shots": 0, "mask_decode": false, "bs": 64, "seconds": 19.1, "tok_s": 1715, "same_as_ref": 1.0, "max_mem_gb": 35.59}
+{"shots": 0, "mask_decode": false, "bs": 128, "seconds": 25.3, "tok_s": 1293, "same_as_ref": 0.76953125, "max_mem_gb": 35.59}
+{"shots": 0, "mask_decode": false, "bs": 256, "seconds": 22.6, "tok_s": 1447, "same_as_ref": 0.7265625, "max_mem_gb": 35.59}
+{"shots": 0, "mask_decode": true, "bs": 256, "seconds": 9.6, "tok_s": 3429, "same_as_ref": 0.7265625, "max_mem_gb": 35.59}
+=== bench done 2026-12-05T11:05:08Z ===
+=== math_smoke start 2026-12-05T11:05:08Z ===
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 34713.79it/s]
+[11:05:50] core {'sha': '35bfa9adb2389c8e', 'nonzero': 667287552, 'n': 667287552}, math slots {'sha': 'c4ace3476cff7c9b', 'nonzero': 0, 'n': 333643776}, code slots {'sha': 'c4ace3476cff7c9b', 'nonzero': 0, 'n': 333643776}
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights:   6%|▌         | 27/435 [00:00<00:01, 239.38it/s]Loading weights:  20%|██        | 89/435 [00:00<00:00, 446.08it/s]Loading weights:  33%|███▎      | 143/435 [00:00<00:00, 483.00it/s]Loading weights:  48%|████▊     | 207/435 [00:00<00:00, 541.35it/s]Loading weights:  60%|██████    | 262/435 [00:00<00:00, 535.06it/s]Loading weights:  74%|███████▍  | 323/435 [00:00<00:00, 550.68it/s]Loading weights:  87%|████████▋ | 379/435 [00:00<00:00, 549.88it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 532.63it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[11:06:06] start (zero-shot): {"n": 32, "acc": 0.0, "mean_new": 51.25, "unstopped": 0.125}
+[11:06:06]   example gsm8k-test-0 reward=0.0:
+16 x $2 = $32
+
+[11:06:09]   sft: 7473 pairs, epochs 1.0, 20 steps x 32, lr 0.0001, warmup 1
+[11:08:12]   stage=sft step=1 loss=1.611 gnorm=0.5695 lr=0.0001 elapsed_s=123.2 max_mem_gb=24.37
+[11:08:28]   stage=sft step=10 loss=1.161 gnorm=0.271 lr=6.605e-05 elapsed_s=138.5 max_mem_gb=32.48
+[11:08:42]   stage=sft step=20 loss=0.9595 gnorm=0.2577 lr=1.061e-05 elapsed_s=152.5 max_mem_gb=32.48
+[11:08:54] after SFT: {"n": 32, "acc": 0.0, "mean_new": 133.0, "unstopped": 0.21875}
+[11:08:54]   example gsm8k-test-0 reward=0.0:
+Janet's ducks lay 16 eggs per day x 3 days = 48 eggs per day.
+She eats three for breakfast every day and bakes muffins for her friends every day with four.
+She sells the remaining 16 eggs at the farmers' market daily for $2 per fresh duck egg.
+Therefore, Janet's ducks make $480 in sales every day at the farmers' market.
+#### 480
+[11:08:55]   grpo: 7473 problems, 4 steps x 8 prompts x 4 samples, lr 2e-06, T 1.0, max_new 256
+[11:09:06]   stage=grpo step=1 reward=0 frac_mixed=0 frac_solved=0 n_trained=0 mean_new=194.8 unstopped=0.5312 gnorm=0 gen_s=11.8 score_s=0 train_s=0 elapsed_s=11.8 max_mem_gb=32.48
+[11:09:30]   stage=grpo step=2 reward=0.03125 frac_mixed=0.125 frac_solved=0.125 n_trained=4 mean_new=173.8 unstopped=0.4062 gnorm=0.01473 gen_s=11.8 score_s=0 train_s=0.5 elapsed_s=24.1 max_mem_gb=32.48 eval={'n': 32, 'acc': 0.0, 'mean_new': 132.75, 'unstopped': 0.21875}
+[11:09:42]   stage=grpo step=3 reward=0 frac_mixed=0 frac_solved=0 n_trained=0 mean_new=199.8 unstopped=0.5 gnorm=0 gen_s=11.8 score_s=0 train_s=0 elapsed_s=47.7 max_mem_gb=32.48
+[11:10:06]   stage=grpo step=4 reward=0 frac_mixed=0 frac_solved=0 n_trained=0 mean_new=176.5 unstopped=0.4375 gnorm=0 gen_s=11.8 score_s=0 train_s=0 elapsed_s=59.5 max_mem_gb=32.48 eval={'n': 32, 'acc': 0.0, 'mean_new': 132.75, 'unstopped': 0.21875}
+[11:10:18] final gsm8k (switch math ON): {"n": 32, "acc": 0.0, "mean_new": 132.75, "unstopped": 0.21875}
+[11:10:18]   example gsm8k-test-0 reward=0.0:
+Janet's ducks lay 16 eggs per day x 3 days = 48 eggs per day.
+She eats three for breakfast every day and bakes muffins for her friends every day with four.
+She sells the remaining 16 eggs at the farmers' market daily for $2 per fresh duck egg.
+Therefore, she makes $480 dollars per day at the farmers' market.
+#### 480
+[11:10:35] final mbpp (switch math ON, cross-domain): {"n": 32, "acc": 0.0, "mean_new": 192.0, "unstopped": 0.71875}
+[11:10:35]   example mbpp-11 reward=0.0:
+[END] 1.
+You are given a string of characters.
+You are given a list of characters.
+You are given a list of characters.
+You are given a list of characters.
+You are given a list of characters.
+You are given a list of characters.
+You are given a list of characters.
+You are given a list of characters.
+You are given a list of characters.
+You are given a list of characters.
+You are given a list of chara
+[11:10:39] switch check: {'core_bit_identical': True, 'other_half_bit_identical': True, 'other_half_nonzero': 0, 'private_nonzero_frac': 1.0}
+[11:10:39] wrote /scratch/probe/smoke-math/result.json
+=== math_smoke done 2026-12-05T11:10:40Z ===
+=== code_smoke start 2026-12-05T11:10:40Z ===
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 33042.76it/s]
+[11:11:22] core {'sha': '35bfa9adb2389c8e', 'nonzero': 667287552, 'n': 667287552}, code slots {'sha': 'c4ace3476cff7c9b', 'nonzero': 0, 'n': 333643776}, math slots {'sha': 'c4ace3476cff7c9b', 'nonzero': 0, 'n': 333643776}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 11282.26it/s]
+[transformers] [1mGatedDeltaNetForCausalLM LOAD REPORT[0m from: m-a-p/1.3B-100B-GatedDeltaNet-pure
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+model.layers.{0...23}.attn.D | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[11:11:24] private slots filled from m-a-p/1.3B-100B-GatedDeltaNet-pure: {'sha': '7a3de6f957a03508', 'nonzero': 333643776, 'n': 333643776}
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights:   8%|▊         | 35/435 [00:00<00:01, 321.21it/s]Loading weights:  25%|██▍       | 108/435 [00:00<00:00, 491.09it/s]Loading weights:  41%|████      | 179/435 [00:00<00:00, 572.53it/s]Loading weights:  57%|█████▋    | 249/435 [00:00<00:00, 607.27it/s]Loading weights:  71%|███████▏  | 310/435 [00:00<00:00, 592.17it/s]Loading weights:  87%|████████▋ | 377/435 [00:00<00:00, 594.48it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 575.92it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[11:11:44] start (zero-shot): {"n": 32, "acc": 0.0, "mean_new": 209.5, "unstopped": 0.8125}
+[11:11:44]   example mbpp-11 reward=0.0:
+[END] 1. You are given a string, and you need to remove the first and last occurrence of a given character.
+2. You are given a string, and you need to remove the first and last occurrence of a given character.
+3. You are given a string, and you need to remove the first and last occurrence of a given character.
+4. You are given a string, and you need to remove the first and last occurrence of a giv
+[11:11:47]   sft: 464 pairs, epochs 1.0, 10 steps x 32, lr 0.0001, warmup 1
+[11:11:49]   stage=sft step=1 loss=2.469 gnorm=1.235 lr=0.0001 elapsed_s=2.5 max_mem_gb=24.37
+[11:12:06]   stage=sft step=10 loss=1.701 gnorm=0.4292 lr=1.271e-05 elapsed_s=18.7 max_mem_gb=36.19
+[11:12:23] after SFT: {"n": 32, "acc": 0.0, "mean_new": 61.75, "unstopped": 0.09375}
+[11:12:23]   example mbpp-11 reward=0.0:
+def remove_Occ(str):
+    return str.replace("")
+
+[11:12:24]   grpo: 464 problems, 3 steps x 8 prompts x 4 samples, lr 2e-06, T 1.0, max_new 256
+[11:12:41]   stage=grpo step=1 reward=0 frac_mixed=0 frac_solved=0 n_trained=0 mean_new=139 unstopped=0.3438 gnorm=0 gen_s=12 score_s=5.2 train_s=0 elapsed_s=17.2 max_mem_gb=36.19
+[11:12:58]   stage=grpo step=2 reward=0 frac_mixed=0 frac_solved=0 n_trained=0 mean_new=149 unstopped=0.3438 gnorm=0 gen_s=11.9 score_s=5.4 train_s=0 elapsed_s=34.5 max_mem_gb=36.19
+[11:13:33]   stage=grpo step=3 reward=0 frac_mixed=0 frac_solved=0 n_trained=0 mean_new=149 unstopped=0.2812 gnorm=0 gen_s=12 score_s=5.3 train_s=0 elapsed_s=51.8 max_mem_gb=36.19 eval={'n': 32, 'acc': 0.0, 'mean_new': 61.75, 'unstopped': 0.09375}
+[11:13:50] final mbpp (switch code ON): {"n": 32, "acc": 0.0, "mean_new": 61.75, "unstopped": 0.09375}
+[11:13:50]   example mbpp-11 reward=0.0:
+def remove_Occ(str):
+    return str.replace("")
+
+[11:14:02] final gsm8k (switch code ON, cross-domain): {"n": 32, "acc": 0.0, "mean_new": 72.75, "unstopped": 0.21875}
+[11:14:02]   example gsm8k-test-0 reward=0.0:
+The daily cost of the eggs is $16.
+
+[11:14:06] switch check: {'core_bit_identical': True, 'other_half_bit_identical': True, 'other_half_nonzero': 0, 'private_nonzero_frac': 0.9999999970027914}
+[11:14:06] wrote /scratch/probe/smoke-code/result.json
+=== code_smoke done 2026-12-05T11:14:08Z ===
+=== DEV_OK 2026-12-05T11:14:08Z ===
+=== DUMP 2026-12-05T11:14:08Z ===
+=== FILE probe/gen-bench.json ===
+[
+ {
+  "shots": 8,
+  "mask_decode": true,
+  "bs": 64,
+  "seconds": 112.9,
+  "tok_s": 290,
+  "same_as_ref": 1.0,
+  "max_mem_gb": 11.07
+ },
+ {
+  "shots": 8,
+  "mask_decode": false,
+  "bs": 64,
+  "seconds": 28.6,
+  "tok_s": 1144,
+  "same_as_ref": 1.0,
+  "max_mem_gb": 11.08
+ },
+ {
+  "shots": 8,
+  "mask_decode": false,
+  "bs": 128,
+  "seconds": 34.8,
+  "tok_s": 941,
+  "same_as_ref": 0.59375,
+  "max_mem_gb": 19.28
+ },
+ {
+  "shots": 8,
+  "mask_decode": false,
+  "bs": 256,
+  "seconds": 32.7,
+  "tok_s": 1002,
+  "same_as_ref": 0.53125,
+  "max_mem_gb": 35.59
+ },
+ {
+  "shots": 8,
+  "mask_decode": true,
+  "bs": 256,
+  "seconds": 18.7,
+  "tok_s": 1752,
+  "same_as_ref": 0.53125,
+  "max_mem_gb": 35.59
+ },
+ {
+  "shots": 0,
+  "mask_decode": true,
+  "bs": 64,
+  "seconds": 36.7,
+  "tok_s": 893,
+  "same_as_ref": 1.0,
+  "max_mem_gb": 35.59
+ },
+ {
+  "shots": 0,
+  "mask_decode": false,
+  "bs": 64,
+  "seconds": 19.1,
+  "tok_s": 1715,
+  "same_as_ref": 1.0,
+  "max_mem_gb": 35.59
+ },
+ {
+  "shots": 0,
+  "mask_decode": false,
+  "bs": 128,
+  "seconds": 25.3,
+  "tok_s": 1293,
+  "same_as_ref": 0.76953125,
+  "max_mem_gb": 35.59
+ },
+ {
+  "shots": 0,
+  "mask_decode": false,
+  "bs": 256,
+  "seconds": 22.6,
+  "tok_s": 1447,
+  "same_as_ref": 0.7265625,
+  "max_mem_gb": 35.59
+ },
+ {
+  "shots": 0,
+  "mask_decode": true,
+  "bs": 256,
+  "seconds": 9.6,
+  "tok_s": 3429,
+  "same_as_ref": 0.7265625,
+  "max_mem_gb": 35.59
+ }
+]
+=== FILE probe/smoke-code/result.json ===
+{
+ "args": {
+  "sparse_model": "ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-50pct",
+  "dense_model": "m-a-p/1.3B-100B-GatedDeltaNet-pure",
+  "domain": "code",
+  "out": "/scratch/probe/smoke-code",
+  "init": "orig",
+  "train_split": null,
+  "sft_epochs": 1.0,
+  "sft_lr": 0.0001,
+  "sft_batch": 32,
+  "sft_micro": 8,
+  "sft_max_steps": 10,
+  "grpo_steps": 3,
+  "grpo_prompts": 8,
+  "k": 4,
+  "grpo_lr": 2e-06,
+  "grpo_warmup": 10,
+  "temperature": 1.0,
+  "max_new": 256,
+  "grpo_micro": 16,
+  "gen_bs": 128,
+  "clip": 1.0,
+  "eval_n": 32,
+  "final_eval_n": 32,
+  "eval_every": 3,
+  "save_delta": false,
+  "seed": 0
+ },
+ "task": "mbpp",
+ "cross_task": "gsm8k",
+ "mask": {
+  "kept": 667287552,
+  "total": 1334575104,
+  "kept_frac": 0.5,
+  "rows_uniform": true,
+  "min_layer_kept": 0.5,
+  "max_layer_kept": 0.5
+ },
+ "digest_start": {
+  "core": {
+   "sha": "35bfa9adb2389c8e",
+   "nonzero": 667287552,
+   "n": 667287552
+  },
+  "private": {
+   "sha": "c4ace3476cff7c9b",
+   "nonzero": 0,
+   "n": 333643776
+  },
+  "other": {
+   "sha": "c4ace3476cff7c9b",
+   "nonzero": 0,
+   "n": 333643776
+  },
+  "private_init": {
+   "sha": "7a3de6f957a03508",
+   "nonzero": 333643776,
+   "n": 333643776
+  }
+ },
+ "dropped_too_long": {
+  "mbpp": [
+   "mbpp-493"
+  ],
+  "gsm8k": [],
+  "train": []
+ },
+ "eval_start": {
+  "n": 32,
+  "acc": 0.0,
+  "mean_new": 209.5,
+  "unstopped": 0.8125,
+  "examples": [
+   {
+    "pid": "mbpp-11",
+    "reward": 0.0,
+    "text": "[END] 1. You are given a string, and you need to remove the first and last occurrence of a given character.\n2. You are given a string, and you need to remove the first and last occurrence of a given character.\n3. You are given a string, and you need to remove the first and last occurrence of a given character.\n4. You are given a string, and you need to remove the first and last occurrence of a given character.\n5. You are given a string, and you need to remove the first and last occurrence of a g"
+   },
+   {
+    "pid": "mbpp-12",
+    "reward": 0.0,
+    "text": "[END] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - "
+   },
+   {
+    "pid": "mbpp-13",
+    "reward": 0.0,
+    "text": "[CATCH] "
+   }
+  ]
+ },
+ "sft": {
+  "steps": 10,
+  "pairs": 464,
+  "final_loss": 1.7005790635943412,
+  "seconds": 18.7
+ },
+ "eval_after_sft": {
+  "n": 32,
+  "acc": 0.0,
+  "mean_new": 61.75,
+  "unstopped": 0.09375,
+  "examples": [
+   {
+    "pid": "mbpp-11",
+    "reward": 0.0,
+    "text": "def remove_Occ(str):\n    return str.replace(\"\")\n"
+   },
+   {
+    "pid": "mbpp-12",
+    "reward": 0.0,
+    "text": "def sort_matrix(matrix, n):\n    sorted_matrix = sorted(matrix)\n    return sorted_matrix\n"
+   },
+   {
+    "pid": "mbpp-13",
+    "reward": 0.0,
+    "text": "def count_common(words):\n    for i in range(0, len(words)):\n    if (words[i] == words[i]):\n    return (words[i] + 1)\n"
+   }
+  ]
+ },
+ "grpo": {
+  "steps": 3,
+  "seconds": 69.1,
+  "evals": [
+   {
+    "step": 3,
+    "n": 32,
+    "acc": 0.0,
+    "mean_new": 61.75,
+    "unstopped": 0.09375,
+    "examples": []
+   }
+  ]
+ },
+ "final_own": {
+  "n": 32,
+  "acc": 0.0,
+  "mean_new": 61.75,
+  "unstopped": 0.09375,
+  "examples": [
+   {
+    "pid": "mbpp-11",
+    "reward": 0.0,
+    "text": "def remove_Occ(str):\n    return str.replace(\"\")\n"
+   },
+   {
+    "pid": "mbpp-12",
+    "reward": 0.0,
+    "text": "def sort_matrix(matrix, n):\n    sorted_matrix = sorted(matrix)\n    return sorted_matrix\n"
+   },
+   {
+    "pid": "mbpp-13",
+    "reward": 0.0,
+    "text": "def count_common(words):\n    for i in range(0, len(words)):\n    if (words[i] == words[i]):\n    return (words[i] + 1)\n"
+   }
+  ]
+ },
+ "final_cross": {
+  "n": 32,
+  "acc": 0.0,
+  "mean_new": 72.75,
+  "unstopped": 0.21875,
+  "examples": [
+   {
+    "pid": "gsm8k-test-0",
+    "reward": 0.0,
+    "text": "The daily cost of the eggs is $16.\n"
+   },
+   {
+    "pid": "gsm8k-test-1",
+    "reward": 0.0,
+    "text": "2 x 2 = 4 bolts.\n"
+   },
+   {
+    "pid": "gsm8k-test-2",
+    "reward": 0.0,
+    "text": "The profit is $15,000.\n"
+   }
+  ]
+ },
+ "digest_end": {
+  "core": {
+   "sha": "35bfa9adb2389c8e",
+   "nonzero": 667287552,
+   "n": 667287552
+  },
+  "private": {
+   "sha": "b7865e31a200bc34",
+   "nonzero": 333643775,
+   "n": 333643776
+  },
+  "other": {
+   "sha": "c4ace3476cff7c9b",
+   "nonzero": 0,
+   "n": 333643776
+  }
+ },
+ "switch_check": {
+  "core_bit_identical": true,
+  "other_half_bit_identical": true,
+  "other_half_nonzero": 0,
+  "private_nonzero_frac": 0.9999999970027914
+ }
+}
+=== FILE probe/smoke-math/result.json ===
+{
+ "args": {
+  "sparse_model": "ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-50pct",
+  "dense_model": "m-a-p/1.3B-100B-GatedDeltaNet-pure",
+  "domain": "math",
+  "out": "/scratch/probe/smoke-math",
+  "init": "zero",
+  "train_split": null,
+  "sft_epochs": 1.0,
+  "sft_lr": 0.0001,
+  "sft_batch": 32,
+  "sft_micro": 8,
+  "sft_max_steps": 20,
+  "grpo_steps": 4,
+  "grpo_prompts": 8,
+  "k": 4,
+  "grpo_lr": 2e-06,
+  "grpo_warmup": 10,
+  "temperature": 1.0,
+  "max_new": 256,
+  "grpo_micro": 16,
+  "gen_bs": 128,
+  "clip": 1.0,
+  "eval_n": 32,
+  "final_eval_n": 32,
+  "eval_every": 2,
+  "save_delta": false,
+  "seed": 0
+ },
+ "task": "gsm8k",
+ "cross_task": "mbpp",
+ "mask": {
+  "kept": 667287552,
+  "total": 1334575104,
+  "kept_frac": 0.5,
+  "rows_uniform": true,
+  "min_layer_kept": 0.5,
+  "max_layer_kept": 0.5
+ },
+ "digest_start": {
+  "core": {
+   "sha": "35bfa9adb2389c8e",
+   "nonzero": 667287552,
+   "n": 667287552
+  },
+  "private": {
+   "sha": "c4ace3476cff7c9b",
+   "nonzero": 0,
+   "n": 333643776
+  },
+  "other": {
+   "sha": "c4ace3476cff7c9b",
+   "nonzero": 0,
+   "n": 333643776
+  }
+ },
+ "dropped_too_long": {
+  "gsm8k": [],
+  "mbpp": [
+   "mbpp-493"
+  ],
+  "train": []
+ },
+ "eval_start": {
+  "n": 32,
+  "acc": 0.0,
+  "mean_new": 51.25,
+  "unstopped": 0.125,
+  "examples": [
+   {
+    "pid": "gsm8k-test-0",
+    "reward": 0.0,
+    "text": "16 x $2 = $32\n"
+   },
+   {
+    "pid": "gsm8k-test-1",
+    "reward": 0.0,
+    "text": "100. The blue fiber is 50% of the total fiber.\n"
+   },
+   {
+    "pid": "gsm8k-test-2",
+    "reward": 0.0,
+    "text": "He made $1,500 in profit.\n"
+   }
+  ]
+ },
+ "sft": {
+  "steps": 20,
+  "pairs": 7473,
+  "final_loss": 0.9594816260039807,
+  "seconds": 152.5
+ },
+ "eval_after_sft": {
+  "n": 32,
+  "acc": 0.0,
+  "mean_new": 133.0,
+  "unstopped": 0.21875,
+  "examples": [
+   {
+    "pid": "gsm8k-test-0",
+    "reward": 0.0,
+    "text": "Janet's ducks lay 16 eggs per day x 3 days = 48 eggs per day.\nShe eats three for breakfast every day and bakes muffins for her friends every day with four.\nShe sells the remaining 16 eggs at the farmers' market daily for $2 per fresh duck egg.\nTherefore, Janet's ducks make $480 in sales every day at the farmers' market.\n#### 480"
+   },
+   {
+    "pid": "gsm8k-test-1",
+    "reward": 0.0,
+    "text": "The robe takes 2 * 2 = 4 bolts of blue fiber.\nThe robe takes 4 * 2 = 8 bolts of white fiber.\nTherefore, the total number of bolts is 8 + 8 = 16 bolts.\n#### 16"
+   },
+   {
+    "pid": "gsm8k-test-2",
+    "reward": 0.0,
+    "text": "Josh spent $80,000 on the house.\nThe house is worth $80,000 + $50,000 = $130,000\nJosh spent $130,000 on repairs.\nThe house is worth $130,000 - $150,000 = $30,000\nJosh made $30,000 - $150,000 = $20,000 profit\n#### 20"
+   }
+  ]
+ },
+ "grpo": {
+  "steps": 4,
+  "seconds": 71.2,
+  "evals": [
+   {
+    "step": 2,
+    "n": 32,
+    "acc": 0.0,
+    "mean_new": 132.75,
+    "unstopped": 0.21875,
+    "examples": []
+   },
+   {
+    "step": 4,
+    "n": 32,
+    "acc": 0.0,
+    "mean_new": 132.75,
+    "unstopped": 0.21875,
+    "examples": []
+   }
+  ]
+ },
+ "final_own": {
+  "n": 32,
+  "acc": 0.0,
+  "mean_new": 132.75,
+  "unstopped": 0.21875,
+  "examples": [
+   {
+    "pid": "gsm8k-test-0",
+    "reward": 0.0,
+    "text": "Janet's ducks lay 16 eggs per day x 3 days = 48 eggs per day.\nShe eats three for breakfast every day and bakes muffins for her friends every day with four.\nShe sells the remaining 16 eggs at the farmers' market daily for $2 per fresh duck egg.\nTherefore, she makes $480 dollars per day at the farmers' market.\n#### 480"
+   },
+   {
+    "pid": "gsm8k-test-1",
+    "reward": 0.0,
+    "text": "The robe takes 2 * 2 = 4 bolts of blue fiber.\nThe robe takes 4 * 2 = 8 bolts of white fiber.\nTherefore, the total number of bolts is 8 + 8 = 16 bolts.\n#### 16"
+   },
+   {
+    "pid": "gsm8k-test-2",
+    "reward": 0.0,
+    "text": "Josh spent $80,000 on the house.\nThe house is worth $80,000 + $50,000 = $130,000\nJosh spent $130,000 on repairs.\nThe house is worth $130,000 - $150,000 = $30,000\nJosh made $30,000 - $150,000 = $150,000 - $80,000 = $50,000 profit\n#### 50,000"
+   }
+  ]
+ },
+ "final_cross": {
+  "n": 32,
+  "acc": 0.0,
+  "mean_new": 192.0,
+  "unstopped": 0.71875,
+  "examples": [
+   {
+    "pid": "mbpp-11",
+    "reward": 0.0,
+    "text": "[END] 1.\nYou are given a string of characters.\nYou are given a list of characters.\nYou are given a list of characters.\nYou are given a list of characters.\nYou are given a list of characters.\nYou are given a list of characters.\nYou are given a list of characters.\nYou are given a list of characters.\nYou are given a list of characters.\nYou are given a list of characters.\nYou are given a list of characters.\nYou are given a list of characters.\nYou are given a list of characters.\nYou are given a list "
+   },
+   {
+    "pid": "mbpp-12",
+    "reward": 0.0,
+    "text": "[END] 1 2 3 4 5 6 7 8 9\nYou are given a list of integers, and you are asked to sort it in ascending order.\nThe input is given in the form of a list of integers.\nThe input is given in the form of a list of integers.\nThe input is given in the form of a list of integers.\nThe input is given in the form of a list of integers.\nThe input is given in the form of a list of integers.\nThe input is given in the form of a list of integers.\nThe input is given in the form of a list of integers.\nThe input is gi"
+   },
+   {
+    "pid": "mbpp-13",
+    "reward": 0.0,
+    "text": ""
+   }
+  ]
+ },
+ "digest_end": {
+  "core": {
+   "sha": "35bfa9adb2389c8e",
+   "nonzero": 667287552,
+   "n": 667287552
+  },
+  "private": {
+   "sha": "e486a16656fe105e",
+   "nonzero": 333643776,
+   "n": 333643776
+  },
+  "other": {
+   "sha": "c4ace3476cff7c9b",
+   "nonzero": 0,
+   "n": 333643776
+  }
+ },
+ "switch_check": {
+  "core_bit_identical": true,
+  "other_half_bit_identical": true,
+  "other_half_nonzero": 0,
+  "private_nonzero_frac": 1.0
+ }
+}
+=== FILE probe/smoke-code/train_log.jsonl ===
+{"stage": "sft", "step": 1, "loss": 2.469153344631195, "gnorm": 1.234857439994812, "lr": 0.0001, "elapsed_s": 2.5, "max_mem_gb": 24.37}
+{"stage": "sft", "step": 10, "loss": 1.7005790635943412, "gnorm": 0.4292343258857727, "lr": 1.2713832064634126e-05, "elapsed_s": 18.7, "max_mem_gb": 36.19}
+{"stage": "grpo", "step": 1, "reward": 0.0, "frac_mixed": 0.0, "frac_solved": 0.0, "n_trained": 0, "mean_new": 139.0, "unstopped": 0.34375, "gnorm": 0.0, "gen_s": 12.0, "score_s": 5.2, "train_s": 0.0, "elapsed_s": 17.2, "max_mem_gb": 36.19}
+{"stage": "grpo", "step": 2, "reward": 0.0, "frac_mixed": 0.0, "frac_solved": 0.0, "n_trained": 0, "mean_new": 149.0, "unstopped": 0.34375, "gnorm": 0.0, "gen_s": 11.9, "score_s": 5.4, "train_s": 0.0, "elapsed_s": 34.5, "max_mem_gb": 36.19}
+{"stage": "grpo", "step": 3, "reward": 0.0, "frac_mixed": 0.0, "frac_solved": 0.0, "n_trained": 0, "mean_new": 149.0, "unstopped": 0.28125, "gnorm": 0.0, "gen_s": 12.0, "score_s": 5.3, "train_s": 0.0, "elapsed_s": 51.8, "max_mem_gb": 36.19, "eval": {"n": 32, "acc": 0.0, "mean_new": 61.75, "unstopped": 0.09375, "examples": []}}
+
+=== FILE probe/smoke-math/train_log.jsonl ===
+{"stage": "sft", "step": 1, "loss": 1.6112191081047058, "gnorm": 0.5694808959960938, "lr": 0.0001, "elapsed_s": 123.2, "max_mem_gb": 24.37}
+{"stage": "sft", "step": 10, "loss": 1.160880297422409, "gnorm": 0.2710094153881073, "lr": 6.604684692133597e-05, "elapsed_s": 138.5, "max_mem_gb": 32.48}
+{"stage": "sft", "step": 20, "loss": 0.9594816260039807, "gnorm": 0.2576599717140198, "lr": 1.0613741346877497e-05, "elapsed_s": 152.5, "max_mem_gb": 32.48}
+{"stage": "grpo", "step": 1, "reward": 0.0, "frac_mixed": 0.0, "frac_solved": 0.0, "n_trained": 0, "mean_new": 194.75, "unstopped": 0.53125, "gnorm": 0.0, "gen_s": 11.8, "score_s": 0.0, "train_s": 0.0, "elapsed_s": 11.8, "max_mem_gb": 32.48}
+{"stage": "grpo", "step": 2, "reward": 0.03125, "frac_mixed": 0.125, "frac_solved": 0.125, "n_trained": 4, "mean_new": 173.75, "unstopped": 0.40625, "gnorm": 0.01472758874297142, "gen_s": 11.8, "score_s": 0.0, "train_s": 0.5, "elapsed_s": 24.1, "max_mem_gb": 32.48, "eval": {"n": 32, "acc": 0.0, "mean_new": 132.75, "unstopped": 0.21875, "examples": []}}
+{"stage": "grpo", "step": 3, "reward": 0.0, "frac_mixed": 0.0, "frac_solved": 0.0, "n_trained": 0, "mean_new": 199.75, "unstopped": 0.5, "gnorm": 0.0, "gen_s": 11.8, "score_s": 0.0, "train_s": 0.0, "elapsed_s": 47.7, "max_mem_gb": 32.48}
+{"stage": "grpo", "step": 4, "reward": 0.0, "frac_mixed": 0.0, "frac_solved": 0.0, "n_trained": 0, "mean_new": 176.5, "unstopped": 0.4375, "gnorm": 0.0, "gen_s": 11.8, "score_s": 0.0, "train_s": 0.0, "elapsed_s": 59.5, "max_mem_gb": 32.48, "eval": {"n": 32, "acc": 0.0, "mean_new": 132.75, "unstopped": 0.21875, "examples": []}}
+
+=== DUMP END ===
