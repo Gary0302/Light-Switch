@@ -148,6 +148,8 @@ def run_tests(code: str, tests: list[str], setup: str = "", timeout: float = 10.
     so a completion that exits early (sys.exit(0), os._exit(0)) does not pass."""
     nonce = os.urandom(16).hex()
     prog = "\n".join([setup, code, "", *tests, f"import sys as _s; _s.stdout.write({nonce!r}); _s.stdout.flush()", ""])
+    if "\x00" in prog:  # cannot be an argv string, and Python rejects null bytes in source anyway
+        return False
     with tempfile.TemporaryDirectory() as d:
         out = os.path.join(d, "stdout")
         try:
@@ -157,6 +159,8 @@ def run_tests(code: str, tests: list[str], setup: str = "", timeout: float = 10.
                                    preexec_fn=_limits if os.name == "posix" else None,
                                    env={"PATH": os.environ.get("PATH", ""), "PYTHONHASHSEED": "0"})
         except subprocess.TimeoutExpired:
+            return False
+        except (OSError, ValueError):  # e.g. an argument the OS refuses; a completion must never stop training
             return False
         if p.returncode != 0:
             return False
