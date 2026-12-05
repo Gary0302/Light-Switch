@@ -189,6 +189,25 @@ def load_problems(task: str, split: str, n_shot: int = 8, mbpp_shots: int = 3) -
     raise ValueError(task)
 
 
+OSS_REPO, OSS_FILE = "bigcode/self-oss-instruct-sc2-exec-filter-50k", "data/train-00000-of-00001.parquet"
+_PY_BLOCK = re.compile(r"```python\n(.*?)```", re.S)
+
+
+def oss_sft_pairs() -> list[tuple[str, str]]:
+    """self-oss-instruct (execution-filtered Python, ODC-By): instruction -> the response's first python
+    block, in MBPP's prompt style without the test lines (the responses carry no runnable asserts, so
+    this data is for SFT only)."""
+    out = []
+    for r in read_parquet(OSS_REPO, OSS_FILE):
+        blocks = _PY_BLOCK.findall(r["response"] or "")
+        if not blocks:
+            continue
+        text = " ".join(r["instruction"].split())
+        out.append((f"You are an expert Python programmer, and here is your task: {text}\n[BEGIN]\n",
+                    _clean_code(blocks[0]) + "\n[DONE]"))
+    return out
+
+
 def fit_length(problems: list[Problem], tok, max_prompt: int) -> tuple[list[Problem], list[str]]:
     """Drop problems whose prompt is longer than max_prompt tokens (the models were trained on 2,048)."""
     keep, dropped = [], []

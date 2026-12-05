@@ -1,0 +1,141 @@
+# Light-Switch RL (docs/rl-ehws.md): math and code specialists in the two halves of the EHWS-50 1.3B
+# model's free slots, one A6000, run in sequence so both deltas end up in one pod:
+#   math: SFT on GSM8K train (3 epochs), then GRPO on GSM8K train questions
+#   code: SFT on MBPP train+val (5x) + self-oss-instruct (1 epoch), then GRPO on MBPP train+val
+#   switch: OFF / math / code / both on the whole GSM8K and MBPP test splits; OFF must equal EHWS bit for bit
+# __INIT__ = zero (private slots start at 0, so every switch starts as the EHWS model) or orig (they
+# start at the dense model's pruned values).
+# Submit: sed -e s/__COMMIT__/<sha>/ -e s/__INIT__/zero/ -e s/__R__/r1/ nrp/rl-run-job.yaml | kubectl apply -f -
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: lightswitch-rl-__INIT__-1205-__R__
+  namespace: garyyang
+  labels: {app: lightswitch, chain: rl-__INIT__}
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 259200      # 3 days, includes Pending time
+  ttlSecondsAfterFinished: 604800
+  template:
+    metadata:
+      labels: {app: lightswitch, chain: rl-__INIT__}
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      containers:
+      - name: run
+        image: python:3.12-slim-bookworm
+        command: ["bash", "-lc"]
+        args:
+        - |
+          set -euo pipefail
+          export HF_HOME=/scratch/hf_home UV_CACHE_DIR=/scratch/uv_cache TRITON_CACHE_DIR=/scratch/triton
+          export TOKENIZERS_PARALLELISM=false PYTHONUNBUFFERED=1
+          RESULTS=/scratch/out
+          mkdir -p "$RESULTS"
+          dump() {
+            echo "=== DUMP $(date -u +%FT%TZ) ==="
+            for f in /scratch/rl/*.json /scratch/rl/*/result.json /scratch/rl/*/train_log.jsonl; do
+              if [ -f "$f" ]; then echo "=== FILE ${f#/scratch/} ==="; cat "$f"; echo; fi
+            done
+            echo "=== DUMP END ==="
+          }
+          trap dump EXIT
+          echo "=== start $(date -u +%FT%TZ) node=$NODE_NAME commit=$COMMIT ==="
+
+          python3 - <<'PY'
+          import hashlib, io, os, tarfile, urllib.request
+          url = f"https://codeload.github.com/Gary0302/Light-Switch/tar.gz/{os.environ['COMMIT']}"
+          blob = urllib.request.urlopen(url, timeout=120).read()
+          print("code tarball", url, len(blob), "bytes sha256", hashlib.sha256(blob).hexdigest())
+          with tarfile.open(fileobj=io.BytesIO(blob)) as t:
+              t.extractall("/scratch/src", filter="data")
+          PY
+          mv /scratch/src/Light-Switch-* /scratch/code
+          cd /scratch/code
+
+          apt-get update -qq && apt-get install -y -qq --no-install-recommends gcc libc6-dev > /dev/null
+          export CC=gcc
+
+          pip install -q uv
+          uv venv -q /scratch/venv --python "$(command -v python3)"
+          source /scratch/venv/bin/activate
+          uv pip install -q --index-url https://download.pytorch.org/whl/cu128 torch==2.11.0
+          uv pip install -q transformers==5.24.1 flash-linear-attention==0.6.0 fla-core==0.6.0 \
+              huggingface_hub==2.5.0 numpy==2.5.5 pyarrow==26.0.1 safetensors==0.8.0 tokenizers==0.23.3
+
+          python -u - <<'PY' | tee -a "$RESULTS/env-$(hostname).txt"
+          import importlib.metadata as m, os, sys, torch
+          print(f"node={os.environ.get('NODE_NAME')} python={sys.version.split()[0]} commit={os.environ['COMMIT']}")
+          print(f"torch={torch.__version__} cuda={torch.version.cuda}")
+          assert torch.cuda.is_available(), "no CUDA device visible"
+          p = torch.cuda.get_device_properties(0)
+          print(f"gpu={p.name} vram={p.total_memory/1e9:.1f}GB")
+          pins = {"torch": "2.11.0+cu128", "transformers": "5.24.1", "flash-linear-attention": "0.6.0", "fla-core": "0.6.0"}
+          for k, v in pins.items():
+              got = m.version(k)
+              print(f"{k}={got}")
+              assert got == v, f"{k} {got} != {v}"
+          need = float(os.environ.get("MIN_VRAM_GB", "0"))
+          assert p.total_memory / 1e9 >= need, f"card has < {need} GB"
+          PY
+
+          DENSE=m-a-p/1.3B-100B-GatedDeltaNet-pure
+          EHWS50=ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-50pct
+          for repo in $DENSE $EHWS50; do  # dense: --init orig
+            python -u -c "import sys; from huggingface_hub import snapshot_download as s; print(s(sys.argv[1], allow_patterns=['*.json','*.safetensors','*.model']))" "$repo"
+          done
+
+          step() {
+            local st=$1; shift
+            if [ -e "$RESULTS/$st.DONE" ]; then echo "=== $st already DONE, skip ==="; return 0; fi
+            if [ -e "$RESULTS/$st.log" ]; then echo "=== $st has a log but no DONE; stopping ===" >&2; return 3; fi
+            echo "=== $st start $(date -u +%FT%TZ) ==="
+            if ! "$@" 2>&1 | tee "$RESULTS/$st.log"; then echo "=== $st FAILED $(date -u +%FT%TZ) ===" >&2; return 1; fi
+            date -u +%FT%TZ > "$RESULTS/$st.DONE"
+            echo "=== $st done $(date -u +%FT%TZ) ==="
+          }
+
+          mkdir -p /scratch/rl
+          INIT=__INIT__
+          step math   python -u scripts/rl_train.py --domain math --init $INIT --out /scratch/rl/math \
+            --sft-epochs 3 --grpo-steps 150 --save-delta
+          step code   python -u scripts/rl_train.py --domain code --init $INIT --out /scratch/rl/code \
+            --sft-epochs 1 --grpo-steps 150 --save-delta
+          step switch python -u scripts/rl_switch_eval.py --delta-math /scratch/rl/math/delta-math.pt \
+            --delta-code /scratch/rl/code/delta-code.pt --out /scratch/rl/switch.json
+          echo "=== RL_OK $(date -u +%FT%TZ) ==="
+        env:
+        - name: COMMIT
+          value: "__COMMIT__"
+        - name: MIN_VRAM_GB
+          value: "44"
+        - name: PYTORCH_CUDA_ALLOC_CONF
+          value: expandable_segments:True
+        - name: NODE_NAME
+          valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
+        resources:
+          requests:
+            cpu: "2"
+            memory: "24Gi"
+            ephemeral-storage: "4Gi"
+            nvidia.com/rtxa6000: "1"
+          limits:
+            cpu: "2"
+            memory: "24Gi"
+            ephemeral-storage: "45Gi"
+            nvidia.com/rtxa6000: "1"
+        volumeMounts:
+        - name: scratch
+          mountPath: /scratch
+      volumes:
+      - name: scratch
+        emptyDir: {sizeLimit: 40Gi}
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/hostname
+                operator: NotIn
+                values: [hcc-chase-shor-c4715.unl.edu, hcc-chase-shor-c4709.unl.edu, ry-gpu-08.sdsc.optiputer.net]

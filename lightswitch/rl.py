@@ -105,6 +105,22 @@ def token_logps(model, prompts: list[list[int]], comps: list[list[int]], pad: in
     return logp, [len(c) for c in comps]
 
 
+def token_batches(idx: list[int], lengths: dict[int, int] | list[int], budget: int, max_n: int = 64):
+    """Split idx into micro-batches of at most `budget` tokens (padded length x count) and max_n items.
+    Activations take ~4 MB per token for the 1.3B model without checkpointing, so the budget bounds memory."""
+    out, cur, longest = [], [], 0
+    for i in idx:
+        L = lengths[i]
+        if cur and (max(longest, L) * (len(cur) + 1) > budget or len(cur) >= max_n):
+            out.append(cur)
+            cur, longest = [], 0
+        cur.append(i)
+        longest = max(longest, L)
+    if cur:
+        out.append(cur)
+    return out
+
+
 def _opt(params, lr, betas):
     kw = dict(lr=lr, betas=betas, eps=1e-8, weight_decay=0.0)
     if next(iter(params)).is_cuda:
@@ -135,7 +151,7 @@ def encode_pairs(tok, pairs: list[tuple[str, str]], max_len: int) -> list[tuple[
     return out
 
 
-def sft(model, params, tok, pairs, *, epochs: float, lr: float, batch: int, micro: int, warmup_frac: float,
+def sft(model, params, tok, pairs, *, epochs: float, lr: float, batch: int, tok_budget: int, warmup_frac: float,
         clip: float, seed: int, amp_dtype, log, log_path, max_len: int = 1024, max_steps: int | None = None) -> dict:
     """Cross-entropy on the target tokens only (prompt tokens are context)."""
     data = encode_pairs(tok, pairs, max_len)
@@ -150,7 +166,9 @@ def sft(model, params, tok, pairs, *, epochs: float, lr: float, batch: int, micr
     steps = len(order) // batch if max_steps is None else min(max_steps, len(order) // batch)
     warmup = max(1, int(warmup_frac * steps))
     opt, amp = _opt(params, lr, (0.9, 0.95)), _amp(amp_dtype)
-    log(f"  sft: {len(data)} pairs, epochs {epochs}, {steps} steps x {batch}, lr {lr}, warmup {warmup}")
+    lens = [len(p) + len(t) for p, t in data]
+    log(f"  sft: {len(data)} pairs (mean {sum(lens) / len(lens):.0f} tokens), epochs {epochs}, {steps} steps x {batch}, "
+        f"lr {lr}, warmup {warmup}, micro-batches of <= {tok_budget} tokens")
     model.train()
     t0, hist = time.time(), []
     with open(log_path, "a") as fh:
@@ -160,8 +178,7 @@ def sft(model, params, tok, pairs, *, epochs: float, lr: float, batch: int, micr
             idx = order[step * batch : (step + 1) * batch]
             n_tok = sum(len(data[i][1]) for i in idx)
             tot = 0.0
-            for m0 in range(0, len(idx), micro):
-                mb = idx[m0 : m0 + micro]
+            for mb in token_batches(idx, lens, tok_budget):
                 with amp():
                     logp, _ = token_logps(model, [data[i][0] for i in mb], [data[i][1] for i in mb], pad)
                 loss = -logp.sum() / n_tok
@@ -194,7 +211,7 @@ def evaluate(gen_model, tok, problems, *, max_new: int, gen_bs: int, n_examples:
 
 
 def grpo(model, gen_model, params, tok, problems, *, steps: int, prompts_per_step: int, k: int, lr: float,
-         temperature: float, max_new: int, micro: int, clip: float, seed: int, amp_dtype, gen_bs: int, log, log_path,
+         temperature: float, max_new: int, tok_budget: int, clip: float, seed: int, amp_dtype, gen_bs: int, log, log_path,
          eval_fn=None, eval_every: int = 0, warmup: int = 0) -> dict:
     pad = tok.eos_token_id
     opt, amp = _opt(params, lr, (0.9, 0.99)), _amp(amp_dtype)
@@ -231,12 +248,9 @@ def grpo(model, gen_model, params, tok, problems, *, steps: int, prompts_per_ste
             gnorm = 0.0
             if idx:
                 model.train()
-                penc = {}
-                for m0 in range(0, len(idx), micro):
-                    mb = idx[m0 : m0 + micro]
-                    for i in mb:
-                        if rep[i].pid not in penc:
-                            penc[rep[i].pid] = tok(rep[i].prompt).input_ids
+                penc = {p.pid: tok(p.prompt).input_ids for p in batch}
+                lens = {i: len(penc[rep[i].pid]) + len(outs[i]["ids"]) for i in idx}
+                for mb in token_batches(idx, lens, tok_budget):
                     with amp():
                         logp, lens = token_logps(model, [penc[rep[i].pid] for i in mb], [outs[i]["ids"] for i in mb], pad)
                     a = torch.repeat_interleave(adv[mb].to(dev), torch.tensor(lens, device=dev))

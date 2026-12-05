@@ -42,7 +42,7 @@ def main():
     ap.add_argument("--sft-epochs", type=float, default=2.0)
     ap.add_argument("--sft-lr", type=float, default=1e-4)
     ap.add_argument("--sft-batch", type=int, default=32)
-    ap.add_argument("--sft-micro", type=int, default=8)
+    ap.add_argument("--tok-budget", type=int, default=3072, help="max padded tokens per micro-batch (memory)")
     ap.add_argument("--sft-max-steps", type=int, default=None)
     ap.add_argument("--grpo-steps", type=int, default=200)
     ap.add_argument("--grpo-prompts", type=int, default=32)
@@ -51,13 +51,15 @@ def main():
     ap.add_argument("--grpo-warmup", type=int, default=10)
     ap.add_argument("--temperature", type=float, default=1.0)
     ap.add_argument("--max-new", type=int, default=256)
-    ap.add_argument("--grpo-micro", type=int, default=16)
-    ap.add_argument("--gen-bs", type=int, default=128)
+    ap.add_argument("--gen-bs", type=int, default=64)
     ap.add_argument("--clip", type=float, default=1.0)
     ap.add_argument("--eval-n", type=int, default=256, help="test problems for the periodic evals")
     ap.add_argument("--final-eval-n", type=int, default=-1, help="-1 = whole test split")
     ap.add_argument("--eval-every", type=int, default=25)
-    ap.add_argument("--save-delta", action="store_true", help="save the private slots' values (bf16)")
+    ap.add_argument("--code-extra", choices=["none", "oss"], default="oss",
+                    help="code SFT: add self-oss-instruct (instruction -> python, MBPP prompt style, ~50k)")
+    ap.add_argument("--mbpp-repeat", type=int, default=5, help="code SFT: repeat the 464 MBPP pairs this often")
+    ap.add_argument("--save-delta", action="store_true", help="save the private slots' values (fp32)")
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
 
@@ -113,8 +115,15 @@ def main():
     amp = torch.bfloat16
     if a.sft_epochs > 0:
         pairs = tasks.sft_pairs(task, tasks.load_rows(task, split))
+        if task == "mbpp":
+            pairs = pairs * a.mbpp_repeat
+            if a.code_extra == "oss":
+                oss = tasks.oss_sft_pairs()
+                res["sft_data"] = dict(mbpp=len(pairs), oss=len(oss))
+                log(f"code SFT data: {len(pairs)} MBPP pairs ({a.mbpp_repeat}x) + {len(oss)} self-oss-instruct pairs")
+                pairs = pairs + oss
         res["sft"] = rl.sft(model, params, tok, pairs, epochs=a.sft_epochs, lr=a.sft_lr, batch=a.sft_batch,
-                            micro=a.sft_micro, warmup_frac=0.05, clip=a.clip, seed=a.seed, amp_dtype=amp, log=log,
+                            tok_budget=a.tok_budget, warmup_frac=0.05, clip=a.clip, seed=a.seed, amp_dtype=amp, log=log,
                             log_path=log_path, max_steps=a.sft_max_steps)
         rl.sync_weights(model, gen_model)
         res["eval_after_sft"] = ev(test_own, a.eval_n)
@@ -124,7 +133,7 @@ def main():
         probs, drop_train = tasks.fit_length(tasks.load_problems(task, split, n_shot=0, mbpp_shots=0), tok, lim)
         res["dropped_too_long"]["train"] = drop_train
         res["grpo"] = rl.grpo(model, gen_model, params, tok, probs, steps=a.grpo_steps, prompts_per_step=a.grpo_prompts,
-                              k=a.k, lr=a.grpo_lr, temperature=a.temperature, max_new=a.max_new, micro=a.grpo_micro,
+                              k=a.k, lr=a.grpo_lr, temperature=a.temperature, max_new=a.max_new, tok_budget=a.tok_budget,
                               clip=a.clip, seed=a.seed, amp_dtype=amp, gen_bs=a.gen_bs, log=log, log_path=log_path,
                               eval_fn=lambda: ev(test_own, a.eval_n, examples=0), eval_every=a.eval_every,
                               warmup=a.grpo_warmup)
@@ -147,7 +156,7 @@ def main():
         from lightswitch.model import target_linears
 
         lin = target_linears(model)
-        torch.save({n: lin[n].weight.detach()[m.to(dev)].to(torch.bfloat16).cpu() for n, m in private.items()},
+        torch.save({n: lin[n].weight.detach()[m.to(dev)].cpu() for n, m in private.items()},
                    out / f"delta-{a.domain}.pt")
     res_path.write_text(json.dumps(res, indent=1))
     log(f"wrote {res_path}")
