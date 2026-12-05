@@ -2,11 +2,12 @@
 # without attention_mask, batch 64-256; same greedy tokens required), (2) math specialist end to end
 # at toy scale (SFT 20 steps, GRPO 4 steps, evals on 32 problems, switch digests), (3) the same for
 # code with the private slots starting from the dense model's values. Not a result.
+# r1 (3 CPU / 32Gi) sat Pending: free A6000s only had room for 2 CPU / 24Gi.
 # Submit: sed s/__COMMIT__/<sha>/ nrp/rl-dev-job.yaml | kubectl apply -f -
 apiVersion: batch/v1
 kind: Job
 metadata:
-  name: lightswitch-rldev-1205-r1
+  name: lightswitch-rldev-1205-r2
   namespace: garyyang
   labels: {app: lightswitch, chain: rl-dev}
 spec:
@@ -111,13 +112,13 @@ spec:
           valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
         resources:
           requests:
-            cpu: "3"
-            memory: "32Gi"
+            cpu: "2"
+            memory: "24Gi"
             ephemeral-storage: "4Gi"
             nvidia.com/rtxa6000: "1"
           limits:
-            cpu: "3"
-            memory: "32Gi"
+            cpu: "2"
+            memory: "24Gi"
             ephemeral-storage: "45Gi"
             nvidia.com/rtxa6000: "1"
         volumeMounts:
