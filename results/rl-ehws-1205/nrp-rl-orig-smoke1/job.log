@@ -1,0 +1,744 @@
+=== start 2026-12-05T11:24:25Z node=hcc-prp-c5036.unl.edu commit=c7cc0089ddad59e276ccfc6856d8366f5db465a5 ===
+code tarball https://codeload.github.com/Gary0302/Light-Switch/tar.gz/c7cc0089ddad59e276ccfc6856d8366f5db465a5 460094 bytes sha256 1aabc8f3d75f4859866402be30359fe747ab4e35189270897d3cdcf54ed77cfc
+debconf: delaying package configuration, since apt-utils is not installed
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3
+[notice] To update, run: pip install --upgrade pip
+node=hcc-prp-c5036.unl.edu python=3.12.16 commit=c7cc0089ddad59e276ccfc6856d8366f5db465a5
+torch=2.11.0+cu128 cuda=12.8
+gpu=NVIDIA RTX A6000 vram=51.0GB
+torch=2.11.0+cu128
+transformers=5.24.1
+flash-linear-attention=0.6.0
+fla-core=0.6.0
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:01,  4.89it/s]Fetching 8 files:  25%|██▌       | 2/8 [00:00<00:00,  6.00it/s]Fetching 8 files:  50%|█████     | 4/8 [00:00<00:00, 10.09it/s]Fetching 8 files:  75%|███████▌  | 6/8 [00:00<00:00, 10.53it/s]Fetching 8 files: 100%|██████████| 8/8 [00:08<00:00,  1.70s/it]Fetching 8 files: 100%|██████████| 8/8 [00:08<00:00,  1.10s/it]
+/scratch/hf_home/hub/models--m-a-p--1.3B-100B-GatedDeltaNet-pure/snapshots/930ed6ae4ac629c86cb9855bb3dcb0a0974a29aa
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:00,  6.61it/s]Fetching 6 files:  33%|███▎      | 2/6 [00:00<00:00,  6.42it/s]Fetching 6 files:  67%|██████▋   | 4/6 [00:00<00:00, 10.51it/s]Fetching 6 files: 100%|██████████| 6/6 [00:09<00:00,  2.24s/it]Fetching 6 files: 100%|██████████| 6/6 [00:09<00:00,  1.62s/it]
+/scratch/hf_home/hub/models--ikimyaii--GatedDeltaNet-1.3B-semi-structured-EHWS-50pct/snapshots/c99f25e40f4882fd963c08e1c30acff17df0c5b2
+=== math start 2026-12-05T11:25:20Z ===
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 14244.29it/s]
+[11:26:08] core {'sha': '35bfa9adb2389c8e', 'nonzero': 667287552, 'n': 667287552}, math slots {'sha': 'c4ace3476cff7c9b', 'nonzero': 0, 'n': 333643776}, code slots {'sha': 'c4ace3476cff7c9b', 'nonzero': 0, 'n': 333643776}
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 10719.49it/s]
+[transformers] [1mGatedDeltaNetForCausalLM LOAD REPORT[0m from: m-a-p/1.3B-100B-GatedDeltaNet-pure
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+model.layers.{0...23}.attn.D | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[11:26:11] private slots filled from m-a-p/1.3B-100B-GatedDeltaNet-pure: {'sha': 'bbd65db87132a5a1', 'nonzero': 333643776, 'n': 333643776}
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights:   0%|          | 1/435 [00:00<00:54,  7.97it/s]Loading weights:  19%|█▉        | 83/435 [00:00<00:00, 438.14it/s]Loading weights:  32%|███▏      | 141/435 [00:00<00:00, 495.47it/s]Loading weights:  45%|████▌     | 197/435 [00:00<00:00, 507.52it/s]Loading weights:  58%|█████▊    | 252/435 [00:00<00:00, 496.57it/s]Loading weights:  74%|███████▍  | 323/435 [00:00<00:00, 548.69it/s]Loading weights:  89%|████████▉ | 387/435 [00:00<00:00, 570.33it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 511.55it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[11:27:38] start (zero-shot): {"n": 16, "acc": 0.0, "mean_new": 93.0, "unstopped": 0.3125}
+[11:27:38]   example gsm8k-test-0 reward=0.0:
+Janet’s daily income is $16.
+
+[11:27:41]   sft: 7473 pairs (mean 168 tokens), epochs 1.0, 15 steps x 32, lr 0.0001, warmup 1, micro-batches of <= 3072 tokens
+[11:29:46]   stage=sft step=1 loss=1.613 gnorm=0.5665 lr=0.0001 elapsed_s=124.6 max_mem_gb=24.37
+[11:30:00]   stage=sft step=10 loss=1.164 gnorm=0.2729 lr=4.499e-05 elapsed_s=138.8 max_mem_gb=33.05
+[11:30:06]   stage=sft step=15 loss=0.9914 gnorm=0.2689 lr=1.113e-05 elapsed_s=145.4 max_mem_gb=33.32
+[11:30:18] after SFT: {"n": 16, "acc": 0.125, "mean_new": 114.0, "unstopped": 0.125}
+[11:30:18]   example gsm8k-test-0 reward=0.0:
+Janet's ducks lay 16*3=48 eggs per day.
+She eats three for breakfast every morning and bakes muffins for her friends every day with four.
+She sells the remainder at the farmers' market daily for $2 per fresh duck egg.
+Therefore, Janet's ducks make $48*2=72 dollars per day.
+#### 72
+[11:30:19]   grpo: 7473 problems, 2 steps x 4 prompts x 4 samples, lr 2e-06, T 1.0, max_new 256
+[11:30:31]   stage=grpo step=1 reward=0 frac_mixed=0 frac_solved=0 n_trained=0 mean_new=189 unstopped=0.625 gnorm=0 gen_s=11.8 score_s=0 train_s=0 elapsed_s=11.8 max_mem_gb=33.32
+[11:30:55]   stage=grpo step=2 reward=0.0625 frac_mixed=0.25 frac_solved=0.25 n_trained=4 mean_new=175 unstopped=0.5625 gnorm=0.02069 gen_s=11.8 score_s=0 train_s=0.3 elapsed_s=23.8 max_mem_gb=33.32 eval={'n': 16, 'acc': 0.125, 'mean_new': 113.0, 'unstopped': 0.125}
+[11:31:07] final gsm8k (switch math ON): {"n": 16, "acc": 0.125, "mean_new": 113.0, "unstopped": 0.125}
+[11:31:07]   example gsm8k-test-0 reward=0.0:
+Janet's ducks lay 16*3=48 eggs per day.
+She eats three for breakfast every morning and bakes muffins for her friends every day with four.
+She sells the remainder at the farmers' market daily for $2 per fresh duck egg.
+Therefore, Janet's ducks make $48*2=72 dollars per day.
+#### 72
+[11:31:21] final mbpp (switch math ON, cross-domain): {"n": 16, "acc": 0.0, "mean_new": 196.5, "unstopped": 0.75}
+[11:31:21]   example mbpp-11 reward=0.0:
+[END] 1.
+The first line of the program should be a comment.
+The second line should be a function name.
+The third line should be a function body.
+The fourth line should be a function return type.
+The fifth line should be a function signature.
+The sixth line should be a function body.
+The seventh line should be a function return type.
+The eighth line should be a function body.
+The ninth line should 
+[11:31:25] switch check: {'core_bit_identical': True, 'other_half_bit_identical': True, 'other_half_nonzero': 0, 'private_nonzero_frac': 1.0}
+[11:31:26] wrote /scratch/rl/math/result.json
+=== math done 2026-12-05T11:31:28Z ===
+=== code start 2026-12-05T11:31:28Z ===
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 34815.14it/s]
+[11:32:10] core {'sha': '35bfa9adb2389c8e', 'nonzero': 667287552, 'n': 667287552}, code slots {'sha': 'c4ace3476cff7c9b', 'nonzero': 0, 'n': 333643776}, math slots {'sha': 'c4ace3476cff7c9b', 'nonzero': 0, 'n': 333643776}
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 11033.10it/s]
+[transformers] [1mGatedDeltaNetForCausalLM LOAD REPORT[0m from: m-a-p/1.3B-100B-GatedDeltaNet-pure
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+model.layers.{0...23}.attn.D | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[11:32:12] private slots filled from m-a-p/1.3B-100B-GatedDeltaNet-pure: {'sha': '7a3de6f957a03508', 'nonzero': 333643776, 'n': 333643776}
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights:  11%|█▏        | 50/435 [00:00<00:00, 499.95it/s]Loading weights:  25%|██▍       | 108/435 [00:00<00:00, 511.40it/s]Loading weights:  41%|████      | 179/435 [00:00<00:00, 589.56it/s]Loading weights:  55%|█████▍    | 239/435 [00:00<00:00, 578.99it/s]Loading weights:  70%|███████   | 305/435 [00:00<00:00, 606.44it/s]Loading weights:  84%|████████▍ | 366/435 [00:00<00:00, 604.66it/s]Loading weights:  98%|█████████▊| 427/435 [00:00<00:00, 606.07it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 591.60it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[11:32:29] start (zero-shot): {"n": 16, "acc": 0.0, "mean_new": 178.5, "unstopped": 0.6875}
+[11:32:29]   example mbpp-11 reward=0.0:
+[END] 1. You are given a string, and you need to remove the first and last occurrence of a given character.
+2. You are given a string, and you need to remove the first and last occurrence of a given character.
+3. You are given a string, and you need to remove the first and last occurrence of a given character.
+4. You are given a string, and you need to remove the first and last occurrence of a giv
+[11:32:34] code SFT data: 2320 MBPP pairs (5x) + 50661 self-oss-instruct pairs
+[11:32:55]   sft: 52943 pairs (mean 247 tokens), epochs 1.0, 15 steps x 32, lr 0.0001, warmup 1, micro-batches of <= 3072 tokens
+[11:32:58]   stage=sft step=1 loss=2.707 gnorm=1.186 lr=0.0001 elapsed_s=2.7 max_mem_gb=24.37
+[11:33:15]   stage=sft step=10 loss=1.795 gnorm=0.3432 lr=4.499e-05 elapsed_s=20 max_mem_gb=33.32
+[11:33:24]   stage=sft step=15 loss=1.503 gnorm=0.327 lr=1.113e-05 elapsed_s=29.3 max_mem_gb=33.32
+[11:33:39] after SFT: {"n": 16, "acc": 0.0, "mean_new": 145.5, "unstopped": 0.4375}
+[11:33:39]   example mbpp-11 reward=0.0:
+def remove_Occ(string):
+    return string.strip()
+    return string.strip(remove_Occ(string.split("")))
+
+[11:33:40]   grpo: 464 problems, 2 steps x 4 prompts x 4 samples, lr 2e-06, T 1.0, max_new 256
+[11:33:54]   stage=grpo step=1 reward=0 frac_mixed=0 frac_solved=0 n_trained=0 mean_new=202.5 unstopped=0.5625 gnorm=0 gen_s=11.8 score_s=2.8 train_s=0 elapsed_s=14.6 max_mem_gb=33.32
+[11:34:24]   stage=grpo step=2 reward=0 frac_mixed=0 frac_solved=0 n_trained=0 mean_new=206.5 unstopped=0.625 gnorm=0 gen_s=11.9 score_s=3 train_s=0 elapsed_s=29.5 max_mem_gb=33.32 eval={'n': 16, 'acc': 0.0, 'mean_new': 145.5, 'unstopped': 0.4375}
+[11:34:38] final mbpp (switch code ON): {"n": 16, "acc": 0.0, "mean_new": 145.5, "unstopped": 0.4375}
+[11:34:38]   example mbpp-11 reward=0.0:
+def remove_Occ(string):
+    return string.strip()
+    return string.strip(remove_Occ(string.split("")))
+
+[11:34:50] final gsm8k (switch code ON, cross-domain): {"n": 16, "acc": 0.0, "mean_new": 54.0, "unstopped": 0.125}
+[11:34:50]   example gsm8k-test-0 reward=0.0:
+The daily cost of the eggs is $16.
+
+[11:34:54] switch check: {'core_bit_identical': True, 'other_half_bit_identical': True, 'other_half_nonzero': 0, 'private_nonzero_frac': 1.0}
+[11:34:55] wrote /scratch/rl/code/result.json
+=== code done 2026-12-05T11:34:57Z ===
+=== switch start 2026-12-05T11:34:57Z ===
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights:  21%|██        | 90/435 [00:00<00:00, 833.97it/s]Loading weights:  40%|████      | 174/435 [00:00<00:00, 717.57it/s]Loading weights:  57%|█████▋    | 247/435 [00:00<00:00, 642.04it/s]Loading weights:  72%|███████▏  | 312/435 [00:00<00:00, 586.56it/s]Loading weights:  87%|████████▋ | 377/435 [00:00<00:00, 598.50it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 620.80it/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+[11:35:40] OFF bit-identical to EHWS: True
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[11:35:52] switch off   gsm8k: acc 0.0000 (n=16, mean_new 36, unstopped 0.06)
+[11:36:07] switch off   mbpp: acc 0.0000 (n=16, mean_new 225, unstopped 0.88)
+[11:36:18] switch math  gsm8k: acc 0.1250 (n=16, mean_new 113, unstopped 0.12)
+[11:36:33] switch math  mbpp: acc 0.0000 (n=16, mean_new 196, unstopped 0.75)
+[11:36:45] switch code  gsm8k: acc 0.0000 (n=16, mean_new 54, unstopped 0.12)
+[11:37:00] switch code  mbpp: acc 0.0000 (n=16, mean_new 146, unstopped 0.44)
+[11:37:12] switch both  gsm8k: acc 0.0625 (n=16, mean_new 124, unstopped 0.12)
+[11:37:27] switch both  mbpp: acc 0.0000 (n=16, mean_new 192, unstopped 0.62)
+[11:37:34] wrote /scratch/rl/switch.json
+=== switch done 2026-12-05T11:37:35Z ===
+=== RL_OK 2026-12-05T11:37:35Z ===
+=== DUMP 2026-12-05T11:37:35Z ===
+=== FILE rl/switch.json ===
+{
+ "args": {
+  "sparse_model": "ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-50pct",
+  "delta_math": "/scratch/rl/math/delta-math.pt",
+  "delta_code": "/scratch/rl/code/delta-code.pt",
+  "out": "/scratch/rl/switch.json",
+  "n": 16,
+  "max_new": 256,
+  "gen_bs": 64
+ },
+ "ehws_digest": {
+  "sha": "710f0772e94ed423",
+  "nonzero": 667287552,
+  "n": 1334575104
+ },
+ "table": {
+  "off": {
+   "gsm8k": {
+    "n": 16,
+    "acc": 0.0,
+    "mean_new": 35.5,
+    "unstopped": 0.0625,
+    "examples": [
+     {
+      "pid": "gsm8k-test-0",
+      "reward": 0.0,
+      "text": "16 x $2 = $32\n"
+     },
+     {
+      "pid": "gsm8k-test-1",
+      "reward": 0.0,
+      "text": "2000. The blue fiber is 50% of the total fiber.\n"
+     }
+    ]
+   },
+   "mbpp": {
+    "n": 16,
+    "acc": 0.0,
+    "mean_new": 225.0,
+    "unstopped": 0.875,
+    "examples": [
+     {
+      "pid": "mbpp-11",
+      "reward": 0.0,
+      "text": "[END] 1. Write a function that removes the first occurrence of a given character from the string.\n2. Write a function that removes the last occurrence of a given character from the string.\n3. Write a function that removes the first and last occurrence of a given character from the string.\n4. Write a function that removes the first and last occurrence of a given character from the string.\n5. Write a function that removes the first and last occurrence of a given character from the string.\n6. Write"
+     },
+     {
+      "pid": "mbpp-12",
+      "reward": 0.0,
+      "text": "[END] 1. Write a function sort_matrix() that takes a matrix as an argument and returns a sorted version of the matrix.\n2. Write a function sort_matrix() that takes a matrix as an argument and returns a sorted version of the matrix.\n3. Write a function sort_matrix() that takes a matrix as an argument and returns a sorted version of the matrix.\n4. Write a function sort_matrix() that takes a matrix as an argument and returns a sorted version of the matrix.\n5. Write a function sort_matrix() that tak"
+     }
+    ]
+   }
+  },
+  "math": {
+   "gsm8k": {
+    "n": 16,
+    "acc": 0.125,
+    "mean_new": 113.0,
+    "unstopped": 0.125,
+    "examples": [
+     {
+      "pid": "gsm8k-test-0",
+      "reward": 0.0,
+      "text": "Janet's ducks lay 16*3=48 eggs per day.\nShe eats three for breakfast every morning and bakes muffins for her friends every day with four.\nShe sells the remainder at the farmers' market daily for $2 per fresh duck egg.\nTherefore, Janet's ducks make $48*2=72 dollars per day.\n#### 72"
+     },
+     {
+      "pid": "gsm8k-test-1",
+      "reward": 0.0,
+      "text": "The total amount of blue fiber is 2*2 = 4 bolts.\nThe total amount of white fiber is 4*2 = 8 bolts.\nTherefore, the total amount of blue fiber and white fiber is 4+8 = 12 bolts.\n#### 12"
+     }
+    ]
+   },
+   "mbpp": {
+    "n": 16,
+    "acc": 0.0,
+    "mean_new": 196.5,
+    "unstopped": 0.75,
+    "examples": [
+     {
+      "pid": "mbpp-11",
+      "reward": 0.0,
+      "text": "[END] 1.\nThe first line of the program should be a comment.\nThe second line should be a function name.\nThe third line should be a function body.\nThe fourth line should be a function return type.\nThe fifth line should be a function signature.\nThe sixth line should be a function body.\nThe seventh line should be a function return type.\nThe eighth line should be a function body.\nThe ninth line should be a function body.\nThe tenth line should be a function body.\nThe eleventh line should be a function"
+     },
+     {
+      "pid": "mbpp-12",
+      "reward": 0.0,
+      "text": "[END] 1.\n2. The function should be written in C++.\n3. The function should be written in C++.\n4. The function should be written in C++.\n5. The function should be written in C++.\n6. The function should be written in C++.\n7. The function should be written in C++.\n8. The function should be written in C++.\n9. The function should be written in C++.\n10. The function should be written in C++.\n11. The function should be written in C++.\n12. The function should be written in C++.\n13. The function should be"
+     }
+    ]
+   }
+  },
+  "code": {
+   "gsm8k": {
+    "n": 16,
+    "acc": 0.0,
+    "mean_new": 54.0,
+    "unstopped": 0.125,
+    "examples": [
+     {
+      "pid": "gsm8k-test-0",
+      "reward": 0.0,
+      "text": "The daily cost of the eggs is $16.\n"
+     },
+     {
+      "pid": "gsm8k-test-1",
+      "reward": 0.0,
+      "text": "2 x 2 = 4 bolts.\n"
+     }
+    ]
+   },
+   "mbpp": {
+    "n": 16,
+    "acc": 0.0,
+    "mean_new": 145.5,
+    "unstopped": 0.4375,
+    "examples": [
+     {
+      "pid": "mbpp-11",
+      "reward": 0.0,
+      "text": "def remove_Occ(string):\n    return string.strip()\n    return string.strip(remove_Occ(string.split(\"\")))\n"
+     },
+     {
+      "pid": "mbpp-12",
+      "reward": 0.0,
+      "text": "def sort_matrix(matrix):\n    sorted_matrix = sorted(matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n"
+     }
+    ]
+   }
+  },
+  "both": {
+   "gsm8k": {
+    "n": 16,
+    "acc": 0.0625,
+    "mean_new": 124.0,
+    "unstopped": 0.125,
+    "examples": [
+     {
+      "pid": "gsm8k-test-0",
+      "reward": 1.0,
+      "text": "Janet's ducks lay 16 eggs per day.\nShe eats three for breakfast every morning and bakes muffins for her friends every day with four.\nShe sells the remainder at the farmers' market daily for $2 per fresh duck egg.\nTherefore, Janet's ducks make $16 + $2 = $18 in money every day at the farmers' market.\n#### 18"
+     },
+     {
+      "pid": "gsm8k-test-1",
+      "reward": 0.0,
+      "text": "The total amount of blue and white is 2*2 = 4 bolts.\nThe amount of blue is 4/2 = 2 bolts.\nThe amount of white is 2/2 = 1 bolt.\nTherefore, the total amount of blue and white is 4+1 = 5 bolts.\n#### 5"
+     }
+    ]
+   },
+   "mbpp": {
+    "n": 16,
+    "acc": 0.0,
+    "mean_new": 192.0,
+    "unstopped": 0.625,
+    "examples": [
+     {
+      "pid": "mbpp-11",
+      "reward": 0.0,
+      "text": "def remove_Occ(string):\n    return string.find(\"\")\n\ndef remove_Occ(string, start_position, end_position):\n    return string.find(\"\")\n\n\ndef remove_Occ(string, start_position, end_position):\n    return string.find(\"\")\n\n\ndef remove_Occ(string, start_position, end_position):\n    return string.find(\"\")\n\n\n\ndef remove_Occ(string, start_position, end_position):\n    return string.find(\"\")\n\n\n\ndef remove_Occ(string, start_position, end_position):\n    return string.find(\"\")\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+     },
+     {
+      "pid": "mbpp-12",
+      "reward": 0.0,
+      "text": "def sort_matrix(matrix, max_rows=1000000, max_columns=1000000):\n    sorted_matrix = sorted(matrix, max_rows=max_rows, max_columns=max_columns, sort_order=sort_order)\n\n"
+     }
+    ]
+   }
+  }
+ },
+ "off_bit_identical_to_ehws": true,
+ "off_bit_identical_after": true
+}
+=== FILE rl/code/result.json ===
+{
+ "args": {
+  "sparse_model": "ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-50pct",
+  "dense_model": "m-a-p/1.3B-100B-GatedDeltaNet-pure",
+  "domain": "code",
+  "out": "/scratch/rl/code",
+  "init": "orig",
+  "train_split": null,
+  "sft_epochs": 1.0,
+  "sft_lr": 0.0001,
+  "sft_batch": 32,
+  "tok_budget": 3072,
+  "sft_max_steps": 15,
+  "grpo_steps": 2,
+  "grpo_prompts": 4,
+  "k": 4,
+  "grpo_lr": 2e-06,
+  "grpo_warmup": 10,
+  "temperature": 1.0,
+  "max_new": 256,
+  "gen_bs": 64,
+  "clip": 1.0,
+  "eval_n": 16,
+  "final_eval_n": 16,
+  "eval_every": 2,
+  "code_extra": "oss",
+  "mbpp_repeat": 5,
+  "save_delta": true,
+  "seed": 0
+ },
+ "task": "mbpp",
+ "cross_task": "gsm8k",
+ "mask": {
+  "kept": 667287552,
+  "total": 1334575104,
+  "kept_frac": 0.5,
+  "rows_uniform": true,
+  "min_layer_kept": 0.5,
+  "max_layer_kept": 0.5
+ },
+ "digest_start": {
+  "core": {
+   "sha": "35bfa9adb2389c8e",
+   "nonzero": 667287552,
+   "n": 667287552
+  },
+  "private": {
+   "sha": "c4ace3476cff7c9b",
+   "nonzero": 0,
+   "n": 333643776
+  },
+  "other": {
+   "sha": "c4ace3476cff7c9b",
+   "nonzero": 0,
+   "n": 333643776
+  },
+  "private_init": {
+   "sha": "7a3de6f957a03508",
+   "nonzero": 333643776,
+   "n": 333643776
+  }
+ },
+ "dropped_too_long": {
+  "mbpp": [
+   "mbpp-493"
+  ],
+  "gsm8k": [],
+  "train": []
+ },
+ "eval_start": {
+  "n": 16,
+  "acc": 0.0,
+  "mean_new": 178.5,
+  "unstopped": 0.6875,
+  "examples": [
+   {
+    "pid": "mbpp-11",
+    "reward": 0.0,
+    "text": "[END] 1. You are given a string, and you need to remove the first and last occurrence of a given character.\n2. You are given a string, and you need to remove the first and last occurrence of a given character.\n3. You are given a string, and you need to remove the first and last occurrence of a given character.\n4. You are given a string, and you need to remove the first and last occurrence of a given character.\n5. You are given a string, and you need to remove the first and last occurrence of a g"
+   },
+   {
+    "pid": "mbpp-12",
+    "reward": 0.0,
+    "text": "[END] - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - "
+   },
+   {
+    "pid": "mbpp-13",
+    "reward": 0.0,
+    "text": "[CATCH] "
+   }
+  ]
+ },
+ "sft_data": {
+  "mbpp": 2320,
+  "oss": 50661
+ },
+ "sft": {
+  "steps": 15,
+  "pairs": 52943,
+  "final_loss": 1.5028434284031391,
+  "seconds": 29.3
+ },
+ "eval_after_sft": {
+  "n": 16,
+  "acc": 0.0,
+  "mean_new": 145.5,
+  "unstopped": 0.4375,
+  "examples": [
+   {
+    "pid": "mbpp-11",
+    "reward": 0.0,
+    "text": "def remove_Occ(string):\n    return string.strip()\n    return string.strip(remove_Occ(string.split(\"\")))\n"
+   },
+   {
+    "pid": "mbpp-12",
+    "reward": 0.0,
+    "text": "def sort_matrix(matrix):\n    sorted_matrix = sorted(matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n"
+   },
+   {
+    "pid": "mbpp-13",
+    "reward": 0.0,
+    "text": "def count_common(words: str) -> int:\n    if len(words) == 1:\n    return \n    if len(words) == 2:\n    return \n    if len(words) == 3:\n    return \n    if len(words) == 4:\n    return \n    if len(words) == 5:\n    return \n    if len(words) == 6:\n    return \n    if len(words) == 7:\n    return \n    if len(words) == 8:\n    return \n    if len(words) == 9:\n    return \n    if len(words) == 10:\n    return \n    if len(words) == 11:\n    return \n    if len(words) == 12:\n    return \n    if len(words) == 13:\n   "
+   }
+  ]
+ },
+ "grpo": {
+  "steps": 2,
+  "seconds": 44.2,
+  "evals": [
+   {
+    "step": 2,
+    "n": 16,
+    "acc": 0.0,
+    "mean_new": 145.5,
+    "unstopped": 0.4375,
+    "examples": []
+   }
+  ]
+ },
+ "final_own": {
+  "n": 16,
+  "acc": 0.0,
+  "mean_new": 145.5,
+  "unstopped": 0.4375,
+  "examples": [
+   {
+    "pid": "mbpp-11",
+    "reward": 0.0,
+    "text": "def remove_Occ(string):\n    return string.strip()\n    return string.strip(remove_Occ(string.split(\"\")))\n"
+   },
+   {
+    "pid": "mbpp-12",
+    "reward": 0.0,
+    "text": "def sort_matrix(matrix):\n    sorted_matrix = sorted(matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n    sorted_matrix.append(sorted_matrix)\n"
+   },
+   {
+    "pid": "mbpp-13",
+    "reward": 0.0,
+    "text": "def count_common(words: str) -> int:\n    if len(words) == 1:\n    return \n    if len(words) == 2:\n    return \n    if len(words) == 3:\n    return \n    if len(words) == 4:\n    return \n    if len(words) == 5:\n    return \n    if len(words) == 6:\n    return \n    if len(words) == 7:\n    return \n    if len(words) == 8:\n    return \n    if len(words) == 9:\n    return \n    if len(words) == 10:\n    return \n    if len(words) == 11:\n    return \n    if len(words) == 12:\n    return \n    if len(words) == 13:\n   "
+   }
+  ]
+ },
+ "final_cross": {
+  "n": 16,
+  "acc": 0.0,
+  "mean_new": 54.0,
+  "unstopped": 0.125,
+  "examples": [
+   {
+    "pid": "gsm8k-test-0",
+    "reward": 0.0,
+    "text": "The daily cost of the eggs is $16.\n"
+   },
+   {
+    "pid": "gsm8k-test-1",
+    "reward": 0.0,
+    "text": "2 x 2 = 4 bolts.\n"
+   },
+   {
+    "pid": "gsm8k-test-2",
+    "reward": 0.0,
+    "text": "The profit is $15,000.\n"
+   }
+  ]
+ },
+ "digest_end": {
+  "core": {
+   "sha": "35bfa9adb2389c8e",
+   "nonzero": 667287552,
+   "n": 667287552
+  },
+  "private": {
+   "sha": "6f693eaee6871203",
+   "nonzero": 333643776,
+   "n": 333643776
+  },
+  "other": {
+   "sha": "c4ace3476cff7c9b",
+   "nonzero": 0,
+   "n": 333643776
+  }
+ },
+ "switch_check": {
+  "core_bit_identical": true,
+  "other_half_bit_identical": true,
+  "other_half_nonzero": 0,
+  "private_nonzero_frac": 1.0
+ }
+}
+=== FILE rl/math/result.json ===
+{
+ "args": {
+  "sparse_model": "ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-50pct",
+  "dense_model": "m-a-p/1.3B-100B-GatedDeltaNet-pure",
+  "domain": "math",
+  "out": "/scratch/rl/math",
+  "init": "orig",
+  "train_split": null,
+  "sft_epochs": 1.0,
+  "sft_lr": 0.0001,
+  "sft_batch": 32,
+  "tok_budget": 3072,
+  "sft_max_steps": 15,
+  "grpo_steps": 2,
+  "grpo_prompts": 4,
+  "k": 4,
+  "grpo_lr": 2e-06,
+  "grpo_warmup": 10,
+  "temperature": 1.0,
+  "max_new": 256,
+  "gen_bs": 64,
+  "clip": 1.0,
+  "eval_n": 16,
+  "final_eval_n": 16,
+  "eval_every": 2,
+  "code_extra": "oss",
+  "mbpp_repeat": 5,
+  "save_delta": true,
+  "seed": 0
+ },
+ "task": "gsm8k",
+ "cross_task": "mbpp",
+ "mask": {
+  "kept": 667287552,
+  "total": 1334575104,
+  "kept_frac": 0.5,
+  "rows_uniform": true,
+  "min_layer_kept": 0.5,
+  "max_layer_kept": 0.5
+ },
+ "digest_start": {
+  "core": {
+   "sha": "35bfa9adb2389c8e",
+   "nonzero": 667287552,
+   "n": 667287552
+  },
+  "private": {
+   "sha": "c4ace3476cff7c9b",
+   "nonzero": 0,
+   "n": 333643776
+  },
+  "other": {
+   "sha": "c4ace3476cff7c9b",
+   "nonzero": 0,
+   "n": 333643776
+  },
+  "private_init": {
+   "sha": "bbd65db87132a5a1",
+   "nonzero": 333643776,
+   "n": 333643776
+  }
+ },
+ "dropped_too_long": {
+  "gsm8k": [],
+  "mbpp": [
+   "mbpp-493"
+  ],
+  "train": []
+ },
+ "eval_start": {
+  "n": 16,
+  "acc": 0.0,
+  "mean_new": 93.0,
+  "unstopped": 0.3125,
+  "examples": [
+   {
+    "pid": "gsm8k-test-0",
+    "reward": 0.0,
+    "text": "Janet\u2019s daily income is $16.\n"
+   },
+   {
+    "pid": "gsm8k-test-1",
+    "reward": 0.0,
+    "text": "1000 blue and 500 white.\n"
+   },
+   {
+    "pid": "gsm8k-test-2",
+    "reward": 0.0,
+    "text": "Josh made $1,500 in profit.\n"
+   }
+  ]
+ },
+ "sft": {
+  "steps": 15,
+  "pairs": 7473,
+  "final_loss": 0.9914101257920265,
+  "seconds": 145.4
+ },
+ "eval_after_sft": {
+  "n": 16,
+  "acc": 0.125,
+  "mean_new": 114.0,
+  "unstopped": 0.125,
+  "examples": [
+   {
+    "pid": "gsm8k-test-0",
+    "reward": 0.0,
+    "text": "Janet's ducks lay 16*3=48 eggs per day.\nShe eats three for breakfast every morning and bakes muffins for her friends every day with four.\nShe sells the remainder at the farmers' market daily for $2 per fresh duck egg.\nTherefore, Janet's ducks make $48*2=72 dollars per day.\n#### 72"
+   },
+   {
+    "pid": "gsm8k-test-1",
+    "reward": 0.0,
+    "text": "The total amount of blue fiber is 2*2 = 4 bolts.\nThe total amount of white fiber is 4*2 = 8 bolts.\nTherefore, the total amount of blue fiber and white fiber is 4+8 = 12 bolts.\n#### 12"
+   },
+   {
+    "pid": "gsm8k-test-2",
+    "reward": 0.0,
+    "text": "Josh's house is worth $80,000 - $50,000 = $40,000\nHe put in $50,000 in repairs = $50,000 - $40,000 = $10,000\nThe house is now worth $80,000 + $10,000 = $90,000\nHe made a profit of $10,000 - $90,000 = $80,000\n#### 80,000"
+   }
+  ]
+ },
+ "grpo": {
+  "steps": 2,
+  "seconds": 35.6,
+  "evals": [
+   {
+    "step": 2,
+    "n": 16,
+    "acc": 0.125,
+    "mean_new": 113.0,
+    "unstopped": 0.125,
+    "examples": []
+   }
+  ]
+ },
+ "final_own": {
+  "n": 16,
+  "acc": 0.125,
+  "mean_new": 113.0,
+  "unstopped": 0.125,
+  "examples": [
+   {
+    "pid": "gsm8k-test-0",
+    "reward": 0.0,
+    "text": "Janet's ducks lay 16*3=48 eggs per day.\nShe eats three for breakfast every morning and bakes muffins for her friends every day with four.\nShe sells the remainder at the farmers' market daily for $2 per fresh duck egg.\nTherefore, Janet's ducks make $48*2=72 dollars per day.\n#### 72"
+   },
+   {
+    "pid": "gsm8k-test-1",
+    "reward": 0.0,
+    "text": "The total amount of blue fiber is 2*2 = 4 bolts.\nThe total amount of white fiber is 4*2 = 8 bolts.\nTherefore, the total amount of blue fiber and white fiber is 4+8 = 12 bolts.\n#### 12"
+   },
+   {
+    "pid": "gsm8k-test-2",
+    "reward": 0.0,
+    "text": "Josh's house is worth $80,000 - $50,000 = $40,000\nHe put in $50,000 in repairs = $50,000 - $40,000 = $10,000\nThe house is now worth $80,000 + $10,000 = $90,000\nHe made a profit of $10,000 - $90,000 = $80,000\n#### 80,000"
+   }
+  ]
+ },
+ "final_cross": {
+  "n": 16,
+  "acc": 0.0,
+  "mean_new": 196.5,
+  "unstopped": 0.75,
+  "examples": [
+   {
+    "pid": "mbpp-11",
+    "reward": 0.0,
+    "text": "[END] 1.\nThe first line of the program should be a comment.\nThe second line should be a function name.\nThe third line should be a function body.\nThe fourth line should be a function return type.\nThe fifth line should be a function signature.\nThe sixth line should be a function body.\nThe seventh line should be a function return type.\nThe eighth line should be a function body.\nThe ninth line should be a function body.\nThe tenth line should be a function body.\nThe eleventh line should be a function"
+   },
+   {
+    "pid": "mbpp-12",
+    "reward": 0.0,
+    "text": "[END] 1.\n2. The function should be written in C++.\n3. The function should be written in C++.\n4. The function should be written in C++.\n5. The function should be written in C++.\n6. The function should be written in C++.\n7. The function should be written in C++.\n8. The function should be written in C++.\n9. The function should be written in C++.\n10. The function should be written in C++.\n11. The function should be written in C++.\n12. The function should be written in C++.\n13. The function should be"
+   },
+   {
+    "pid": "mbpp-13",
+    "reward": 0.0,
+    "text": ""
+   }
+  ]
+ },
+ "digest_end": {
+  "core": {
+   "sha": "35bfa9adb2389c8e",
+   "nonzero": 667287552,
+   "n": 667287552
+  },
+  "private": {
+   "sha": "7df8c2a9c5bab477",
+   "nonzero": 333643776,
+   "n": 333643776
+  },
+  "other": {
+   "sha": "c4ace3476cff7c9b",
+   "nonzero": 0,
+   "n": 333643776
+  }
+ },
+ "switch_check": {
+  "core_bit_identical": true,
+  "other_half_bit_identical": true,
+  "other_half_nonzero": 0,
+  "private_nonzero_frac": 1.0
+ }
+}
+=== FILE rl/code/train_log.jsonl ===
+{"stage": "sft", "step": 1, "loss": 2.707494765520096, "gnorm": 1.1864453554153442, "lr": 0.0001, "elapsed_s": 2.7, "max_mem_gb": 24.37}
+{"stage": "sft", "step": 10, "loss": 1.7951266065239906, "gnorm": 0.34323638677597046, "lr": 4.498655797196586e-05, "elapsed_s": 20.0, "max_mem_gb": 33.32}
+{"stage": "sft", "step": 15, "loss": 1.5028434284031391, "gnorm": 0.3270125389099121, "lr": 1.1128243951817937e-05, "elapsed_s": 29.3, "max_mem_gb": 33.32}
+{"stage": "grpo", "step": 1, "reward": 0.0, "frac_mixed": 0.0, "frac_solved": 0.0, "n_trained": 0, "mean_new": 202.5, "unstopped": 0.5625, "gnorm": 0.0, "gen_s": 11.8, "score_s": 2.8, "train_s": 0.0, "elapsed_s": 14.6, "max_mem_gb": 33.32}
+{"stage": "grpo", "step": 2, "reward": 0.0, "frac_mixed": 0.0, "frac_solved": 0.0, "n_trained": 0, "mean_new": 206.5, "unstopped": 0.625, "gnorm": 0.0, "gen_s": 11.9, "score_s": 3.0, "train_s": 0.0, "elapsed_s": 29.5, "max_mem_gb": 33.32, "eval": {"n": 16, "acc": 0.0, "mean_new": 145.5, "unstopped": 0.4375, "examples": []}}
+
+=== FILE rl/math/train_log.jsonl ===
+{"stage": "sft", "step": 1, "loss": 1.6132712662220001, "gnorm": 0.5664511322975159, "lr": 0.0001, "elapsed_s": 124.6, "max_mem_gb": 24.37}
+{"stage": "sft", "step": 10, "loss": 1.1637463200837375, "gnorm": 0.272914320230484, "lr": 4.498655797196586e-05, "elapsed_s": 138.8, "max_mem_gb": 33.05}
+{"stage": "sft", "step": 15, "loss": 0.9914101257920265, "gnorm": 0.2689163386821747, "lr": 1.1128243951817937e-05, "elapsed_s": 145.4, "max_mem_gb": 33.32}
+{"stage": "grpo", "step": 1, "reward": 0.0, "frac_mixed": 0.0, "frac_solved": 0.0, "n_trained": 0, "mean_new": 189.0, "unstopped": 0.625, "gnorm": 0.0, "gen_s": 11.8, "score_s": 0.0, "train_s": 0.0, "elapsed_s": 11.8, "max_mem_gb": 33.32}
+{"stage": "grpo", "step": 2, "reward": 0.0625, "frac_mixed": 0.25, "frac_solved": 0.25, "n_trained": 4, "mean_new": 175.0, "unstopped": 0.5625, "gnorm": 0.020693616941571236, "gen_s": 11.8, "score_s": 0.0, "train_s": 0.3, "elapsed_s": 23.8, "max_mem_gb": 33.32, "eval": {"n": 16, "acc": 0.125, "mean_new": 113.0, "unstopped": 0.125, "examples": []}}
+
+=== DUMP END ===

@@ -16,10 +16,9 @@ model). This is README Idea 2 with a shared core: $M_i = C + P_i$, where the $P_
   a position, so training one cannot change the other.
 - **Switches:** OFF = the EHWS model (bit-identical, as in Idea 1). Math = C + $P_\text{math}$.
   Code = C + $P_\text{code}$. Both = C + $P_\text{math}$ + $P_\text{code}$.
-- **Starting point:** the private slots start at 0, so before RL every switch equals the EHWS model,
-  and RL learns only a delta. Idea 1 showed that starting from the pruned values works better for
-  language-model training, but that start (before any training) is a much worse model; RL needs a
-  policy that already works.
+- **Starting point, two arms:** `zero` (private slots start at 0, so before training every switch
+  equals the EHWS model) and `orig` (they start at the dense model's pruned values, which won by a wide
+  margin in Idea 1's language-model training). Both go through the same warm-up and GRPO.
 - **Algorithm:** a supervised warm-up in the private slots (Phase 0 showed the model almost never
   solves either task, so RL alone gets no signal), then GRPO with verifiable rewards. Math: GSM8K
   train, reward 1 when the final answer matches. Code: MBPP, reward 1 when all unit tests pass.
