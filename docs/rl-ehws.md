@@ -98,8 +98,24 @@ GSM8K and MBPP test splits, zero-shot, with OFF checked bit for bit against the 
 - GRPO at lr 2e-6 did not add anything measurable: on the same 256 test problems the evals every 25
   steps read 10.9, 12.1, 12.1, 13.3, 11.7, 10.9 % (standard error about 2 %), and the training reward
   stayed at 7-11 %. 16-44 % of the groups were mixed, so there was signal; at 2e-6, 150 steps can
-  move each weight by at most 3e-4. A follow-up runs GRPO at lr 1e-5 for 200 steps
-  (`lightswitch-rl-math-lr1e-5-1205-r1`, `nrp/rl-math-job.yaml`).
+  move each weight by at most 3e-4.
+
+Math specialist, all runs (GSM8K test, zero-shot greedy; MBPP with only the math half on is 0.0 % in
+every run, and every switch check passed):
+
+| Run | after SFT (256) | GRPO evals on the same 256, every 25 steps | final, all 1,319 |
+|---|---|---|---|
+| `zero` r1, GRPO lr 2e-6 x 150 | 10.5 % | 10.9 12.1 12.1 13.3 11.7 10.9 | 10.3 % |
+| `zero` r2 (rerun, same settings) | 10.2 % | | 9.8 % |
+| `orig` r2, GRPO lr 2e-6 x 150 | 10.9 % | 12.1 11.3 11.7 11.7 11.7 13.3 | 9.9 % |
+| `zero`, GRPO lr 1e-5 x 200 | 12.1 % | 12.1 12.9 14.5 11.7 14.5 12.5 11.7 14.1 | 10.4 % |
+
+- Whether the private slots start at 0 or at the dense model's pruned values makes no difference
+  here (9.8-10.3 % vs 9.9 %), unlike Idea 1's language-model training.
+- GRPO adds nothing measurable at lr 2e-6 or 1e-5 within 150-200 steps: the final accuracies all lie
+  within 9.8-10.4 % (standard error on 1,319 problems about 0.8 %). All the gain comes from the SFT.
+  The training reward stays around 10 %, so most samples in a group fail and the learning signal is
+  thin; runs of this kind usually take several hundred to a few thousand steps.
 - After training both halves, the core and the other half were bit-identical (sha256).
 
 Repairs (execution, not results):
