@@ -49,10 +49,19 @@ at huggingface.co/ikimyaii, and zero-shot downstream tasks (lm-eval).
 
 ## Execution
 
-`nrp/ablation-v2-worker-job.yaml` (workers `v1`-`v4`) reads `nrp/queue-ablation-v2.txt`. Each task
-prints its result JSON between `=== FILE` markers; the pods vanish about a day after they finish
-(2026-12-07: the RL Jobs' pods were gone ~30 h after completion and their results were lost), so a
-local watcher copies every worker's log to `results/ablation-v2-1216/` while it runs.
+Phase A runs on Anvil (A100 40 GB, `gpu` partition; the two zero-training baselines on `gpu-debug`),
+submitted 2026-12-16 as Slurm jobs 22768890-22768914 with `anvil/ehws-arm.sbatch`
+(`ARM=... SP=80|90 LR=... TAG=... PARTIAL=1`, `STEPS=0` for the baselines). Each trained run also
+keeps its ON linears (`--save-weights`, fp32) in the Anvil work dir, so downstream evals can reuse them
+without retraining. The work dirs share one tokenized data dir; the masks match v1's exactly
+(sha256 `558a8e99...` at 80 %, `5cceb6f6...` at 90 %), and each `init0` job re-evaluates the dense and
+EHWS models as a check that Anvil reproduces v1's numbers.
+
+Why not NRP: on 2026-12-16 every 48 GB card there (`nvidia.com/rtxa6000`, L40, L40S) was taken. The
+A6000s and A40s offered under `nvidia.com/pgpu` schedule, but a container on them sees no CUDA
+device (two workers failed at the CUDA check), so that resource is not usable for Jobs.
+`nrp/ablation-v2-worker-job.yaml` and `nrp/queue-ablation-v2.txt` stay as the NRP route for later
+phases.
 
 ## Results
 

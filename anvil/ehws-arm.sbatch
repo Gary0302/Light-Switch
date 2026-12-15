@@ -9,7 +9,10 @@
 # One pass over 100M C4 tokens: 1,525 steps x 65,536 tokens (micro-batch 1 x accum 32), lr 5e-5,
 # the same recipe as the Qwen3.5 Wanda run. fp32 weights + grads + AdamW for 1.33B trainable
 # linears are ~21 GB; if the first try runs out of memory it retries with activation checkpointing.
-# Optional: STEPS=<n> caps the optimizer steps.
+# Optional: STEPS=<n> caps the optimizer steps (0 = no training: evaluate the starting point).
+# Ablation v2 (docs/ablation-v2.md): LR=<lr>, TAG=<suffix for the result name>, TRAIN_SEED=<n>,
+# PARTIAL=1 (also evaluate attn-only / mlp-only / first-half / second-half switches), e.g.
+#   ARM=fullft SP=80 LR=2e-4 TAG=_lr2e-4 PARTIAL=1 sbatch -J ls-v2 --export=ALL anvil/ehws-arm.sbatch
 #SBATCH -A cis261249-gpu
 #SBATCH -p gpu
 #SBATCH --nodes=1
@@ -35,9 +38,15 @@ if [ "$ARM" = init0 ]; then
   $P eval --mode dense
   $P eval --mode sparse
 fi
-EXTRA=(--save-weights)
+EXTRA=()
+if [ "${STEPS:-}" != 0 ]; then EXTRA+=(--save-weights); fi  # with 0 steps nothing was trained
 if [ -n "${STEPS:-}" ]; then EXTRA+=(--max-steps "$STEPS"); fi
-LOG="$LS_ROOT/logs/ehws$SP-train-$ARM-$SLURM_JOB_ID.log"
+if [ -n "${LR:-}" ]; then EXTRA+=(--lr "$LR"); fi
+if [ -n "${TAG:-}" ]; then EXTRA+=(--tag "$TAG"); fi
+if [ -n "${TRAIN_SEED:-}" ]; then EXTRA+=(--train-seed "$TRAIN_SEED"); fi
+if [ "${PARTIAL:-0}" = 1 ]; then EXTRA+=(--partial-evals); fi
+echo "train args: ${EXTRA[*]}"
+LOG="$LS_ROOT/logs/ehws$SP-train-$ARM${TAG:-}-$SLURM_JOB_ID.log"
 if ! $P train --arm "$ARM" --micro-bs 1 --grad-accum 32 --log-every 10 "${EXTRA[@]}" 2>&1 | tee "$LOG"; then
   if grep -q "OutOfMemoryError" "$LOG"; then
     echo "=== OOM without activation checkpointing; retrying with --grad-ckpt ==="
@@ -46,5 +55,7 @@ if ! $P train --arm "$ARM" --micro-bs 1 --grad-accum 32 --log-every 10 "${EXTRA[
     exit 1
   fi
 fi
+R="$W/results/$ARM${TAG:-}.json"
+echo "=== FILE $R ==="; cat "$R"; echo
 $P summary --metric ppl_elsa
 echo ARM_OK
