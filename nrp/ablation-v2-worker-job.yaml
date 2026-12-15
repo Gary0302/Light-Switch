@@ -1,13 +1,14 @@
-# Light-Switch ablation v2 worker (docs/ablation-v2.md), 2026-12-16. Same worker as
-# nrp/ehws-worker-job.yaml (read that header), with three changes:
+# Light-Switch ablation v2 worker (docs/ablation-v2.md). Same worker as nrp/ehws-worker-job.yaml
+# (read that header), with these changes:
 #   - queue file nrp/queue-ablation-v2.txt, so new workers never replay the 12-03 queue's lines;
-#   - a 48 GB A6000 or A40 through the nvidia.com/pgpu resource: on 2026-12-16 every
-#     nvidia.com/rtxa6000 card and every L40 / L40S was taken, while free_gpus.sh (nrp-gpu-offload skill)
-#     showed 4 A6000s and 3 A40s free under nvidia.com/pgpu with room for this pod (server dry run
-#     admits it; what else differs about pgpu is not documented, so watch for evictions);
-#   - 3 CPU / 32Gi (the --partial-evals snapshot holds an extra fp16 copy of the linears in RAM).
+#   - --partial-evals keeps an fp16 copy of the linears in RAM; 2 CPU / 24Gi still fits (the 1.3B runs
+#     peak at 29.2 GB of GPU memory, so a 45 GB L40 also works);
+#   - two card pools. Default: an A6000 through nvidia.com/rtxa6000. L40 / L40S through nvidia.com/gpu:
+#       sed -e 's#nvidia.com/rtxa6000#nvidia.com/gpu#' -e 's#\[NVIDIA-RTX-A6000\]#[NVIDIA-L40, NVIDIA-L40S]#'
+#     Not nvidia.com/pgpu: on 2026-12-16 those A6000s / A40s scheduled, but the container saw no CUDA
+#     device (workers v2 r3 and v3 r2 failed at the CUDA check).
 # Submit:
-#   sed -e "s/__WORKER__/v1/g" -e "s/__R__/r1/g" -e "s/__COMMIT__/<sha>/g" nrp/ablation-v2-worker-job.yaml | kubectl apply -f -
+#   sed -e "s/__WORKER__/s1/g" -e "s/__R__/r1/g" -e "s/__COMMIT__/<sha>/g" nrp/ablation-v2-worker-job.yaml | kubectl apply -f -
 apiVersion: batch/v1
 kind: Job
 metadata:
@@ -173,15 +174,15 @@ spec:
           valueFrom: {fieldRef: {fieldPath: spec.nodeName}}
         resources:
           requests:
-            cpu: "3"
-            memory: "32Gi"
+            cpu: "2"
+            memory: "24Gi"
             ephemeral-storage: "4Gi"
-            nvidia.com/pgpu: "1"
+            nvidia.com/rtxa6000: "1"
           limits:
-            cpu: "3"
-            memory: "32Gi"
+            cpu: "2"
+            memory: "24Gi"
             ephemeral-storage: "45Gi"
-            nvidia.com/pgpu: "1"
+            nvidia.com/rtxa6000: "1"
         volumeMounts:
         - name: scratch
           mountPath: /scratch
@@ -198,4 +199,4 @@ spec:
                 values: [hcc-chase-shor-c4715.unl.edu, hcc-chase-shor-c4709.unl.edu, ry-gpu-08.sdsc.optiputer.net]
               - key: nvidia.com/gpu.product
                 operator: In
-                values: [NVIDIA-RTX-A6000, NVIDIA-A40]
+                values: [NVIDIA-RTX-A6000]

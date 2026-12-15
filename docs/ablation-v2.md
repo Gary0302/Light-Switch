@@ -41,8 +41,11 @@ linears (q, k, v, a, b, g, o), only the MLP (gate, up, down), only layers 0-11, 
 | `13b90-fullft-lr2e-4` | 90 % | `fullft` | 2e-4 | open point 1 |
 | `13b90-init0-lr2e-4` | 90 % | `init0` | 2e-4 | open point 1 |
 
-Phase B (after A): seeds 1 and 2 (`--train-seed`, which changes the data order) for `initorig` and
-`fullft` at 80 % and 90 %, at the learning rate phase A picks per arm.
+Phase B: seeds 1 and 2 (`--train-seed`, which changes the data order) for `initorig` and `fullft` at
+80 % and 90 %. Gary asked on 12-16 to line up NRP as well, so instead of waiting for phase A to pick
+the learning rate, NRP runs these eight at lr 2e-4 now (`nrp/queue-ablation-v2.txt`, workers `s1`-`s4`):
+with phase A's seed 0 that gives a three-seed table at 2e-4 either way. If 4e-4 wins at 80 %, its
+seeds follow.
 
 Not in this round (waiting for Gary): the same switch on the ELSA / Wanda / SparseGPT checkpoints
 at huggingface.co/ikimyaii, and zero-shot downstream tasks (lm-eval).
@@ -60,8 +63,9 @@ EHWS models as a check that Anvil reproduces v1's numbers.
 Why not NRP: on 2026-12-16 every 48 GB card there (`nvidia.com/rtxa6000`, L40, L40S) was taken. The
 A6000s and A40s offered under `nvidia.com/pgpu` schedule, but a container on them sees no CUDA
 device (two workers failed at the CUDA check), so that resource is not usable for Jobs.
-`nrp/ablation-v2-worker-job.yaml` and `nrp/queue-ablation-v2.txt` stay as the NRP route for later
-phases.
+Phase B runs on NRP through `nrp/ablation-v2-worker-job.yaml` (A6000 via `nvidia.com/rtxa6000` for
+`s1`/`s2`, L40 / L40S via `nvidia.com/gpu` for `s3`/`s4`); both pools were full on 12-16, so the
+workers wait in Pending until a card frees up.
 
 ## Results
 
