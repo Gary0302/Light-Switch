@@ -1,8 +1,10 @@
 # Light-Switch ablation v2 worker (docs/ablation-v2.md), 2026-12-16. Same worker as
 # nrp/ehws-worker-job.yaml (read that header), with three changes:
 #   - queue file nrp/queue-ablation-v2.txt, so new workers never replay the 12-03 queue's lines;
-#   - a 48 GB L40 / L40S through nvidia.com/gpu: on 2026-12-16 all 15 nvidia.com/rtxa6000 cards were
-#     taken while 23 L40s had room for this pod;
+#   - a 48 GB A6000 or A40 through the nvidia.com/pgpu resource: on 2026-12-16 every
+#     nvidia.com/rtxa6000 card and every L40 / L40S was taken, while free_gpus.sh (nrp-gpu-offload skill)
+#     showed 4 A6000s and 3 A40s free under nvidia.com/pgpu with room for this pod (server dry run
+#     admits it; what else differs about pgpu is not documented, so watch for evictions);
 #   - 3 CPU / 32Gi (the --partial-evals snapshot holds an extra fp16 copy of the linears in RAM).
 # Submit:
 #   sed -e "s/__WORKER__/v1/g" -e "s/__R__/r1/g" -e "s/__COMMIT__/<sha>/g" nrp/ablation-v2-worker-job.yaml | kubectl apply -f -
@@ -174,12 +176,12 @@ spec:
             cpu: "3"
             memory: "32Gi"
             ephemeral-storage: "4Gi"
-            nvidia.com/gpu: "1"
+            nvidia.com/pgpu: "1"
           limits:
             cpu: "3"
             memory: "32Gi"
             ephemeral-storage: "45Gi"
-            nvidia.com/gpu: "1"
+            nvidia.com/pgpu: "1"
         volumeMounts:
         - name: scratch
           mountPath: /scratch
@@ -196,4 +198,4 @@ spec:
                 values: [hcc-chase-shor-c4715.unl.edu, hcc-chase-shor-c4709.unl.edu, ry-gpu-08.sdsc.optiputer.net]
               - key: nvidia.com/gpu.product
                 operator: In
-                values: [NVIDIA-L40, NVIDIA-L40S]
+                values: [NVIDIA-RTX-A6000, NVIDIA-A40]
