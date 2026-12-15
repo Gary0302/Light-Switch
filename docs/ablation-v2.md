@@ -1,7 +1,7 @@
 # Idea 1, ablation v2 (80 % and 90 % only)
 
 Started 2026-12-16. Gary asked to "continue on the next version of the ablation experiments". This
-round follows Jason's reply to the 12-08 update: 50 % sparsity is probably not useful, so only 80 %+,
+round follows the advisor's reply to the 12-08 update: 50 % sparsity is probably not useful, so only 80 %+,
 and the paper needs experiments that prove the message (the on/off switch) and experiments that
 explain it. Gary did not answer the scope question (fair comparison + seeds / other pruning methods /
 partial switching / downstream tasks), so this round runs the first block, which the others build on,
