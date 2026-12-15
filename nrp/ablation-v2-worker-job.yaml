@@ -7,6 +7,8 @@
 #       sed -e 's#nvidia.com/rtxa6000#nvidia.com/gpu#' -e 's#\[NVIDIA-RTX-A6000\]#[NVIDIA-L40, NVIDIA-L40S]#'
 #     Not nvidia.com/pgpu: on 2026-12-16 those A6000s / A40s scheduled, but the container saw no CUDA
 #     device (workers v2 r3 and v3 r2 failed at the CUDA check).
+#   - hcc-prp-c5036 / c5038.unl.edu excluded: on 2026-12-16 s1 / s2 r1 sat 90 min in ContainerCreating on
+#     c5038 (FailedCreatePodSandBox: start vm timed out); c5036 is the same kind of node.
 # Submit:
 #   sed -e "s/__WORKER__/s1/g" -e "s/__R__/r1/g" -e "s/__COMMIT__/<sha>/g" nrp/ablation-v2-worker-job.yaml | kubectl apply -f -
 apiVersion: batch/v1
@@ -196,7 +198,7 @@ spec:
             - matchExpressions:
               - key: kubernetes.io/hostname
                 operator: NotIn
-                values: [hcc-chase-shor-c4715.unl.edu, hcc-chase-shor-c4709.unl.edu, ry-gpu-08.sdsc.optiputer.net]
+                values: [hcc-chase-shor-c4715.unl.edu, hcc-chase-shor-c4709.unl.edu, ry-gpu-08.sdsc.optiputer.net, hcc-prp-c5036.unl.edu, hcc-prp-c5038.unl.edu]
               - key: nvidia.com/gpu.product
                 operator: In
                 values: [NVIDIA-RTX-A6000]
