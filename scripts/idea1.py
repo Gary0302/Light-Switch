@@ -38,7 +38,7 @@ import torch
 from lightswitch import data as D
 from lightswitch.evaluate import eval_suite
 from lightswitch.model import (apply_keep, check_2of4, fill_free_noise, fill_free_slots, load_masks, load_model, mask_stats,
-                               masks_digest, masks_from_zeros, save_masks, snapshot, target_linears)
+                               layer_index, masks_digest, masks_from_zeros, save_masks, snapshot, target_linears)
 from lightswitch.train import ARMS, train, verify_switch
 from lightswitch.wanda import wanda_nm
 
@@ -187,6 +187,8 @@ def cmd_train(a):
         log(f"skip train: {out} exists")
         return
     dev, amp = device_and_amp(a.device)
+    if a.train_seed is not None:  # --seed sits before the subcommand; this one can follow `train`
+        a.seed = a.train_seed
     torch.manual_seed(a.seed)
     masks, minfo = load_masks(a.work / "mask.pt")
     if a.sparse_model:
@@ -210,10 +212,14 @@ def cmd_train(a):
                hparams=dict(lr=a.lr, micro_bs=a.micro_bs, grad_accum=a.grad_accum, seqlen=a.seqlen,
                             max_steps=a.max_steps, warmup_frac=a.warmup_frac, clip=a.clip, seed=a.seed,
                             grad_ckpt=a.grad_ckpt), noise=noise)
-    res["train"] = train(model, masks, a.arm, train_tokens, seqlen=a.seqlen, micro_bs=a.micro_bs,
-                         grad_accum=a.grad_accum, lr=a.lr, max_steps=a.max_steps, warmup_frac=a.warmup_frac,
-                         clip=a.clip, seed=a.seed, log_path=run_dir / "train_log.jsonl", autocast_dtype=amp,
-                         grad_ckpt=a.grad_ckpt, log_every=a.log_every, log=log)
+    if a.max_steps == 0:  # no-training baseline: the starting point itself, switched ON and OFF
+        res["train"] = dict(arm=a.arm, steps=0, tokens=0, trainable=0, train_seconds=0.0)
+        log("max-steps 0: no training, evaluating the starting point")
+    else:
+        res["train"] = train(model, masks, a.arm, train_tokens, seqlen=a.seqlen, micro_bs=a.micro_bs,
+                             grad_accum=a.grad_accum, lr=a.lr, max_steps=a.max_steps, warmup_frac=a.warmup_frac,
+                             clip=a.clip, seed=a.seed, log_path=run_dir / "train_log.jsonl", autocast_dtype=amp,
+                             grad_ckpt=a.grad_ckpt, log_every=a.log_every, log=log)
     res["verify"] = verify_switch(model, masks, original)
     log(f"verify: {res['verify']}")
     del original
@@ -225,13 +231,58 @@ def cmd_train(a):
     evals = load_evals(a.work / "data")
     amp = eval_precision(model, a, amp)
     ekw = dict(batch_size=a.eval_batch, max_windows=a.eval_max_windows, autocast_dtype=amp)
+    on_weights = snapshot_on(model, masks) if a.partial_evals else None
     res["ppl_on"] = eval_suite(model, evals, a.seqlen, **ekw)
     log("ON : " + fmt_ppl(res["ppl_on"]))
     apply_keep(model, masks)  # switch OFF
     res["ppl_off"] = eval_suite(model, evals, a.seqlen, **ekw)
     log("OFF: " + fmt_ppl(res["ppl_off"]))
     res["env"] = env_info(dev)
-    write_json(out, res)
+    write_json(out, res)  # the main result is on disk before the optional extra evals run
+
+    if on_weights is not None:
+        try:
+            res["ppl_partial"] = partial_evals(model, masks, on_weights, evals, a.seqlen, ekw)
+        except Exception as e:  # an extra eval must never cost the main result
+            log(f"partial evals failed: {type(e).__name__}: {e}")
+            res["ppl_partial_error"] = f"{type(e).__name__}: {e}"
+        write_json(out, res)
+
+
+def partial_groups(names) -> dict[str, list[str]]:
+    """Subsets of the pruned linears to switch ON alone: by block type and by depth."""
+    names = list(names)
+    layers = sorted({layer_index(n) for n in names})
+    mid = layers[len(layers) // 2]
+    groups = {"attn": [n for n in names if ".attn." in n], "mlp": [n for n in names if ".mlp." in n],
+              "first_half": [n for n in names if layer_index(n) < mid],
+              "second_half": [n for n in names if layer_index(n) >= mid]}
+    if sorted(groups["attn"] + groups["mlp"]) != sorted(names):  # names not as expected: skip that split
+        log("partial evals: attn/mlp names do not partition the linears; skipping that split")
+        del groups["attn"], groups["mlp"]
+    return groups
+
+
+@torch.no_grad()
+def snapshot_on(model, masks) -> dict[str, torch.Tensor]:
+    lin = target_linears(model)
+    return {n: lin[n].weight.detach().to("cpu", copy=True) for n in masks}
+
+
+@torch.no_grad()
+def partial_evals(model, masks, on_weights, evals, seqlen, ekw) -> dict:
+    """Switch ON only one group of linears (the rest OFF) and evaluate each group."""
+    lin = target_linears(model)
+    out = {}
+    for g, members in partial_groups(masks.keys()).items():
+        for n in masks:
+            lin[n].weight.copy_(on_weights[n].to(lin[n].weight.device))
+        on_set = set(members)
+        apply_keep(model, {n: m for n, m in masks.items() if n not in on_set})
+        out[g] = dict(n_linears=len(members), ppl=eval_suite(model, evals, seqlen, **ekw))
+        log(f"ON only {g} ({len(members)} linears): " + fmt_ppl(out[g]["ppl"]))
+    apply_keep(model, masks)
+    return out
 
 
 def fmt_ppl(ppl: dict) -> str:
@@ -298,6 +349,9 @@ def main():
     s.add_argument("--grad-ckpt", action="store_true", help="activation checkpointing in the decoder")
     s.add_argument("--log-every", type=int, default=10)
     s.add_argument("--save-weights", action="store_true")
+    s.add_argument("--train-seed", type=int, default=None, help="overrides the top-level --seed for this run")
+    s.add_argument("--partial-evals", action="store_true",
+                   help="after ON/OFF, also evaluate with only attn / mlp / first half / second half switched ON")
     s.add_argument("--noise-scale", type=float, default=1.0,
                    help="initnoise: noise RMS per row = this x RMS of the dense values pruned from that row")
     s = sub.add_parser("summary"); s.add_argument("--metric", choices=["ppl", "ppl_elsa"], default="ppl")

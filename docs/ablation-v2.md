@@ -1,0 +1,59 @@
+# Idea 1, ablation v2 (80 % and 90 % only)
+
+Started 2026-12-16. Gary asked to "continue on the next version of the ablation experiments". This
+round follows Jason's reply to the 12-08 update: 50 % sparsity is probably not useful, so only 80 %+,
+and the paper needs experiments that prove the message (the on/off switch) and experiments that
+explain it. Gary did not answer the scope question (fair comparison + seeds / other pruning methods /
+partial switching / downstream tasks), so this round runs the first block, which the others build on,
+and adds the cheap partial-switch evals to every run so that block needs no retraining later.
+
+Model: Gated DeltaNet-1.3B (`m-a-p/1.3B-100B-GatedDeltaNet-pure`), EHWS 80 % and 90 %
+(`ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-{80,90}pct`). Data, recipe and evaluation are
+those of `docs/idea1-ehws.md` (100M C4 tokens, ELSA-protocol perplexity), except as listed.
+
+## What v1 left open
+
+1. **Unfair learning rates.** lr 5e-5 was too low: at 80 %, `initorig` at 2e-4 beat `fullft` at 5e-5,
+   but `fullft` was never run at 2e-4, and 90 % ran only at 5e-5.
+2. **One seed.** Differences of a few percent are not established.
+3. **No zero-training baseline.** How much of `initorig`'s ON model comes from copying the pruned
+   values back, and how much from training? (EHWS refit the kept weights, so `initorig` at step 0
+   is not the dense model.)
+4. **Which parts matter?** With every run switched ON as a whole, nothing says whether the recovered
+   ability sits in the attention or MLP linears, or in early or late layers (the README's per-layer
+   router question).
+
+## Runs
+
+Phase A (this submission): learning-rate check at 80 %, all arms at 2e-4 at 90 %, zero-training
+baselines. Every run also evaluates partial switches (`--partial-evals`): ON in only the attention
+linears (q, k, v, a, b, g, o), only the MLP (gate, up, down), only layers 0-11, only layers 12-23.
+
+| Task | Sparsity | Arm | lr | Why |
+|---|---|---|---|---|
+| `13b80-initorig-step0` | 80 % | `initorig`, 0 steps | - | open point 3 |
+| `13b90-initorig-step0` | 90 % | `initorig`, 0 steps | - | open point 3 |
+| `13b80-fullft-lr2e-4` | 80 % | `fullft` | 2e-4 | open point 1 |
+| `13b80-initorig-lr4e-4` | 80 % | `initorig` | 4e-4 | is 2e-4 still too low? |
+| `13b80-fullft-lr4e-4` | 80 % | `fullft` | 4e-4 | same |
+| `13b80-init0-lr4e-4` | 80 % | `init0` | 4e-4 | same |
+| `13b90-initorig-lr2e-4` | 90 % | `initorig` | 2e-4 | open point 1 |
+| `13b90-fullft-lr2e-4` | 90 % | `fullft` | 2e-4 | open point 1 |
+| `13b90-init0-lr2e-4` | 90 % | `init0` | 2e-4 | open point 1 |
+
+Phase B (after A): seeds 1 and 2 (`--train-seed`, which changes the data order) for `initorig` and
+`fullft` at 80 % and 90 %, at the learning rate phase A picks per arm.
+
+Not in this round (waiting for Gary): the same switch on the ELSA / Wanda / SparseGPT checkpoints
+at huggingface.co/ikimyaii, and zero-shot downstream tasks (lm-eval).
+
+## Execution
+
+`nrp/ablation-v2-worker-job.yaml` (workers `v1`-`v4`) reads `nrp/queue-ablation-v2.txt`. Each task
+prints its result JSON between `=== FILE` markers; the pods vanish about a day after they finish
+(2026-12-07: the RL Jobs' pods were gone ~30 h after completion and their results were lost), so a
+local watcher copies every worker's log to `results/ablation-v2-1216/` while it runs.
+
+## Results
+
+(pending)
