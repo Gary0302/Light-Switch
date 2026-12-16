@@ -37,7 +37,11 @@ s1 13b80-fullft-lr2e-4 m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet
 s1 13b80-fullft-lr4e-4 m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-80pct fullft --lr 4e-4 --tag _lr4e-4 --micro-bs 1 --grad-accum 32 --partial-evals
 s3 13b90-initorig-lr2e-4 m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-90pct initorig --lr 2e-4 --tag _lr2e-4 --micro-bs 1 --grad-accum 32 --partial-evals
 s3 13b90-fullft-lr2e-4 m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-90pct fullft --lr 2e-4 --tag _lr2e-4 --micro-bs 1 --grad-accum 32 --partial-evals
-s3 13b90-init0-lr2e-4 m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-90pct init0 --lr 2e-4 --tag _lr2e-4 --micro-bs 1 --grad-accum 32 --partial-evals
+s4 13b90-init0-lr2e-4 m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-90pct init0 --lr 2e-4 --tag _lr2e-4 --micro-bs 1 --grad-accum 32 --partial-evals
 # dedupe log: 06:39 UTC s2 started 13b80-initorig-lr4e-4 on NRP -> Anvil 22768896 cancelled
 # dedupe log: 09:10 UTC s1 started 13b80-fullft-lr2e-4 on NRP -> Anvil 22768895 cancelled
 # dedupe log: 09:43 UTC s3 started 13b90-initorig-lr2e-4 on NRP -> Anvil 22768908 cancelled
+# dedupe log: 11:31 UTC s2 started 13b80-init0-lr4e-4 on NRP -> Anvil 22768904 cancelled
+# 12:45 UTC: every remaining phase A task is queued on an NRP worker that is already running, and Anvil had not
+# started any trained job in 27 h, so Anvil 22768901 / 22768913 / 22768914 were cancelled too. 13b90-init0-lr2e-4
+# moved from s3 (busy until ~17 UTC) to s4 (free ~15 UTC).
