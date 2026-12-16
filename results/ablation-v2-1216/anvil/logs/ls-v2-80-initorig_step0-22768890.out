@@ -1,0 +1,182 @@
+arm=initorig sparse=ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-80pct work=/anvil/scratch/x-fyang9/lightswitch/work-ehws-gdn1.3b-80
+name, memory.total [MiB], driver_version
+NVIDIA A100-SXM4-40GB, 40960 MiB, 615.71.09
+train args: --max-steps 0 --tag _step0 --partial-evals
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights:   3%|▎         | 13/435 [00:00<00:04, 97.66it/s]Loading weights:   7%|▋         | 30/435 [00:00<00:04, 95.28it/s]Loading weights:   9%|▉         | 40/435 [00:00<00:04, 85.80it/s]Loading weights:  11%|█▏        | 49/435 [00:00<00:06, 62.12it/s]Loading weights:  15%|█▌        | 66/435 [00:00<00:04, 81.59it/s]Loading weights:  17%|█▋        | 75/435 [00:00<00:04, 80.70it/s]Loading weights:  20%|█▉        | 85/435 [00:01<00:04, 71.35it/s]Loading weights:  23%|██▎       | 100/435 [00:01<00:04, 72.47it/s]Loading weights:  26%|██▌       | 111/435 [00:01<00:04, 78.53it/s]Loading weights:  28%|██▊       | 120/435 [00:01<00:04, 74.47it/s]Loading weights:  31%|███       | 134/435 [00:01<00:03, 88.74it/s]Loading weights:  33%|███▎      | 144/435 [00:01<00:03, 73.65it/s]Loading weights:  35%|███▌      | 153/435 [00:01<00:03, 73.47it/s]Loading weights:  37%|███▋      | 162/435 [00:02<00:03, 76.77it/s]Loading weights:  40%|████      | 174/435 [00:02<00:04, 65.20it/s]Loading weights:  44%|████▍     | 191/435 [00:02<00:03, 63.23it/s]Loading weights:  47%|████▋     | 203/435 [00:02<00:03, 70.01it/s]Loading weights:  49%|████▊     | 211/435 [00:02<00:03, 70.38it/s]Loading weights:  52%|█████▏    | 225/435 [00:03<00:02, 73.51it/s]Loading weights:  54%|█████▎    | 233/435 [00:03<00:02, 74.46it/s]Loading weights:  56%|█████▌    | 243/435 [00:03<00:03, 62.54it/s]Loading weights:  60%|█████▉    | 260/435 [00:03<00:02, 61.67it/s]Loading weights:  62%|██████▏   | 271/435 [00:03<00:02, 66.56it/s]Loading weights:  65%|██████▌   | 284/435 [00:03<00:02, 69.45it/s]Loading weights:  68%|██████▊   | 294/435 [00:04<00:02, 68.59it/s]Loading weights:  69%|██████▉   | 302/435 [00:04<00:02, 62.94it/s]Loading weights:  73%|███████▎  | 319/435 [00:04<00:01, 73.27it/s]Loading weights:  75%|███████▌  | 328/435 [00:04<00:01, 66.53it/s]Loading weights:  78%|███████▊  | 339/435 [00:04<00:01, 73.13it/s]Loading weights:  81%|████████▏ | 354/435 [00:04<00:01, 79.80it/s]Loading weights:  83%|████████▎ | 363/435 [00:05<00:01, 57.22it/s]Loading weights:  86%|████████▌ | 373/435 [00:05<00:01, 61.96it/s]Loading weights:  88%|████████▊ | 381/435 [00:05<00:00, 65.16it/s]Loading weights:  89%|████████▉ | 389/435 [00:05<00:00, 59.63it/s]Loading weights:  93%|█████████▎| 406/435 [00:05<00:00, 66.94it/s]Loading weights:  97%|█████████▋| 422/435 [00:05<00:00, 78.40it/s]Loading weights:  99%|█████████▉| 431/435 [00:06<00:00, 65.91it/s]Loading weights: 100%|██████████| 435/435 [00:06<00:00, 70.91it/s]
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights:   1%|▏         | 6/435 [00:00<00:10, 40.70it/s]Loading weights:   3%|▎         | 15/435 [00:00<00:07, 58.73it/s]Loading weights:   5%|▌         | 22/435 [00:00<00:06, 59.80it/s]Loading weights:   9%|▊         | 37/435 [00:00<00:05, 69.88it/s]Loading weights:  12%|█▏        | 53/435 [00:00<00:04, 91.35it/s]Loading weights:  14%|█▍        | 63/435 [00:01<00:07, 52.61it/s]Loading weights:  18%|█▊        | 77/435 [00:01<00:05, 66.89it/s]Loading weights:  20%|█▉        | 86/435 [00:01<00:05, 66.98it/s]Loading weights:  22%|██▏       | 95/435 [00:01<00:04, 68.91it/s]Loading weights:  24%|██▎       | 103/435 [00:01<00:04, 68.95it/s]Loading weights:  26%|██▌       | 111/435 [00:01<00:04, 67.13it/s]Loading weights:  27%|██▋       | 119/435 [00:01<00:04, 64.54it/s]Loading weights:  29%|██▉       | 126/435 [00:01<00:05, 57.52it/s]Loading weights:  31%|███       | 133/435 [00:02<00:05, 58.42it/s]Loading weights:  32%|███▏      | 140/435 [00:02<00:05, 49.77it/s]Loading weights:  34%|███▍      | 150/435 [00:02<00:04, 57.56it/s]Loading weights:  36%|███▌      | 157/435 [00:02<00:05, 54.57it/s]Loading weights:  38%|███▊      | 167/435 [00:02<00:04, 61.66it/s]Loading weights:  41%|████      | 178/435 [00:02<00:03, 68.13it/s]Loading weights:  43%|████▎     | 188/435 [00:02<00:03, 69.93it/s]Loading weights:  45%|████▌     | 196/435 [00:03<00:03, 62.43it/s]Loading weights:  47%|████▋     | 206/435 [00:03<00:03, 68.04it/s]Loading weights:  49%|████▉     | 214/435 [00:03<00:03, 63.60it/s]Loading weights:  51%|█████     | 222/435 [00:03<00:03, 66.87it/s]Loading weights:  53%|█████▎    | 229/435 [00:03<00:03, 57.97it/s]Loading weights:  56%|█████▌    | 242/435 [00:03<00:02, 73.16it/s]Loading weights:  57%|█████▋    | 250/435 [00:03<00:02, 71.22it/s]Loading weights:  59%|█████▉    | 258/435 [00:03<00:02, 70.48it/s]Loading weights:  61%|██████    | 266/435 [00:04<00:03, 56.11it/s]Loading weights:  64%|██████▍   | 279/435 [00:04<00:02, 65.09it/s]Loading weights:  66%|██████▌   | 286/435 [00:04<00:02, 63.47it/s]Loading weights:  68%|██████▊   | 297/435 [00:04<00:01, 74.24it/s]Loading weights:  70%|███████   | 305/435 [00:04<00:01, 70.46it/s]Loading weights:  72%|███████▏  | 313/435 [00:04<00:01, 65.27it/s]Loading weights:  74%|███████▎  | 320/435 [00:05<00:02, 50.04it/s]Loading weights:  76%|███████▋  | 332/435 [00:05<00:01, 59.22it/s]Loading weights:  78%|███████▊  | 339/435 [00:05<00:01, 58.11it/s]Loading weights:  80%|████████  | 349/435 [00:05<00:01, 60.71it/s]Loading weights:  82%|████████▏ | 356/435 [00:05<00:01, 45.32it/s]Loading weights:  84%|████████▎ | 364/435 [00:05<00:01, 51.71it/s]Loading weights:  85%|████████▌ | 371/435 [00:06<00:01, 47.48it/s]Loading weights:  88%|████████▊ | 381/435 [00:06<00:00, 56.73it/s]Loading weights:  90%|████████▉ | 391/435 [00:06<00:00, 58.38it/s]Loading weights:  91%|█████████▏| 398/435 [00:06<00:00, 52.00it/s]Loading weights:  94%|█████████▍| 408/435 [00:06<00:00, 54.79it/s]Loading weights:  95%|█████████▌| 414/435 [00:06<00:00, 52.41it/s]Loading weights:  97%|█████████▋| 421/435 [00:06<00:00, 53.37it/s]Loading weights:  99%|█████████▉| 430/435 [00:07<00:00, 61.68it/s]Loading weights: 100%|██████████| 435/435 [00:07<00:00, 61.75it/s]
+[transformers] [1mGatedDeltaNetForCausalLM LOAD REPORT[0m from: m-a-p/1.3B-100B-GatedDeltaNet-pure
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+model.layers.{0...23}.attn.D | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[01:19:27] free slots filled from m-a-p/1.3B-100B-GatedDeltaNet-pure
+[01:19:29] max-steps 0: no training, evaluating the starting point
+[01:19:38] verify: {'kept_bitwise_unchanged': True, 'kept_changed_frac': 0.0, 'free_changed_vs_original_frac': 0.0, 'free_nonzero_frac': 1.0}
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[01:21:10] ON : wikitext2 ppl=24.198 (elsa 24.160), c4 ppl=30.598 (elsa 30.547)
+[01:21:26] OFF: wikitext2 ppl=22.066 (elsa 22.033), c4 ppl=22.286 (elsa 22.252)
+[01:21:26] wrote /anvil/scratch/x-fyang9/lightswitch/work-ehws-gdn1.3b-80/results/initorig_step0.json
+[01:21:42] ON only attn (168 linears): wikitext2 ppl=98.589 (elsa 98.368), c4 ppl=90.720 (elsa 90.520)
+[01:21:58] ON only mlp (72 linears): wikitext2 ppl=50.183 (elsa 50.087), c4 ppl=39.901 (elsa 39.830)
+[01:22:14] ON only first_half (120 linears): wikitext2 ppl=27.451 (elsa 27.406), c4 ppl=28.502 (elsa 28.455)
+[01:22:30] ON only second_half (120 linears): wikitext2 ppl=29.678 (elsa 29.629), c4 ppl=32.175 (elsa 32.121)
+[01:22:31] wrote /anvil/scratch/x-fyang9/lightswitch/work-ehws-gdn1.3b-80/results/initorig_step0.json
+=== FILE /anvil/scratch/x-fyang9/lightswitch/work-ehws-gdn1.3b-80/results/initorig_step0.json ===
+{
+  "arm": "initorig",
+  "model": "m-a-p/1.3B-100B-GatedDeltaNet-pure",
+  "sparse_model": "ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-80pct",
+  "eval_dtype": "fp16",
+  "mask_sha256": "558a8e99bc1763494ade1848a2487539fb90514c79f5ce5db73c64028856bcc3",
+  "hparams": {
+    "lr": 5e-05,
+    "micro_bs": 1,
+    "grad_accum": 32,
+    "seqlen": 2048,
+    "max_steps": 0,
+    "warmup_frac": 0.05,
+    "clip": 1.0,
+    "seed": 0,
+    "grad_ckpt": false
+  },
+  "noise": null,
+  "train": {
+    "arm": "initorig",
+    "steps": 0,
+    "tokens": 0,
+    "trainable": 0,
+    "train_seconds": 0.0
+  },
+  "verify": {
+    "kept_bitwise_unchanged": true,
+    "kept_changed_frac": 0.0,
+    "free_changed_vs_original_frac": 0.0,
+    "free_nonzero_frac": 1.0
+  },
+  "ppl_on": {
+    "wikitext2": {
+      "ppl": 24.197794174270534,
+      "ppl_elsa": 24.16017671607226,
+      "nll": 3.1862614791847115,
+      "windows": 163,
+      "tokens": 333661
+    },
+    "c4": {
+      "ppl": 30.59811572329313,
+      "ppl_elsa": 30.547047903130725,
+      "nll": 3.4209384293921934,
+      "windows": 256,
+      "tokens": 524032
+    }
+  },
+  "ppl_off": {
+    "wikitext2": {
+      "ppl": 22.065829645886456,
+      "ppl_elsa": 22.032518709000318,
+      "nll": 3.0940302421001404,
+      "windows": 163,
+      "tokens": 333661
+    },
+    "c4": {
+      "ppl": 22.286127232829518,
+      "ppl_elsa": 22.252375792202592,
+      "nll": 3.103964387700799,
+      "windows": 256,
+      "tokens": 524032
+    }
+  },
+  "env": {
+    "host": "g001.anvil.rcac.purdue.edu",
+    "torch": "2.11.0+cu128",
+    "python": "3.12.16",
+    "slurm_job": "22768890",
+    "transformers": "5.24.1",
+    "fla": "0.6.0",
+    "gpu": "NVIDIA A100-SXM4-40GB"
+  },
+  "ppl_partial": {
+    "attn": {
+      "n_linears": 168,
+      "ppl": {
+        "wikitext2": {
+          "ppl": 98.58864186391145,
+          "ppl_elsa": 98.3678854224983,
+          "nll": 4.590956060895265,
+          "windows": 163,
+          "tokens": 333661
+        },
+        "c4": {
+          "ppl": 90.71965965758017,
+          "ppl_elsa": 90.52019969372934,
+          "nll": 4.507774088402521,
+          "windows": 256,
+          "tokens": 524032
+        }
+      }
+    },
+    "mlp": {
+      "n_linears": 72,
+      "ppl": {
+        "wikitext2": {
+          "ppl": 50.18320601071544,
+          "ppl_elsa": 50.087349728216324,
+          "nll": 3.915680429106938,
+          "windows": 163,
+          "tokens": 333661
+        },
+        "c4": {
+          "ppl": 39.90128700522619,
+          "ppl_elsa": 39.829529123087795,
+          "nll": 3.6864085791456915,
+          "windows": 256,
+          "tokens": 524032
+        }
+      }
+    },
+    "first_half": {
+      "n_linears": 120,
+      "ppl": {
+        "wikitext2": {
+          "ppl": 27.450502155000557,
+          "ppl_elsa": 27.406140277466836,
+          "nll": 3.31238446123086,
+          "windows": 163,
+          "tokens": 333661
+        },
+        "c4": {
+          "ppl": 28.501611698453072,
+          "ppl_elsa": 28.45502906612736,
+          "nll": 3.349960636498582,
+          "windows": 256,
+          "tokens": 524032
+        }
+      }
+    },
+    "second_half": {
+      "n_linears": 120,
+      "ppl": {
+        "wikitext2": {
+          "ppl": 29.677869449629018,
+          "ppl_elsa": 29.628779285390923,
+          "nll": 3.390401631680433,
+          "windows": 163,
+          "tokens": 333661
+        },
+        "c4": {
+          "ppl": 32.17507476344972,
+          "ppl_elsa": 32.12058683920167,
+          "nll": 3.4711920771298317,
+          "windows": 256,
+          "tokens": 524032
+        }
+      }
+    }
+  }
+}
+run             switch           c4 ppl_elsa  wikitext2 ppl_elsa
+initorig_step0  ON                    30.547              24.160
+initorig_step0  OFF                   22.252              22.033
+initorig_step0: kept bit-identical=True, free slots nonzero=1.000, tokens=0, 0.0 min
+ARM_OK

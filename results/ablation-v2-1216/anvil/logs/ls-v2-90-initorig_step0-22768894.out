@@ -1,0 +1,182 @@
+arm=initorig sparse=ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-90pct work=/anvil/scratch/x-fyang9/lightswitch/work-ehws-gdn1.3b-90
+name, memory.total [MiB], driver_version
+NVIDIA A100-SXM4-40GB, 40960 MiB, 615.71.09
+train args: --max-steps 0 --tag _step0 --partial-evals
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights:  21%|██        | 90/435 [00:00<00:00, 850.04it/s]Loading weights:  40%|████      | 176/435 [00:00<00:00, 719.45it/s]Loading weights:  57%|█████▋    | 250/435 [00:00<00:00, 612.30it/s]Loading weights:  72%|███████▏  | 313/435 [00:00<00:00, 548.46it/s]Loading weights:  86%|████████▌ | 372/435 [00:00<00:00, 548.67it/s]Loading weights:  98%|█████████▊| 428/435 [00:00<00:00, 541.39it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 582.91it/s]
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights:   2%|▏         | 8/435 [00:00<00:05, 76.03it/s]Loading weights:   4%|▍         | 19/435 [00:00<00:04, 90.17it/s]Loading weights:   6%|▋         | 28/435 [00:00<00:05, 75.59it/s]Loading weights:  10%|▉         | 42/435 [00:00<00:04, 83.23it/s]Loading weights:  14%|█▍        | 63/435 [00:00<00:03, 110.64it/s]Loading weights:  17%|█▋        | 75/435 [00:00<00:03, 95.19it/s] Loading weights:  20%|█▉        | 85/435 [00:00<00:03, 91.86it/s]Loading weights:  22%|██▏       | 97/435 [00:01<00:03, 90.78it/s]Loading weights:  25%|██▍       | 107/435 [00:01<00:04, 69.74it/s]Loading weights:  28%|██▊       | 120/435 [00:01<00:04, 76.22it/s]Loading weights:  30%|██▉       | 129/435 [00:01<00:03, 77.30it/s]Loading weights:  32%|███▏      | 139/435 [00:01<00:03, 81.20it/s]Loading weights:  34%|███▍      | 148/435 [00:01<00:03, 76.08it/s]Loading weights:  36%|███▋      | 158/435 [00:01<00:03, 81.59it/s]Loading weights:  40%|████      | 174/435 [00:02<00:03, 85.19it/s]Loading weights:  42%|████▏     | 183/435 [00:02<00:03, 76.51it/s]Loading weights:  44%|████▍     | 191/435 [00:02<00:03, 74.00it/s]Loading weights:  46%|████▌     | 201/435 [00:02<00:05, 46.35it/s]Loading weights:  50%|████▉     | 217/435 [00:02<00:03, 64.72it/s]Loading weights:  53%|█████▎    | 230/435 [00:03<00:03, 63.64it/s]Loading weights:  56%|█████▋    | 245/435 [00:03<00:03, 63.00it/s]Loading weights:  59%|█████▉    | 257/435 [00:03<00:02, 71.65it/s]Loading weights:  61%|██████    | 266/435 [00:03<00:02, 67.86it/s]Loading weights:  63%|██████▎   | 276/435 [00:03<00:02, 72.33it/s]Loading weights:  66%|██████▌   | 285/435 [00:03<00:02, 65.06it/s]Loading weights:  68%|██████▊   | 294/435 [00:04<00:02, 64.34it/s]Loading weights:  69%|██████▉   | 301/435 [00:04<00:02, 58.64it/s]Loading weights:  71%|███████   | 309/435 [00:04<00:02, 57.13it/s]Loading weights:  73%|███████▎  | 317/435 [00:04<00:02, 53.55it/s]Loading weights:  76%|███████▋  | 332/435 [00:04<00:01, 69.54it/s]Loading weights:  78%|███████▊  | 340/435 [00:04<00:01, 52.08it/s]Loading weights:  81%|████████  | 352/435 [00:04<00:01, 64.02it/s]Loading weights:  83%|████████▎ | 360/435 [00:05<00:01, 58.64it/s]Loading weights:  86%|████████▌ | 372/435 [00:05<00:01, 61.12it/s]Loading weights:  89%|████████▊ | 385/435 [00:05<00:00, 68.80it/s]Loading weights:  91%|█████████ | 396/435 [00:05<00:00, 53.21it/s]Loading weights:  93%|█████████▎| 404/435 [00:06<00:00, 37.80it/s]Loading weights:  94%|█████████▍| 409/435 [00:06<00:00, 36.82it/s]Loading weights:  95%|█████████▌| 414/435 [00:06<00:00, 37.89it/s]Loading weights:  96%|█████████▋| 419/435 [00:06<00:00, 33.84it/s]Loading weights:  97%|█████████▋| 423/435 [00:06<00:00, 34.80it/s]Loading weights: 100%|██████████| 435/435 [00:06<00:00, 63.34it/s]
+[transformers] [1mGatedDeltaNetForCausalLM LOAD REPORT[0m from: m-a-p/1.3B-100B-GatedDeltaNet-pure
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+model.layers.{0...23}.attn.D | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[01:27:04] free slots filled from m-a-p/1.3B-100B-GatedDeltaNet-pure
+[01:27:06] max-steps 0: no training, evaluating the starting point
+[01:27:16] verify: {'kept_bitwise_unchanged': True, 'kept_changed_frac': 0.0, 'free_changed_vs_original_frac': 0.0, 'free_nonzero_frac': 1.0}
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[01:27:34] ON : wikitext2 ppl=352.842 (elsa 351.832), c4 ppl=507.393 (elsa 505.852)
+[01:27:49] OFF: wikitext2 ppl=37.734 (elsa 37.667), c4 ppl=32.841 (elsa 32.785)
+[01:27:49] wrote /anvil/scratch/x-fyang9/lightswitch/work-ehws-gdn1.3b-90/results/initorig_step0.json
+[01:28:05] ON only attn (168 linears): wikitext2 ppl=10955.318 (elsa 10905.674), c4 ppl=9049.303 (elsa 9009.137)
+[01:28:21] ON only mlp (72 linears): wikitext2 ppl=439.916 (elsa 438.610), c4 ppl=313.650 (elsa 312.771)
+[01:28:38] ON only first_half (120 linears): wikitext2 ppl=930.127 (elsa 927.028), c4 ppl=861.750 (elsa 858.911)
+[01:28:54] ON only second_half (120 linears): wikitext2 ppl=206.200 (elsa 205.665), c4 ppl=195.711 (elsa 195.208)
+[01:28:54] wrote /anvil/scratch/x-fyang9/lightswitch/work-ehws-gdn1.3b-90/results/initorig_step0.json
+=== FILE /anvil/scratch/x-fyang9/lightswitch/work-ehws-gdn1.3b-90/results/initorig_step0.json ===
+{
+  "arm": "initorig",
+  "model": "m-a-p/1.3B-100B-GatedDeltaNet-pure",
+  "sparse_model": "ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-90pct",
+  "eval_dtype": "fp16",
+  "mask_sha256": "5cceb6f6142c74a0971ed79a0c0517f660f7a0fd7fe3b1d86d40fdbffd58621e",
+  "hparams": {
+    "lr": 5e-05,
+    "micro_bs": 1,
+    "grad_accum": 32,
+    "seqlen": 2048,
+    "max_steps": 0,
+    "warmup_frac": 0.05,
+    "clip": 1.0,
+    "seed": 0,
+    "grad_ckpt": false
+  },
+  "noise": null,
+  "train": {
+    "arm": "initorig",
+    "steps": 0,
+    "tokens": 0,
+    "trainable": 0,
+    "train_seconds": 0.0
+  },
+  "verify": {
+    "kept_bitwise_unchanged": true,
+    "kept_changed_frac": 0.0,
+    "free_changed_vs_original_frac": 0.0,
+    "free_nonzero_frac": 1.0
+  },
+  "ppl_on": {
+    "wikitext2": {
+      "ppl": 352.84155573582495,
+      "ppl_elsa": 351.83236924142136,
+      "nll": 5.866019105562982,
+      "windows": 163,
+      "tokens": 333661
+    },
+    "c4": {
+      "ppl": 507.39282019510944,
+      "ppl_elsa": 505.8518569368392,
+      "nll": 6.229285496878053,
+      "windows": 256,
+      "tokens": 524032
+    }
+  },
+  "ppl_off": {
+    "wikitext2": {
+      "ppl": 37.733623103461476,
+      "ppl_elsa": 37.666790823565414,
+      "nll": 3.6305515564918434,
+      "windows": 163,
+      "tokens": 333661
+    },
+    "c4": {
+      "ppl": 32.840850699307595,
+      "ppl_elsa": 32.7849074266939,
+      "nll": 3.4916731886125274,
+      "windows": 256,
+      "tokens": 524032
+    }
+  },
+  "env": {
+    "host": "g001.anvil.rcac.purdue.edu",
+    "torch": "2.11.0+cu128",
+    "python": "3.12.16",
+    "slurm_job": "22768894",
+    "transformers": "5.24.1",
+    "fla": "0.6.0",
+    "gpu": "NVIDIA A100-SXM4-40GB"
+  },
+  "ppl_partial": {
+    "attn": {
+      "n_linears": 168,
+      "ppl": {
+        "wikitext2": {
+          "ppl": 10955.317631766096,
+          "ppl_elsa": 10905.673731405446,
+          "nll": 9.301580245837092,
+          "windows": 163,
+          "tokens": 333661
+        },
+        "c4": {
+          "ppl": 9049.302808275965,
+          "ppl_elsa": 9009.136765057056,
+          "nll": 9.11044299596685,
+          "windows": 256,
+          "tokens": 524032
+        }
+      }
+    },
+    "mlp": {
+      "n_linears": 72,
+      "ppl": {
+        "wikitext2": {
+          "ppl": 439.91574706234144,
+          "ppl_elsa": 438.61027396513015,
+          "nll": 6.086583224627691,
+          "windows": 163,
+          "tokens": 333661
+        },
+        "c4": {
+          "ppl": 313.650227651177,
+          "ppl_elsa": 312.771115849548,
+          "nll": 5.748278440355264,
+          "windows": 256,
+          "tokens": 524032
+        }
+      }
+    },
+    "first_half": {
+      "n_linears": 120,
+      "ppl": {
+        "wikitext2": {
+          "ppl": 930.1270664244743,
+          "ppl_elsa": 927.02788701654,
+          "nll": 6.835321207378147,
+          "windows": 163,
+          "tokens": 333661
+        },
+        "c4": {
+          "ppl": 861.7499232002585,
+          "ppl_elsa": 858.9105985207195,
+          "nll": 6.758965116276296,
+          "windows": 256,
+          "tokens": 524032
+        }
+      }
+    },
+    "second_half": {
+      "n_linears": 120,
+      "ppl": {
+        "wikitext2": {
+          "ppl": 206.2004740303683,
+          "ppl_elsa": 205.66464255501802,
+          "nll": 5.328848870466581,
+          "windows": 163,
+          "tokens": 333661
+        },
+        "c4": {
+          "ppl": 195.71139367739872,
+          "ppl_elsa": 195.20779526059226,
+          "nll": 5.276641092826869,
+          "windows": 256,
+          "tokens": 524032
+        }
+      }
+    }
+  }
+}
+run             switch           c4 ppl_elsa  wikitext2 ppl_elsa
+initorig_step0  ON                   505.852             351.832
+initorig_step0  OFF                   32.785              37.667
+initorig_step0: kept bit-identical=True, free slots nonzero=1.000, tokens=0, 0.0 min
+ARM_OK
