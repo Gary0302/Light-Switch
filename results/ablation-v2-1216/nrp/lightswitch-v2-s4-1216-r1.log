@@ -1,0 +1,120 @@
+=== worker s4 start 2026-12-16T08:00:36Z node=rci-tide-gpu-05.sdsu.edu ===
+debconf: delaying package configuration, since apt-utils is not installed
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+node=rci-tide-gpu-05.sdsu.edu worker=s4 python=3.12.16
+torch=2.11.0+cu128 cuda=12.8
+gpu=NVIDIA L40 vram=47.7GB
+torch=2.11.0+cu128
+transformers=5.24.1
+flash-linear-attention=0.6.0
+fla-core=0.6.0
+=== TASK 13b90-fullft-lr2e-4-s1 start 2026-12-16T08:01:13Z: 8ba54479d565f68e4b5fc48cf404f734b3db8e51 13b90-fullft-lr2e-4-s1 m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-90pct fullft --lr 2e-4 --train-seed 1 --tag _lr2e-4_s1 --micro-bs 1 --grad-accum 32 --partial-evals ===
+code tarball https://codeload.github.com/Gary0302/Light-Switch/tar.gz/8ba54479d565f68e4b5fc48cf404f734b3db8e51 562847 bytes sha256 0ba0589eeafbca76688fcd10e9d9e2004b44d4909102f4fd4e97508fec756276
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 8 files:  12%|█▎        | 1/8 [00:00<00:01,  6.21it/s]Fetching 8 files:  38%|███▊      | 3/8 [00:00<00:00, 11.00it/s]Fetching 8 files:  62%|██████▎   | 5/8 [00:00<00:00,  5.44it/s]Fetching 8 files:  88%|████████▊ | 7/8 [00:06<00:01,  1.22s/it]Fetching 8 files: 100%|██████████| 8/8 [00:11<00:00,  2.27s/it]Fetching 8 files: 100%|██████████| 8/8 [00:11<00:00,  1.48s/it]
+/scratch/hf_home/hub/models--m-a-p--1.3B-100B-GatedDeltaNet-pure/snapshots/930ed6ae4ac629c86cb9855bb3dcb0a0974a29aa
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:01,  3.50it/s]Fetching 6 files:  33%|███▎      | 2/6 [00:00<00:01,  3.87it/s]Fetching 6 files:  83%|████████▎ | 5/6 [00:00<00:00,  8.00it/s]Fetching 6 files: 100%|██████████| 6/6 [00:12<00:00,  2.96s/it]Fetching 6 files: 100%|██████████| 6/6 [00:12<00:00,  2.00s/it]
+/scratch/hf_home/hub/models--ikimyaii--GatedDeltaNet-1.3B-semi-structured-EHWS-90pct/snapshots/e006a8fad6c6078afd68600e2be9e1542be18261
+fetch allenai/c4 en/c4-train.00000-of-01024.json.gz
+fetch allenai/c4 en/c4-validation.00000-of-00008.json.gz
+fetch allenai/c4 en/c4-train.00001-of-01024.json.gz
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+fetch allenai/c4 en/c4-train.00002-of-01024.json.gz
+fetch Salesforce/wikitext wikitext-2-raw-v1/test-00000-of-00001.parquet
+train stream: 100,000,000 tokens
+eval: wikitext2 test
+eval: c4 validation 256 x 2048, docs=1100
+{
+  "n_calib": 0,
+  "seqlen": 2048,
+  "train_tokens": 100000000,
+  "c4_eval_windows": 256,
+  "c4_eval_docs": 1100,
+  "c4_eval_tokens": 524288,
+  "seed": 0,
+  "wikitext2_tokens": 334661,
+  "tokenizer": "m-a-p/1.3B-100B-GatedDeltaNet-pure",
+  "calib_file": "en/c4-train.00000-of-01024.json.gz",
+  "train_file_order": [
+    "en/c4-train.00001-of-01024.json.gz",
+    "en/c4-train.00002-of-01024.json.gz",
+    "en/c4-train.00003-of-01024.json.gz",
+    "en/c4-train.00004-of-01024.json.gz",
+    "en/c4-train.00005-of-01024.json.gz",
+    "en/c4-train.00006-of-01024.json.gz",
+    "en/c4-train.00007-of-01024.json.gz"
+  ],
+  "val_file": "en/c4-validation.00000-of-00008.json.gz",
+  "wiki_file": "wikitext-2-raw-v1/test-00000-of-00001.parquet"
+}
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 12728.54it/s]
+[08:03:56] mask from ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-90pct: 240 linears, kept 133,550,976/1,334,575,104 = 0.1001 (per layer 0.1000-0.1001), rows uniform=True, sha256 5cceb6f6142c74a0
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 10641.03it/s]
+Loading weights:   0%|          | 0/435 [00:00<?, ?it/s]Loading weights: 100%|██████████| 435/435 [00:00<00:00, 9764.64it/s]
+[transformers] [1mGatedDeltaNetForCausalLM LOAD REPORT[0m from: m-a-p/1.3B-100B-GatedDeltaNet-pure
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+model.layers.{0...23}.attn.D | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[08:04:07] free slots filled from m-a-p/1.3B-100B-GatedDeltaNet-pure
+[08:04:12]   arm=fullft trainable=1,334,575,104 steps=1525 tokens/step=65,536 total_tokens=99,942,400 warmup=76
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+[08:07:34]   step=1 loss=6.195 lr=2.632e-06 gnorm=7.782 tok_per_s=325.1 elapsed_s=201.6 max_mem_gb=20.39
+[08:08:43]   step=10 loss=5.066 lr=2.632e-05 gnorm=1.102 tok_per_s=8493 elapsed_s=271 max_mem_gb=27.98
+[08:10:02]   step=20 loss=3.85 lr=5.263e-05 gnorm=0.3971 tok_per_s=8387 elapsed_s=349.2 max_mem_gb=27.98
+[08:11:21]   step=30 loss=3.351 lr=7.895e-05 gnorm=0.3015 tok_per_s=8287 elapsed_s=428.3 max_mem_gb=27.98
+[08:12:39]   step=40 loss=3.126 lr=0.0001053 gnorm=0.2089 tok_per_s=8318 elapsed_s=507 max_mem_gb=27.98
+[08:13:58]   step=50 loss=3.043 lr=0.0001316 gnorm=0.1864 tok_per_s=8299 elapsed_s=586 max_mem_gb=27.98
+[08:15:17]   step=60 loss=2.97 lr=0.0001579 gnorm=0.1664 tok_per_s=8348 elapsed_s=664.5 max_mem_gb=27.98
+[08:16:36]   step=70 loss=2.916 lr=0.0001842 gnorm=0.1589 tok_per_s=8288 elapsed_s=743.6 max_mem_gb=27.98
+[08:17:55]   step=80 loss=2.885 lr=0.0002 gnorm=0.1862 tok_per_s=8317 elapsed_s=822.4 max_mem_gb=27.98
+[08:19:14]   step=90 loss=2.848 lr=0.0002 gnorm=0.1531 tok_per_s=8300 elapsed_s=901.3 max_mem_gb=27.98
+[08:20:32]   step=100 loss=2.81 lr=0.0001999 gnorm=0.2921 tok_per_s=8345 elapsed_s=979.9 max_mem_gb=27.98
+[08:21:51]   step=110 loss=2.816 lr=0.0001998 gnorm=0.1512 tok_per_s=8300 elapsed_s=1059 max_mem_gb=27.98
+[08:23:10]   step=120 loss=2.788 lr=0.0001996 gnorm=0.1404 tok_per_s=8296 elapsed_s=1138 max_mem_gb=27.98
+[08:24:29]   step=130 loss=2.819 lr=0.0001994 gnorm=0.1486 tok_per_s=8303 elapsed_s=1217 max_mem_gb=27.98
+[08:25:48]   step=140 loss=2.771 lr=0.0001992 gnorm=0.1432 tok_per_s=8281 elapsed_s=1296 max_mem_gb=27.98
+[08:27:08]   step=150 loss=2.758 lr=0.0001989 gnorm=0.146 tok_per_s=8252 elapsed_s=1375 max_mem_gb=27.98
+[08:28:27]   step=160 loss=2.746 lr=0.0001985 gnorm=0.1429 tok_per_s=8252 elapsed_s=1455 max_mem_gb=27.98
+[08:29:47]   step=170 loss=2.752 lr=0.0001982 gnorm=0.1383 tok_per_s=8251 elapsed_s=1534 max_mem_gb=27.98
+[08:31:06]   step=180 loss=2.791 lr=0.0001978 gnorm=0.1367 tok_per_s=8285 elapsed_s=1613 max_mem_gb=27.98
+[08:32:25]   step=190 loss=2.731 lr=0.0001973 gnorm=0.1615 tok_per_s=8251 elapsed_s=1693 max_mem_gb=27.98
+[08:33:44]   step=200 loss=2.714 lr=0.0001968 gnorm=0.1349 tok_per_s=8285 elapsed_s=1772 max_mem_gb=27.98
+[08:35:03]   step=210 loss=2.756 lr=0.0001963 gnorm=0.286 tok_per_s=8267 elapsed_s=1851 max_mem_gb=27.98
+[08:36:22]   step=220 loss=2.748 lr=0.0001957 gnorm=0.1319 tok_per_s=8296 elapsed_s=1930 max_mem_gb=27.98
+[08:37:41]   step=230 loss=2.702 lr=0.0001951 gnorm=0.1364 tok_per_s=8299 elapsed_s=2009 max_mem_gb=27.98
+[08:39:01]   step=240 loss=2.705 lr=0.0001944 gnorm=0.1552 tok_per_s=8274 elapsed_s=2088 max_mem_gb=27.98
+[08:40:19]   step=250 loss=2.763 lr=0.0001937 gnorm=0.1319 tok_per_s=8313 elapsed_s=2167 max_mem_gb=27.98
+[08:41:38]   step=260 loss=2.724 lr=0.000193 gnorm=0.1295 tok_per_s=8305 elapsed_s=2246 max_mem_gb=27.98
+[08:42:57]   step=270 loss=2.721 lr=0.0001922 gnorm=0.1277 tok_per_s=8314 elapsed_s=2325 max_mem_gb=27.98
+[08:44:16]   step=280 loss=2.697 lr=0.0001914 gnorm=0.1339 tok_per_s=8284 elapsed_s=2404 max_mem_gb=27.98
+[08:45:35]   step=290 loss=2.697 lr=0.0001906 gnorm=0.1286 tok_per_s=8302 elapsed_s=2483 max_mem_gb=27.98
+[08:46:54]   step=300 loss=2.705 lr=0.0001897 gnorm=0.1295 tok_per_s=8321 elapsed_s=2562 max_mem_gb=27.98
+[08:48:13]   step=310 loss=2.684 lr=0.0001888 gnorm=0.1344 tok_per_s=8303 elapsed_s=2641 max_mem_gb=27.98
+[08:49:32]   step=320 loss=2.723 lr=0.0001878 gnorm=0.261 tok_per_s=8287 elapsed_s=2720 max_mem_gb=27.98
+[08:50:51]   step=330 loss=2.702 lr=0.0001868 gnorm=0.13 tok_per_s=8304 elapsed_s=2799 max_mem_gb=27.98
+[08:52:10]   step=340 loss=2.696 lr=0.0001858 gnorm=0.1282 tok_per_s=8251 elapsed_s=2878 max_mem_gb=27.98
+[08:53:30]   step=350 loss=2.733 lr=0.0001847 gnorm=0.1231 tok_per_s=8245 elapsed_s=2957 max_mem_gb=27.98
+[08:54:49]   step=360 loss=2.687 lr=0.0001836 gnorm=0.1311 tok_per_s=8233 elapsed_s=3037 max_mem_gb=27.98
+[08:56:09]   step=370 loss=2.71 lr=0.0001824 gnorm=0.2443 tok_per_s=8262 elapsed_s=3116 max_mem_gb=27.98
+[08:57:28]   step=380 loss=2.683 lr=0.0001813 gnorm=0.128 tok_per_s=8256 elapsed_s=3196 max_mem_gb=27.98
+[08:58:48]   step=390 loss=2.68 lr=0.0001801 gnorm=0.1273 tok_per_s=8223 elapsed_s=3275 max_mem_gb=27.98
+[09:00:07]   step=400 loss=2.651 lr=0.0001788 gnorm=0.1343 tok_per_s=8265 elapsed_s=3355 max_mem_gb=27.98
+[09:01:27]   step=410 loss=2.657 lr=0.0001775 gnorm=0.1267 tok_per_s=8260 elapsed_s=3434 max_mem_gb=27.98
+[09:02:45]   step=420 loss=2.71 lr=0.0001762 gnorm=0.1261 tok_per_s=8328 elapsed_s=3513 max_mem_gb=27.98
+[09:04:04]   step=430 loss=2.679 lr=0.0001749 gnorm=0.132 tok_per_s=8312 elapsed_s=3592 max_mem_gb=27.98
+[09:05:23]   step=440 loss=2.699 lr=0.0001735 gnorm=0.1255 tok_per_s=8285 elapsed_s=3671 max_mem_gb=27.98
+[09:06:42]   step=450 loss=2.676 lr=0.0001721 gnorm=0.133 tok_per_s=8311 elapsed_s=3750 max_mem_gb=27.98
+[09:08:01]   step=460 loss=2.69 lr=0.0001707 gnorm=0.1338 tok_per_s=8303 elapsed_s=3829 max_mem_gb=27.98
+[09:09:20]   step=470 loss=2.665 lr=0.0001693 gnorm=0.1261 tok_per_s=8296 elapsed_s=3908 max_mem_gb=27.98
+[09:10:39]   step=480 loss=2.641 lr=0.0001678 gnorm=0.1251 tok_per_s=8300 elapsed_s=3987 max_mem_gb=27.98
+[09:11:58]   step=490 loss=2.68 lr=0.0001663 gnorm=0.1268 tok_per_s=8319 elapsed_s=4065 max_mem_gb=27.98
+[09:13:16]   step=500 loss=2.647 lr=0.0001647 gnorm=0.129 tok_per_s=8326 elapsed_s=4144 max_mem_gb=27.98
+[09:14:36]   step=510 loss=2.664 lr=0.0001632 gnorm=0.1283 tok_per_s=8266 elapsed_s=4223 max_mem_gb=27.98
+[09:15:55]   step=520 loss=2.683 lr=0.0001616 gnorm=0.1274 tok_per_s=8274 elapsed_s=4302 max_mem_gb=27.98

@@ -39,3 +39,4 @@ s3 13b90-initorig-lr2e-4 m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaN
 s3 13b90-fullft-lr2e-4 m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-90pct fullft --lr 2e-4 --tag _lr2e-4 --micro-bs 1 --grad-accum 32 --partial-evals
 s3 13b90-init0-lr2e-4 m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-90pct init0 --lr 2e-4 --tag _lr2e-4 --micro-bs 1 --grad-accum 32 --partial-evals
 # dedupe log: 06:39 UTC s2 started 13b80-initorig-lr4e-4 on NRP -> Anvil 22768896 cancelled
+# dedupe log: 09:10 UTC s1 started 13b80-fullft-lr2e-4 on NRP -> Anvil 22768895 cancelled
