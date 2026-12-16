@@ -25,6 +25,7 @@ s3 13b90-initorig-lr2e-4-s2 m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDel
 s4 13b90-fullft-lr2e-4-s1 m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-90pct fullft --lr 2e-4 --train-seed 1 --tag _lr2e-4_s1 --micro-bs 1 --grad-accum 32 --partial-evals
 s4 13b90-fullft-lr2e-4-s2 m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-90pct fullft --lr 2e-4 --train-seed 2 --tag _lr2e-4_s2 --micro-bs 1 --grad-accum 32 --partial-evals
 
+# 2026-12-16 06:39 UTC: s2 started 13b80-initorig-lr4e-4 -> Anvil 22768896 cancelled.
 # phase A, also lined up on NRP (2026-12-16 06:20 UTC): the 9 Anvil jobs had been pending 15 h. Whichever cluster
 # starts a task first keeps it: the Anvil job is cancelled when an NRP worker starts it, and a line is commented
 # out here if Anvil starts it first.
@@ -37,3 +38,4 @@ s1 13b80-fullft-lr4e-4 m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet
 s3 13b90-initorig-lr2e-4 m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-90pct initorig --lr 2e-4 --tag _lr2e-4 --micro-bs 1 --grad-accum 32 --partial-evals
 s3 13b90-fullft-lr2e-4 m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-90pct fullft --lr 2e-4 --tag _lr2e-4 --micro-bs 1 --grad-accum 32 --partial-evals
 s3 13b90-init0-lr2e-4 m-a-p/1.3B-100B-GatedDeltaNet-pure ikimyaii/GatedDeltaNet-1.3B-semi-structured-EHWS-90pct init0 --lr 2e-4 --tag _lr2e-4 --micro-bs 1 --grad-accum 32 --partial-evals
+# dedupe log: 06:39 UTC s2 started 13b80-initorig-lr4e-4 on NRP -> Anvil 22768896 cancelled

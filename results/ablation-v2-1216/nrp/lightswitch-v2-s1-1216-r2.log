@@ -624,3 +624,13 @@ Notes:
 [06:18:26]   step=650 loss=2.582 lr=0.000139 gnorm=0.0926 tok_per_s=5662 elapsed_s=7453 max_mem_gb=29.22
 [06:20:22]   step=660 loss=2.622 lr=0.0001372 gnorm=0.09317 tok_per_s=5671 elapsed_s=7568 max_mem_gb=29.22
 [06:22:18]   step=670 loss=2.591 lr=0.0001353 gnorm=0.09089 tok_per_s=5657 elapsed_s=7684 max_mem_gb=29.22
+[06:24:13]   step=680 loss=2.626 lr=0.0001334 gnorm=0.09058 tok_per_s=5666 elapsed_s=7800 max_mem_gb=29.22
+[06:26:09]   step=690 loss=2.655 lr=0.0001315 gnorm=0.09371 tok_per_s=5662 elapsed_s=7916 max_mem_gb=29.22
+[06:28:05]   step=700 loss=2.616 lr=0.0001296 gnorm=0.08934 tok_per_s=5663 elapsed_s=8031 max_mem_gb=29.22
+[06:30:01]   step=710 loss=2.682 lr=0.0001277 gnorm=0.09088 tok_per_s=5658 elapsed_s=8147 max_mem_gb=29.22
+[06:31:57]   step=720 loss=2.567 lr=0.0001258 gnorm=0.09349 tok_per_s=5657 elapsed_s=8263 max_mem_gb=29.22
+[06:33:51]   step=730 loss=2.632 lr=0.0001239 gnorm=0.0905 tok_per_s=5703 elapsed_s=8378 max_mem_gb=29.22
+[06:35:46]   step=740 loss=2.612 lr=0.000122 gnorm=0.09384 tok_per_s=5708 elapsed_s=8493 max_mem_gb=29.22
+[06:37:41]   step=750 loss=2.621 lr=0.00012 gnorm=0.08932 tok_per_s=5708 elapsed_s=8608 max_mem_gb=29.22
+[06:39:36]   step=760 loss=2.565 lr=0.0001181 gnorm=0.09146 tok_per_s=5716 elapsed_s=8722 max_mem_gb=29.22
+[06:41:30]   step=770 loss=2.613 lr=0.0001161 gnorm=0.09339 tok_per_s=5713 elapsed_s=8837 max_mem_gb=29.22
